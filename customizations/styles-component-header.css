@@ -1,0 +1,16 @@
+/*
+ * Desktop only: anchor dropdown menus to the nav row, not the full header height.
+ * The large logo inflates --site-header-height, pushing dropdowns far below nav items.
+ * Making .site-header__inline-menu the positioned ancestor and using top: 100% fixes this.
+ * Scoped to min-width: 900px so mobile drawer is unaffected.
+ * Note: if mega menus are ever enabled, they will need a breakout override here.
+ */
+@media screen and (min-width: 900px) {
+  .site-header__inline-menu {
+    position: relative;
+  }
+
+  .site-header__inline-menu .site-header__dropdown-menu {
+    top: calc(100% + 6px);
+  }
+}
