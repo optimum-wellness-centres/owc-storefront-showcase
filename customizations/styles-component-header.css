@@ -33,7 +33,7 @@
 @media screen and (min-width: 900px) {
   .site-header__container--middle-center .site-header__inline-menu-list {
     justify-content: flex-start;
-    padding-left: 2.5rem;
+    padding-left: 5.5rem;
   }
 
   .site-header__container--middle-center .site-header__link-copy {
