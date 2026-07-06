@@ -21,7 +21,7 @@
   font-family: var(--font-heading-family);
   font-style: normal;
   font-weight: 700;
-  font-size: 2.4rem;
+  font-size: 2.8rem;
   letter-spacing: 0.02em;
   text-transform: none;
   white-space: nowrap;
@@ -32,8 +32,7 @@
 /* Two-line nav items for middle-center layout (nav left, wordmark center) */
 @media screen and (min-width: 900px) {
   .site-header__container--middle-center .site-header__inline-menu-list {
-    justify-content: flex-start;
-    padding-left: 5.5rem;
+    justify-content: center;
   }
 
   .site-header__container--middle-center .site-header__link-copy {
