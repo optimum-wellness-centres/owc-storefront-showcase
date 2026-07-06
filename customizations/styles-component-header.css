@@ -14,3 +14,31 @@
     top: calc(100% + 6px);
   }
 }
+
+/* Optimum text wordmark */
+.site-header__wordmark {
+  display: block;
+  font-family: var(--font-heading-family);
+  font-style: normal;
+  font-weight: 700;
+  font-size: 1.6rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  line-height: 1;
+  color: currentColor;
+}
+
+/* Two-line nav items for middle-center layout (nav left, wordmark center) */
+@media screen and (min-width: 900px) {
+  .site-header__container--middle-center .site-header__link-copy {
+    white-space: normal;
+    max-width: 6.5em;
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .site-header__container--middle-center .site-header__link {
+    align-items: center;
+  }
+}
