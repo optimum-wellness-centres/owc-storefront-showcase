@@ -31,6 +31,10 @@
 
 /* Two-line nav items for middle-center layout (nav left, wordmark center) */
 @media screen and (min-width: 900px) {
+  .site-header__container--middle-center .site-header__inline-menu-list {
+    justify-content: center;
+  }
+
   .site-header__container--middle-center .site-header__link-copy {
     white-space: normal;
     max-width: 6.5em;
