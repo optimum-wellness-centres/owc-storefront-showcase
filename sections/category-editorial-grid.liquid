@@ -95,21 +95,19 @@
 
 <style>
 /* ─── Base ─────────────────────────────────────── */
-.cat-grid {
-  overflow-x: hidden;
-}
-
 .cat-grid__inner {
   display: block;
 }
 
-/* #MainContent has theme-wide overflow: hidden (assets/styles-base.css),
-   which clips the scroll container position: sticky needs to stick against.
+/* #MainContent has theme-wide overflow: hidden (assets/styles-base.css). Any
+   ancestor with a non-"visible" computed overflow on EITHER axis becomes a
+   scroll container and silently breaks position: sticky for descendants —
+   this must be a clean "overflow: visible" (not overflow-x/y mixed, which
+   the CSS spec coerces into overflow-y: auto, which still breaks sticky).
    Scoped to pages using this section only. */
 @media screen and (min-width: 900px) {
   main.page-layout__main:has(.cat-grid) {
-    overflow-x: hidden;
-    overflow-y: visible;
+    overflow: visible;
   }
 }
 
