@@ -138,11 +138,14 @@ class CategoryCarousel extends HTMLElement {
     const itemRect = item.getBoundingClientRect();
     const delta = itemRect.left + itemRect.width / 2 - (trackRect.left + trackRect.width / 2);
 
-    if (smooth) {
-      this.track.scrollBy({ left: delta, behavior: 'smooth' });
-    } else {
-      this.track.scrollLeft += delta;
-    }
+    // The track has CSS scroll-behavior: smooth for click-to-center, but that
+    // also hijacks plain `scrollLeft` assignment — without explicitly forcing
+    // "instant" here, the loop-wrap jump animates across the whole track
+    // instead of happening invisibly in one frame.
+    this.track.scrollTo({
+      left: this.track.scrollLeft + delta,
+      behavior: smooth ? 'smooth' : 'instant',
+    });
   }
 }
 
