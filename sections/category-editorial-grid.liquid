@@ -95,21 +95,19 @@
 
 <style>
 /* ─── Base ─────────────────────────────────────── */
-.cat-grid {
-  overflow-x: hidden;
-}
-
 .cat-grid__inner {
   display: block;
 }
 
-/* #MainContent has theme-wide overflow: hidden (assets/styles-base.css),
-   which clips the scroll container position: sticky needs to stick against.
+/* #MainContent has theme-wide overflow: hidden (assets/styles-base.css). Any
+   ancestor with a non-"visible" computed overflow on EITHER axis becomes a
+   scroll container and silently breaks position: sticky for descendants —
+   this must be a clean "overflow: visible" (not overflow-x/y mixed, which
+   the CSS spec coerces into overflow-y: auto, which still breaks sticky).
    Scoped to pages using this section only. */
 @media screen and (min-width: 900px) {
   main.page-layout__main:has(.cat-grid) {
-    overflow-x: hidden;
-    overflow-y: visible;
+    overflow: visible;
   }
 }
 
@@ -122,6 +120,9 @@
   }
 
   .cat-grid__left {
+    /* scrolls into view, then locks in place (sticky) for as long as
+       .cat-grid__right (taller, normal flow) still has content scrolling
+       past beneath it, then releases and scrolls out with the page */
     position: sticky;
     top: 0;
     height: 100vh;
@@ -143,7 +144,7 @@
   }
 
   .cat-grid__panel {
-    /* smaller horizontal section, not a full viewport-height slide */
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -152,7 +153,6 @@
     padding: 3rem 4rem;
     border-bottom: 1px solid #e5e5e5;
     box-sizing: border-box;
-    overflow: hidden;
   }
 
   .cat-grid__panel:last-child {
@@ -161,9 +161,9 @@
 
   .cat-grid__image-wrap {
     width: 100%;
-    aspect-ratio: 16 / 6;
+    aspect-ratio: 5 / 2;
     overflow: hidden;
-    margin-bottom: 1.5rem;
+    margin-bottom: 2rem;
     flex-shrink: 0;
   }
 

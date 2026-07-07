@@ -1,0 +1,140 @@
+/* ─── Layout ───────────────────────────────────── */
+.cat-carousel {
+  padding: 4rem 0;
+  background: var(--cc-bg, #ffffff);
+  color: var(--cc-text, #111111);
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.cat-carousel__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.cat-carousel__header {
+  max-width: 560px;
+  margin: 0 0 2.5rem;
+}
+
+.cat-carousel__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cc-accent, #24407c);
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.cat-carousel__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: inherit;
+}
+
+/* ─── Swiper track ─────────────────────────────── */
+.cat-carousel__swiper {
+  display: block;
+  width: 100%;
+  padding: 1rem 0 0.5rem;
+}
+
+.cat-carousel__item {
+  --cc-card-w: clamp(200px, 60vw, 300px);
+  width: var(--cc-card-w);
+}
+
+/* ─── Card ─────────────────────────────────────── */
+.cat-carousel__card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  transform: scale(0.86);
+  opacity: 0.5;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.45s ease;
+}
+
+.cat-carousel__item.swiper-slide-active .cat-carousel__card {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.cat-carousel__image-wrap {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #e5e5e5;
+}
+
+.cat-carousel__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.cat-carousel__label {
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-align: center;
+}
+
+/* ─── Caption (only visible while centered/active) ─── */
+.cat-carousel__caption {
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  text-align: center;
+  transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
+}
+
+.cat-carousel__item.swiper-slide-active .cat-carousel__caption {
+  max-height: 200px;
+  opacity: 1;
+  margin-top: 0.6rem;
+}
+
+.cat-carousel__caption-text {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--cc-caption-text, #555555);
+}
+
+.cat-carousel__caption-link {
+  display: inline-block;
+  margin-top: 0.6rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cc-accent, #24407c);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+}
+
+/* ─── Inverted (dark) variant ──────────────────── */
+.cat-carousel--inverted {
+  --cc-bg: #14171c;
+  --cc-text: #f5f5f5;
+  --cc-caption-text: #b7bcc4;
+  --cc-accent: #8fa8dd;
+}
+
+.cat-carousel--inverted .cat-carousel__image-wrap {
+  background: #262a31;
+}
+
+@media screen and (min-width: 700px) {
+  .cat-carousel__heading {
+    font-size: 2.4rem;
+  }
+}
