@@ -59,19 +59,15 @@
   aspect-ratio: 5 / 6;
 }
 
-/* Black collection list section */
-#shopify-section-collection-list {
+/* Dark collection list variant — toggle via "Dark section" checkbox in theme editor */
+.collection-list--dark {
   background: #111;
 }
 
-#shopify-section-collection-list .collection-list {
-  background: #111;
-}
-
-#shopify-section-collection-list .type--heading {
+.collection-list--dark .type--heading {
   color: #fff;
 }
 
-#shopify-section-collection-list .collection-card--background-image .collection-card__title {
+.collection-list--dark .collection-card--background-image .collection-card__title {
   color: #fff;
 }
