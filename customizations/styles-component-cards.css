@@ -46,11 +46,12 @@
 }
 
 .collection-card--background-image .collection-card__title {
-  color: #111;
+  color: #333;
   font-size: 1.5rem;
-  letter-spacing: 0.1em;
+  font-family: var(--font-heading-family);
+  font-weight: 400;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  font-weight: 600;
 }
 
 .collection-card--background-image .collection-card__view-more {
