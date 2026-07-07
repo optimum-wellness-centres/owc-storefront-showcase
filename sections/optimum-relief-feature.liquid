@@ -60,7 +60,7 @@
 
         {%- if section.settings.ingredients != blank -%}
           <div class="relief-feature__ingredients">
-            <p class="relief-feature__ingredients-label">Key Ingredients</p>
+            <p class="relief-feature__ingredients-label">Additional Ingredients</p>
             <p class="relief-feature__ingredients-list">{{ section.settings.ingredients }}</p>
           </div>
         {%- endif -%}
@@ -425,7 +425,7 @@
       "type": "text",
       "id": "secondary_link_label",
       "label": "Secondary link label",
-      "default": "Learn more about the formula"
+      "info": "Leave blank to hide. Add once blog post is ready."
     },
     {
       "type": "url",
