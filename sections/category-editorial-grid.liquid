@@ -78,7 +78,6 @@
 <style>
 /* ─── Base ─────────────────────────────────────── */
 .cat-grid {
-  background: #fff;
   overflow: hidden;
 }
 
@@ -86,7 +85,7 @@
   display: block;
 }
 
-/* ─── Desktop: sticky left + scrolling right ───── */
+/* ─── Desktop ───────────────────────────────────── */
 @media screen and (min-width: 900px) {
   .cat-grid__inner {
     display: grid;
@@ -119,20 +118,15 @@
     flex-direction: column;
     justify-content: center;
     text-decoration: none;
-    color: inherit;
+    color: #111;
     padding: 4rem;
     min-height: 100vh;
     border-bottom: 1px solid #e5e5e5;
     box-sizing: border-box;
-    transition: background 0.2s ease;
   }
 
   .cat-grid__panel:last-child {
     border-bottom: none;
-  }
-
-  .cat-grid__panel:hover {
-    background: inherit;
   }
 
   .cat-grid__image-wrap {
@@ -155,7 +149,7 @@
   }
 }
 
-/* ─── Left panel typography ────────────────────── */
+/* ─── Left panel ────────────────────────────────── */
 .cat-grid__eyebrow {
   font-size: 0.72rem;
   letter-spacing: 0.16em;
@@ -179,7 +173,7 @@
 .cat-grid__body {
   font-size: 0.95rem;
   line-height: 1.75;
-  color: #666;
+  color: #555;
   margin: 0 0 2.5rem;
 }
 
@@ -200,7 +194,7 @@
   background: #24407c;
 }
 
-/* ─── Right panel typography ───────────────────── */
+/* ─── Right panels ──────────────────────────────── */
 .cat-grid__panel-content {
   display: flex;
   flex-direction: column;
@@ -244,11 +238,11 @@
 .cat-grid__panel-desc {
   font-size: 0.9rem;
   line-height: 1.65;
-  color: #666;
+  color: #555;
   margin: 0;
 }
 
-/* ─── Mobile: copy above + horizontal scroll ───── */
+/* ─── Mobile ────────────────────────────────────── */
 @media screen and (max-width: 899px) {
   .cat-grid__left {
     padding: 3rem 1.5rem 2rem;
@@ -283,10 +277,11 @@
     width: 80vw;
     scroll-snap-align: start;
     text-decoration: none;
-    color: inherit;
+    color: #111;
     padding: 1.5rem;
     border-right: 1px solid #e5e5e5;
     display: block;
+    box-sizing: border-box;
   }
 
   .cat-grid__panel:last-child {
@@ -312,11 +307,7 @@
   }
 }
 
-/* ─── Dark variant ─────────────────────────────── */
-.cat-grid--dark {
-  background: #111;
-}
-
+/* ─── Dark variant ──────────────────────────────── */
 .cat-grid--dark .cat-grid__left {
   border-right-color: #2a2a2a;
 }
@@ -325,12 +316,33 @@
   color: #6b8fd4;
 }
 
-.cat-grid--dark .cat-grid__heading {
+.cat-grid--dark .cat-grid__heading,
+.cat-grid--dark .cat-grid__panel-title {
   color: #fff;
 }
 
-.cat-grid--dark .cat-grid__body {
+.cat-grid--dark .cat-grid__panel-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+}
+
+.cat-grid--dark .cat-grid__body,
+.cat-grid--dark .cat-grid__panel-desc {
   color: #aaa;
+}
+
+.cat-grid--dark .cat-grid__panel {
+  color: #fff;
+  border-bottom-color: #2a2a2a;
+  border-right-color: #2a2a2a;
+}
+
+.cat-grid--dark .cat-grid__panel:hover {
+  background: #1a1a1a !important;
+}
+
+.cat-grid--dark .cat-grid__panel:hover .cat-grid__panel-title {
+  text-decoration-color: #fff;
 }
 
 .cat-grid--dark .cat-grid__cta {
@@ -341,33 +353,6 @@
 .cat-grid--dark .cat-grid__cta:hover {
   background: #6b8fd4;
   color: #fff;
-}
-
-.cat-grid--dark .cat-grid__panel {
-  border-bottom-color: #2a2a2a;
-  border-right-color: #2a2a2a;
-}
-
-.cat-grid--dark .cat-grid__panel:hover {
-  background: #1a1a1a;
-}
-
-.cat-grid--dark .cat-grid__panel-title {
-  color: #fff;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 500;
-}
-
-.cat-grid--dark .cat-grid__panel-desc {
-  color: #aaa;
-}
-
-.cat-grid--dark .cat-grid__panel-title {
-  color: #fff;
-}
-
-.cat-grid--dark .cat-grid__panel:hover .cat-grid__panel-title {
-  text-decoration-color: #fff;
 }
 
 @media screen and (max-width: 899px) {
@@ -536,6 +521,8 @@
     {
       "name": "Category Editorial Grid",
       "settings": {
+        "left_bg": "#ffffff",
+        "right_bg": "#ffffff",
         "eyebrow": "Curated Wellness",
         "heading": "Optimum Health Starts Here: Premium Wellness Products for Every Need",
         "body": "Discover our curated selection of top-quality products designed to support your health journey. From pain management to sleep enhancement, we offer natural solutions to help you feel your best every day.",
