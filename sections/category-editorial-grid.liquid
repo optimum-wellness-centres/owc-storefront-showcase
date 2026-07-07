@@ -115,11 +115,15 @@
   }
 
   .cat-grid__panel {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     text-decoration: none;
     color: inherit;
     padding: 4rem;
+    min-height: 100vh;
     border-bottom: 1px solid #e5e5e5;
+    box-sizing: border-box;
     transition: background 0.2s ease;
   }
 
@@ -128,7 +132,7 @@
   }
 
   .cat-grid__panel:hover {
-    background: #fafafa;
+    background: inherit;
   }
 
   .cat-grid__image-wrap {
