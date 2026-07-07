@@ -121,32 +121,6 @@
   border-bottom: 1px solid currentColor;
 }
 
-/* ─── Dots ─────────────────────────────────────── */
-.cat-carousel__dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 0.55rem;
-  margin-top: 0.5rem;
-}
-
-.cat-carousel__dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  border: none;
-  padding: 0;
-  background: var(--cc-text, #111111);
-  opacity: 0.25;
-  cursor: pointer;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.cat-carousel__dot.is-active {
-  opacity: 1;
-  transform: scale(1.3);
-}
-
 /* ─── Inverted (dark) variant ──────────────────── */
 .cat-carousel--inverted {
   --cc-bg: #14171c;
