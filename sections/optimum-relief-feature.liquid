@@ -1,0 +1,456 @@
+{%- liquid
+  assign image_first = true
+  if section.settings.layout == 'content-first'
+    assign image_first = false
+  endif
+-%}
+
+<section class="relief-feature relief-feature--{{ section.id }}">
+  <div class="relief-feature__grid{% unless image_first %} relief-feature__grid--reversed{% endunless %}">
+
+    <div class="relief-feature__image-panel">
+      {%- if section.settings.product_image != blank -%}
+        <img
+          src="{{ section.settings.product_image | image_url: width: 900 }}"
+          srcset="{{ section.settings.product_image | image_url: width: 500 }} 500w,
+                  {{ section.settings.product_image | image_url: width: 900 }} 900w"
+          sizes="(min-width: 900px) 50vw, 100vw"
+          alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
+          loading="lazy"
+          class="relief-feature__image"
+        >
+      {%- else -%}
+        {{ 'product-1' | placeholder_svg_tag: 'relief-feature__image relief-feature__image--placeholder' }}
+      {%- endif -%}
+    </div>
+
+    <div class="relief-feature__content-panel">
+      <div class="relief-feature__content">
+
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="relief-feature__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+
+        <h2 class="relief-feature__heading">{{ section.settings.heading }}</h2>
+
+        {%- if section.settings.description != blank -%}
+          <p class="relief-feature__description">{{ section.settings.description }}</p>
+        {%- endif -%}
+
+        <div class="relief-feature__stats">
+          {%- if section.settings.stat_1_value != blank -%}
+            <div class="relief-feature__stat">
+              <span class="relief-feature__stat-value">{{ section.settings.stat_1_value }}</span>
+              <span class="relief-feature__stat-label">{{ section.settings.stat_1_label }}</span>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.stat_2_value != blank -%}
+            <div class="relief-feature__stat">
+              <span class="relief-feature__stat-value">{{ section.settings.stat_2_value }}</span>
+              <span class="relief-feature__stat-label">{{ section.settings.stat_2_label }}</span>
+            </div>
+          {%- endif -%}
+          {%- if section.settings.stat_3_value != blank -%}
+            <div class="relief-feature__stat">
+              <span class="relief-feature__stat-value">{{ section.settings.stat_3_value }}</span>
+              <span class="relief-feature__stat-label">{{ section.settings.stat_3_label }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+
+        {%- if section.settings.ingredients != blank -%}
+          <div class="relief-feature__ingredients">
+            <p class="relief-feature__ingredients-label">Key Ingredients</p>
+            <p class="relief-feature__ingredients-list">{{ section.settings.ingredients }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.button_label != blank -%}
+          <a
+            href="{{ section.settings.button_url }}"
+            class="relief-feature__cta"
+            {% if section.settings.button_url == blank %}aria-disabled="true"{% endif %}
+          >
+            {{ section.settings.button_label }}
+          </a>
+        {%- endif -%}
+
+        {%- if section.settings.secondary_link_label != blank -%}
+          <a href="{{ section.settings.secondary_link_url }}" class="relief-feature__secondary-link">
+            {{ section.settings.secondary_link_label }} &rarr;
+          </a>
+        {%- endif -%}
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% style %}
+  .relief-feature--{{ section.id }} {
+    background: {{ section.settings.section_bg }};
+  }
+
+  .relief-feature--{{ section.id }} .relief-feature__image-panel {
+    background: {{ section.settings.image_panel_bg }};
+  }
+{% endstyle %}
+
+<style>
+.relief-feature {
+  overflow: hidden;
+}
+
+.relief-feature__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+}
+
+.relief-feature__grid--reversed .relief-feature__image-panel {
+  order: 2;
+}
+.relief-feature__grid--reversed .relief-feature__content-panel {
+  order: 1;
+}
+
+/* Image panel */
+.relief-feature__image-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5rem 4rem;
+}
+
+.relief-feature__image {
+  max-height: 500px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.relief-feature__image--placeholder {
+  width: 60%;
+  opacity: 0.3;
+}
+
+/* Content panel */
+.relief-feature__content-panel {
+  display: flex;
+  align-items: center;
+  padding: 5rem 5.5rem;
+  background: #fff;
+}
+
+.relief-feature__content {
+  width: 100%;
+  max-width: 500px;
+}
+
+/* Eyebrow */
+.relief-feature__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #24407c;
+  margin: 0 0 1rem;
+  font-weight: 600;
+}
+
+/* Heading */
+.relief-feature__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: 2.8rem;
+  line-height: 1.05;
+  color: #111;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+/* Description */
+.relief-feature__description {
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #555;
+  margin: 0 0 2.5rem;
+}
+
+/* Stats grid */
+.relief-feature__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #e0e0e0;
+  border-left: 1px solid #e0e0e0;
+  margin-bottom: 2.5rem;
+}
+
+.relief-feature__stat {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1rem;
+  border-right: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  gap: 0.25rem;
+}
+
+.relief-feature__stat-value {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #111;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.relief-feature__stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #999;
+}
+
+/* Ingredients */
+.relief-feature__ingredients {
+  padding: 1.25rem 0;
+  border-top: 1px solid #e0e0e0;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 2.5rem;
+}
+
+.relief-feature__ingredients-label {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.13em;
+  color: #bbb;
+  margin: 0 0 0.35rem;
+}
+
+.relief-feature__ingredients-list {
+  font-size: 0.9rem;
+  color: #444;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* CTA */
+.relief-feature__cta {
+  display: block;
+  background: #111;
+  color: #fff;
+  text-align: center;
+  padding: 1.1rem 2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease;
+  margin-bottom: 1.25rem;
+}
+
+.relief-feature__cta:hover {
+  background: #24407c;
+}
+
+/* Secondary link */
+.relief-feature__secondary-link {
+  display: block;
+  text-align: center;
+  font-size: 0.82rem;
+  color: #888;
+  text-decoration: none;
+  letter-spacing: 0.04em;
+  transition: color 0.2s;
+}
+
+.relief-feature__secondary-link:hover {
+  color: #111;
+}
+
+/* Mobile */
+@media screen and (max-width: 899px) {
+  .relief-feature__grid {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .relief-feature__grid--reversed .relief-feature__image-panel,
+  .relief-feature__grid--reversed .relief-feature__content-panel {
+    order: unset;
+  }
+
+  .relief-feature__image-panel {
+    padding: 3rem 2rem;
+    min-height: 300px;
+  }
+
+  .relief-feature__content-panel {
+    padding: 3rem 1.5rem;
+  }
+
+  .relief-feature__heading {
+    font-size: 2rem;
+  }
+
+  .relief-feature__stat-value {
+    font-size: 1.5rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Relief Feature",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "image-first", "label": "Image left, content right" },
+        { "value": "content-first", "label": "Content left, image right" }
+      ],
+      "default": "image-first"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_image",
+      "label": "Product image"
+    },
+    {
+      "type": "color",
+      "id": "image_panel_bg",
+      "label": "Image panel background",
+      "default": "#f5f5f5"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow label",
+      "default": "Pain Relief & Recovery"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Optimum Relief"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Fast, effective relief for muscle and joint pain — formulated with natural extracts and clinically active ingredients. Non-greasy, colorless, and made in Canada."
+    },
+    {
+      "type": "header",
+      "content": "Stats"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_value",
+      "label": "Stat 1 value",
+      "default": "8%"
+    },
+    {
+      "type": "text",
+      "id": "stat_1_label",
+      "label": "Stat 1 label",
+      "default": "Menthol"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_value",
+      "label": "Stat 2 value",
+      "default": "3%"
+    },
+    {
+      "type": "text",
+      "id": "stat_2_label",
+      "label": "Stat 2 label",
+      "default": "Camphor"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_value",
+      "label": "Stat 3 value",
+      "default": "120ml"
+    },
+    {
+      "type": "text",
+      "id": "stat_3_label",
+      "label": "Stat 3 label",
+      "default": "Made in Canada"
+    },
+    {
+      "type": "header",
+      "content": "Ingredients"
+    },
+    {
+      "type": "text",
+      "id": "ingredients",
+      "label": "Ingredients line",
+      "default": "Aloe Vera · Grape Seed Oil · Wintergreen · Lavender · Thyme"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Primary button label",
+      "default": "Shop Optimum Relief"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "secondary_link_label",
+      "label": "Secondary link label",
+      "default": "Learn more about the formula"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link_url",
+      "label": "Secondary link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Relief Feature",
+      "settings": {
+        "eyebrow": "Pain Relief & Recovery",
+        "heading": "Optimum Relief",
+        "description": "Fast, effective relief for muscle and joint pain — formulated with natural extracts and clinically active ingredients. Non-greasy, colorless, and made in Canada.",
+        "stat_1_value": "8%",
+        "stat_1_label": "Menthol",
+        "stat_2_value": "3%",
+        "stat_2_label": "Camphor",
+        "stat_3_value": "120ml",
+        "stat_3_label": "Made in Canada",
+        "ingredients": "Aloe Vera · Grape Seed Oil · Wintergreen · Lavender · Thyme",
+        "button_label": "Shop Optimum Relief",
+        "secondary_link_label": "Learn more about the formula"
+      }
+    }
+  ]
+}
+{% endschema %}
