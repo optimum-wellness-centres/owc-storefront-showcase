@@ -81,6 +81,10 @@ category-carousel {
   opacity: 1;
 }
 
+.cat-carousel__item[data-clone] .cat-carousel__card {
+  pointer-events: none;
+}
+
 .cat-carousel__image-wrap {
   width: 100%;
   aspect-ratio: 3 / 4;
