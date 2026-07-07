@@ -37,29 +37,16 @@
   color: inherit;
 }
 
-/* ─── Track ────────────────────────────────────── */
-.cat-carousel__track {
-  display: flex;
-  align-items: flex-start;
-  gap: 1.5rem;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  scroll-behavior: smooth;
-  -webkit-overflow-scrolling: touch;
-  scrollbar-width: none;
-  padding: 1rem calc(50% - (var(--cc-card-w) / 2) - 0.75rem) 2.5rem;
-  margin: 0 -2rem;
-}
-
-.cat-carousel__track::-webkit-scrollbar {
-  display: none;
+/* ─── Swiper track ─────────────────────────────── */
+.cat-carousel__swiper {
+  display: block;
+  width: 100%;
+  padding: 1rem 0 0.5rem;
 }
 
 .cat-carousel__item {
   --cc-card-w: clamp(200px, 60vw, 300px);
-  flex: 0 0 var(--cc-card-w);
   width: var(--cc-card-w);
-  scroll-snap-align: center;
 }
 
 /* ─── Card ─────────────────────────────────────── */
@@ -72,13 +59,9 @@
   transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.45s ease;
 }
 
-.cat-carousel__item.is-active .cat-carousel__card {
+.cat-carousel__item.swiper-slide-active .cat-carousel__card {
   transform: scale(1);
   opacity: 1;
-}
-
-.cat-carousel__item[data-clone] .cat-carousel__card {
-  pointer-events: none;
 }
 
 .cat-carousel__image-wrap {
