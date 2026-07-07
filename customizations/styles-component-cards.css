@@ -1,0 +1,59 @@
+/* Modern collection card — text below image, sharp corners, portrait crop */
+.collection-card--background-image .collection-card__container {
+  display: flex;
+  flex-direction: column;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  padding: 0;
+  gap: 0;
+}
+
+.collection-card--background-image .collection-card__image-container {
+  border-radius: 0;
+  overflow: hidden;
+  grid-column: unset;
+  grid-row: unset;
+  padding-top: 120%;
+}
+
+@supports (aspect-ratio: 1) {
+  .collection-card--background-image .collection-card__image-container {
+    aspect-ratio: 5 / 6;
+    padding-top: 0;
+    height: unset;
+    overflow: hidden;
+  }
+}
+
+.collection-card--background-image img {
+  border-radius: 0;
+  transition: transform 0.5s ease;
+}
+
+.collection-card--background-image .collection-card__container--link:hover img {
+  transform: scale(1.04);
+}
+
+.collection-card--background-image .collection-card__content {
+  grid-column: unset;
+  grid-row: unset;
+  position: static;
+  z-index: auto;
+  justify-content: flex-start;
+  padding: 0.85rem 0 0;
+  background: transparent;
+}
+
+.collection-card--background-image .collection-card__title {
+  color: #111;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.collection-card--background-image .collection-card__view-more {
+  border-radius: 0;
+  aspect-ratio: 5 / 6;
+}
