@@ -96,7 +96,7 @@
   transition: max-height 0.4s ease, opacity 0.3s ease, margin 0.4s ease;
 }
 
-.cat-carousel__item.is-active .cat-carousel__caption {
+.cat-carousel__item.swiper-slide-active .cat-carousel__caption {
   max-height: 200px;
   opacity: 1;
   margin-top: 0.6rem;
