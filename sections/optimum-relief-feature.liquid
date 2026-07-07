@@ -28,7 +28,11 @@
       <div class="relief-feature__content">
 
         {%- if section.settings.eyebrow != blank -%}
-          <p class="relief-feature__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- if section.settings.eyebrow_url != blank -%}
+            <a href="{{ section.settings.eyebrow_url }}" class="relief-feature__eyebrow relief-feature__eyebrow--link">{{ section.settings.eyebrow }}</a>
+          {%- else -%}
+            <p class="relief-feature__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
         {%- endif -%}
 
         <h2 class="relief-feature__heading">{{ section.settings.heading }}</h2>
