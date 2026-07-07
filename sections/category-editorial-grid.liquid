@@ -1,4 +1,4 @@
-<section class="cat-grid cat-grid--{{ section.id }}">
+<section class="cat-grid cat-grid--{{ section.id }}{% if section.settings.dark_section %} cat-grid--dark{% endif %}">
 
   {{- 'styles-component-banner.css' | asset_url | stylesheet_tag -}}
 
