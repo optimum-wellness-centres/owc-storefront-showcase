@@ -1,4 +1,4 @@
-<section class="cat-grid cat-grid--{{ section.id }}">
+<section class="cat-grid cat-grid--{{ section.id }}{% if section.settings.dark_section %} cat-grid--dark{% endif %}">
 
   {{- 'styles-component-banner.css' | asset_url | stylesheet_tag -}}
 
@@ -294,6 +294,72 @@
     font-size: 1.2rem;
   }
 }
+
+/* ─── Dark variant ─────────────────────────────── */
+.cat-grid--dark {
+  background: #111;
+}
+
+.cat-grid--dark .cat-grid__left {
+  border-right-color: #2a2a2a;
+}
+
+.cat-grid--dark .cat-grid__eyebrow {
+  color: #6b8fd4;
+}
+
+.cat-grid--dark .cat-grid__heading {
+  color: #fff;
+}
+
+.cat-grid--dark .cat-grid__body {
+  color: #aaa;
+}
+
+.cat-grid--dark .cat-grid__cta {
+  background: #fff;
+  color: #111;
+}
+
+.cat-grid--dark .cat-grid__cta:hover {
+  background: #6b8fd4;
+  color: #fff;
+}
+
+.cat-grid--dark .cat-grid__panel {
+  border-bottom-color: #2a2a2a;
+  border-right-color: #2a2a2a;
+}
+
+.cat-grid--dark .cat-grid__panel:hover {
+  background: #1a1a1a;
+}
+
+.cat-grid--dark .cat-grid__panel-title {
+  color: #fff;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 500;
+}
+
+.cat-grid--dark .cat-grid__panel-desc {
+  color: #aaa;
+}
+
+.cat-grid--dark .cat-grid__panel-link {
+  color: #fff;
+  border-bottom-color: #fff;
+}
+
+.cat-grid--dark .cat-grid__panel:hover .cat-grid__panel-link {
+  color: #6b8fd4;
+  border-bottom-color: #6b8fd4;
+}
+
+@media screen and (max-width: 899px) {
+  .cat-grid--dark .cat-grid__left {
+    border-bottom-color: #2a2a2a;
+  }
+}
 </style>
 
 {% schema %}
@@ -302,6 +368,13 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "dark_section",
+      "label": "Dark section",
+      "default": false,
+      "info": "Black background with white text"
+    },
     {
       "type": "header",
       "content": "Left panel"
