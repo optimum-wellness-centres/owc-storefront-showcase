@@ -42,6 +42,12 @@
   display: block;
   width: 100%;
   padding: 1rem 0 0.5rem;
+  /* Theme-wide reset sets touch-action: manipulation on all <a> tags, which
+     lets the browser claim horizontal drags for native handling before
+     Swiper's own touch handler sees them — swipe silently does nothing.
+     pan-y here (and on the card link below) leaves vertical page-scroll
+     native but hands horizontal gestures to Swiper. */
+  touch-action: pan-y;
 }
 
 .cat-carousel__item {
