@@ -108,6 +108,7 @@
   .cat-grid__inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    grid-template-rows: 300vh; /* 3 panels × 100vh — explicit so height is reliable */
   }
 
   .cat-grid__left {
@@ -129,18 +130,20 @@
   .cat-grid__right {
     display: flex;
     flex-direction: column;
+    height: 100%; /* fill the explicit 300vh grid cell */
   }
 
   .cat-grid__panel {
+    flex: 1; /* each of 3 panels = 100vh */
     display: flex;
     flex-direction: column;
     justify-content: center;
     text-decoration: none;
     color: #111;
     padding: 4rem;
-    min-height: 100vh;
     border-bottom: 1px solid #e5e5e5;
     box-sizing: border-box;
+    overflow: hidden;
   }
 
   .cat-grid__panel:last-child {
@@ -152,6 +155,7 @@
     aspect-ratio: 5 / 2;
     overflow: hidden;
     margin-bottom: 2rem;
+    flex-shrink: 0;
   }
 
   .cat-grid__image {
