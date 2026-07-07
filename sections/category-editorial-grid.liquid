@@ -134,6 +134,10 @@
 
   .cat-grid__panel {
     /* smaller horizontal section, not a full viewport-height slide */
+    flex-shrink: 0; /* overflow:hidden below zeroes the auto min-height flexbox
+                       normally protects content with — pin the size explicitly
+                       so panels overflow .cat-grid__right (and scroll) instead
+                       of being squeezed to fit */
     display: flex;
     flex-direction: column;
     justify-content: center;
