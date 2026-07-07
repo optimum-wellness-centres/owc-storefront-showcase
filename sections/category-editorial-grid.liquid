@@ -108,11 +108,13 @@
   .cat-grid__inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    height: 100vh;
   }
 
   .cat-grid__left {
-    height: 100%;
+    /* taller than the viewport so there's real distance to scroll through
+       while .cat-grid__right stays pinned; content is centered within it,
+       so it visually scrolls up past the locked right side */
+    min-height: 200vh;
     display: flex;
     align-items: center;
     padding: 5rem 5rem 5rem 6rem;
@@ -125,33 +127,25 @@
   }
 
   .cat-grid__right {
-    height: 100%;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: none; /* Firefox */
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow: hidden;
     display: flex;
     flex-direction: column;
-  }
-
-  .cat-grid__right::-webkit-scrollbar {
-    display: none; /* Chrome/Safari/Edge */
+    justify-content: center;
   }
 
   .cat-grid__panel {
-    /* smaller horizontal section, not a full viewport-height slide */
-    flex-shrink: 0; /* overflow:hidden below zeroes the auto min-height flexbox
-                       normally protects content with — pin the size explicitly
-                       so panels overflow .cat-grid__right (and scroll) instead
-                       of being squeezed to fit */
+    flex-shrink: 0;
     display: flex;
     flex-direction: column;
     justify-content: center;
     text-decoration: none;
     color: #111;
-    padding: 3rem 4rem;
+    padding: 1.5rem 3.5rem;
     border-bottom: 1px solid #e5e5e5;
     box-sizing: border-box;
-    overflow: hidden;
   }
 
   .cat-grid__panel:last-child {
@@ -160,9 +154,9 @@
 
   .cat-grid__image-wrap {
     width: 100%;
-    aspect-ratio: 16 / 6;
+    aspect-ratio: 16 / 5;
     overflow: hidden;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1rem;
     flex-shrink: 0;
   }
 
