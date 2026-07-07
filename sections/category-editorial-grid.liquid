@@ -2,6 +2,16 @@
 
   {{- 'styles-component-banner.css' | asset_url | stylesheet_tag -}}
 
+  {% style %}
+    .cat-grid--{{ section.id }} .cat-grid__left {
+      background: {{ section.settings.left_bg }};
+    }
+    .cat-grid--{{ section.id }} .cat-grid__right,
+    .cat-grid--{{ section.id }} .cat-grid__panel {
+      background: {{ section.settings.right_bg }};
+    }
+  {% endstyle %}
+
   <!-- Desktop layout: sticky left + scrolling right -->
   <div class="cat-grid__inner">
 
@@ -348,14 +358,12 @@
   color: #aaa;
 }
 
-.cat-grid--dark .cat-grid__panel-link {
+.cat-grid--dark .cat-grid__panel-title {
   color: #fff;
-  border-bottom-color: #fff;
 }
 
-.cat-grid--dark .cat-grid__panel:hover .cat-grid__panel-link {
-  color: #6b8fd4;
-  border-bottom-color: #6b8fd4;
+.cat-grid--dark .cat-grid__panel:hover .cat-grid__panel-title {
+  text-decoration-color: #fff;
 }
 
 @media screen and (max-width: 899px) {
