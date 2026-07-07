@@ -161,6 +161,16 @@
   color: #24407c;
   margin: 0 0 1rem;
   font-weight: 600;
+  display: block;
+}
+
+.relief-feature__eyebrow--link {
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.relief-feature__eyebrow--link:hover {
+  opacity: 0.65;
 }
 
 /* Heading */
@@ -347,6 +357,12 @@
       "id": "eyebrow",
       "label": "Eyebrow label",
       "default": "Pain Relief & Recovery"
+    },
+    {
+      "type": "url",
+      "id": "eyebrow_url",
+      "label": "Eyebrow link URL",
+      "info": "Optional. Makes the eyebrow label a clickable link."
     },
     {
       "type": "text",
