@@ -6,9 +6,27 @@
     .cat-grid--{{ section.id }} .cat-grid__left {
       background: {{ section.settings.left_bg }};
     }
+    .cat-grid--{{ section.id }} .cat-grid__heading {
+      color: {{ section.settings.left_text }};
+    }
+    .cat-grid--{{ section.id }} .cat-grid__body {
+      color: {{ section.settings.left_text }};
+      opacity: 0.7;
+    }
+    .cat-grid--{{ section.id }} .cat-grid__cta {
+      background: {{ section.settings.left_text }};
+      color: {{ section.settings.left_bg }};
+    }
     .cat-grid--{{ section.id }} .cat-grid__right,
     .cat-grid--{{ section.id }} .cat-grid__panel {
       background: {{ section.settings.right_bg }};
+    }
+    .cat-grid--{{ section.id }} .cat-grid__panel {
+      color: {{ section.settings.right_text }};
+    }
+    .cat-grid--{{ section.id }} .cat-grid__panel-title,
+    .cat-grid--{{ section.id }} .cat-grid__panel-desc {
+      color: {{ section.settings.right_text }};
     }
   {% endstyle %}
 
