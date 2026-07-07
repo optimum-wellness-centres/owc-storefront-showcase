@@ -96,11 +96,21 @@
 <style>
 /* ─── Base ─────────────────────────────────────── */
 .cat-grid {
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 .cat-grid__inner {
   display: block;
+}
+
+/* #MainContent has theme-wide overflow: hidden (assets/styles-base.css),
+   which clips the scroll container position: sticky needs to stick against.
+   Scoped to pages using this section only. */
+@media screen and (min-width: 900px) {
+  main.page-layout__main:has(.cat-grid) {
+    overflow-x: hidden;
+    overflow-y: visible;
+  }
 }
 
 /* ─── Desktop ───────────────────────────────────── */
