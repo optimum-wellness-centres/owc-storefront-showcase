@@ -103,29 +103,16 @@
   display: block;
 }
 
-/* #MainContent has theme-wide overflow: hidden (assets/styles-base.css),
-   which clips the scroll container position: sticky needs to stick against.
-   Scoped to pages using this section only. */
-@media screen and (min-width: 900px) {
-  main.page-layout__main:has(.cat-grid) {
-    overflow-x: hidden;
-    overflow-y: visible;
-  }
-}
-
 /* ─── Desktop ───────────────────────────────────── */
 @media screen and (min-width: 900px) {
   .cat-grid__inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-items: start;
+    height: 100vh;
   }
 
   .cat-grid__left {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    align-self: start;
+    height: 100%;
     display: flex;
     align-items: center;
     padding: 5rem 5rem 5rem 6rem;
@@ -138,6 +125,9 @@
   }
 
   .cat-grid__right {
+    height: 100%;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     display: flex;
     flex-direction: column;
   }
