@@ -1,4 +1,4 @@
-<section class="cat-grid cat-grid--{{ section.id }}{% if section.settings.dark_section %} cat-grid--dark{% endif %}">
+<section class="cat-grid cat-grid--{{ section.id }}">
 
   {{- 'styles-component-banner.css' | asset_url | stylesheet_tag -}}
 
@@ -6,9 +6,27 @@
     .cat-grid--{{ section.id }} .cat-grid__left {
       background: {{ section.settings.left_bg }};
     }
+    .cat-grid--{{ section.id }} .cat-grid__heading {
+      color: {{ section.settings.left_text }};
+    }
+    .cat-grid--{{ section.id }} .cat-grid__body {
+      color: {{ section.settings.left_text }};
+      opacity: 0.7;
+    }
+    .cat-grid--{{ section.id }} .cat-grid__cta {
+      background: {{ section.settings.left_text }};
+      color: {{ section.settings.left_bg }};
+    }
     .cat-grid--{{ section.id }} .cat-grid__right,
     .cat-grid--{{ section.id }} .cat-grid__panel {
       background: {{ section.settings.right_bg }};
+    }
+    .cat-grid--{{ section.id }} .cat-grid__panel {
+      color: {{ section.settings.right_text }};
+    }
+    .cat-grid--{{ section.id }} .cat-grid__panel-title,
+    .cat-grid--{{ section.id }} .cat-grid__panel-desc {
+      color: {{ section.settings.right_text }};
     }
   {% endstyle %}
 
@@ -90,13 +108,13 @@
   .cat-grid__inner {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    align-items: start;
   }
 
   .cat-grid__left {
     position: sticky;
     top: 0;
     height: 100vh;
+    align-self: start;
     display: flex;
     align-items: center;
     padding: 5rem 5rem 5rem 6rem;
@@ -307,59 +325,6 @@
   }
 }
 
-/* ─── Dark variant ──────────────────────────────── */
-.cat-grid--dark .cat-grid__left {
-  border-right-color: #2a2a2a;
-}
-
-.cat-grid--dark .cat-grid__eyebrow {
-  color: #6b8fd4;
-}
-
-.cat-grid--dark .cat-grid__heading,
-.cat-grid--dark .cat-grid__panel-title {
-  color: #fff;
-}
-
-.cat-grid--dark .cat-grid__panel-title {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 500;
-}
-
-.cat-grid--dark .cat-grid__body,
-.cat-grid--dark .cat-grid__panel-desc {
-  color: #aaa;
-}
-
-.cat-grid--dark .cat-grid__panel {
-  color: #fff;
-  border-bottom-color: #2a2a2a;
-  border-right-color: #2a2a2a;
-}
-
-.cat-grid--dark .cat-grid__panel:hover {
-  background: #1a1a1a !important;
-}
-
-.cat-grid--dark .cat-grid__panel:hover .cat-grid__panel-title {
-  text-decoration-color: #fff;
-}
-
-.cat-grid--dark .cat-grid__cta {
-  background: #fff;
-  color: #111;
-}
-
-.cat-grid--dark .cat-grid__cta:hover {
-  background: #6b8fd4;
-  color: #fff;
-}
-
-@media screen and (max-width: 899px) {
-  .cat-grid--dark .cat-grid__left {
-    border-bottom-color: #2a2a2a;
-  }
-}
 </style>
 
 {% schema %}
@@ -369,23 +334,28 @@
   "class": "section",
   "settings": [
     {
-      "type": "checkbox",
-      "id": "dark_section",
-      "label": "Dark section",
-      "default": false,
-      "info": "Black background with white text"
+      "type": "color",
+      "id": "left_bg",
+      "label": "Left — background",
+      "default": "#ffffff"
     },
     {
       "type": "color",
-      "id": "left_bg",
-      "label": "Left panel background",
-      "default": "#ffffff"
+      "id": "left_text",
+      "label": "Left — text colour",
+      "default": "#111111"
     },
     {
       "type": "color",
       "id": "right_bg",
-      "label": "Right panel background",
+      "label": "Right — background",
       "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "right_text",
+      "label": "Right — text colour",
+      "default": "#111111"
     },
     {
       "type": "header",
@@ -522,7 +492,9 @@
       "name": "Category Editorial Grid",
       "settings": {
         "left_bg": "#ffffff",
+        "left_text": "#111111",
         "right_bg": "#ffffff",
+        "right_text": "#111111",
         "eyebrow": "Curated Wellness",
         "heading": "Optimum Health Starts Here: Premium Wellness Products for Every Need",
         "body": "Discover our curated selection of top-quality products designed to support your health journey. From pain management to sleep enhancement, we offer natural solutions to help you feel your best every day.",
