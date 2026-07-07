@@ -1,4 +1,4 @@
-<section class="cat-grid cat-grid--{{ section.id }}{% if section.settings.dark_section %} cat-grid--dark{% endif %}">
+<section class="cat-grid cat-grid--{{ section.id }}">
 
   {{- 'styles-component-banner.css' | asset_url | stylesheet_tag -}}
 
@@ -492,7 +492,9 @@
       "name": "Category Editorial Grid",
       "settings": {
         "left_bg": "#ffffff",
+        "left_text": "#111111",
         "right_bg": "#ffffff",
+        "right_text": "#111111",
         "eyebrow": "Curated Wellness",
         "heading": "Optimum Health Starts Here: Premium Wellness Products for Every Need",
         "body": "Discover our curated selection of top-quality products designed to support your health journey. From pain management to sleep enhancement, we offer natural solutions to help you feel your best every day.",
