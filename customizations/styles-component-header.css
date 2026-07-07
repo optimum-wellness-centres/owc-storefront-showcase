@@ -18,11 +18,11 @@
 /* Optimum text wordmark */
 .site-header__wordmark {
   display: block;
-  font-family: var(--font-heading-family);
+  font-family: 'DM Serif Display', serif;
   font-style: normal;
-  font-weight: 700;
+  font-weight: 400;
   font-size: 2.8rem;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.02em;
   text-transform: none;
   white-space: nowrap;
   line-height: 1;
