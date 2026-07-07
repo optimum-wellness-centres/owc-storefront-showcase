@@ -128,8 +128,13 @@
     height: 100%;
     overflow-y: auto;
     -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; /* Firefox */
     display: flex;
     flex-direction: column;
+  }
+
+  .cat-grid__right::-webkit-scrollbar {
+    display: none; /* Chrome/Safari/Edge */
   }
 
   .cat-grid__panel {
