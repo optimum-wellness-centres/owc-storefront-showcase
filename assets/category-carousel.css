@@ -68,22 +68,31 @@
      its own shadow root, and relying on multi-level color inheritance across
      that boundary flickers as Swiper clones/recycles slides for the loop. */
   color: var(--cc-text, #111111);
-  transform: scale(0.92);
   opacity: 0.75;
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.45s ease;
+  transition: opacity 0.45s ease;
   touch-action: pan-y;
 }
 
 .cat-carousel__item.swiper-slide-active .cat-carousel__card {
-  transform: scale(1);
   opacity: 1;
 }
 
+/* The active-card emphasis scales the IMAGE only, growing upward from a
+   bottom origin — scaling the whole card also scaled and shifted the label,
+   leaving the row of card titles at ragged, uneven baselines. This keeps
+   every label identical and on one line. */
 .cat-carousel__image-wrap {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #e5e5e5;
+  transform: scale(0.92);
+  transform-origin: bottom center;
+  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.cat-carousel__item.swiper-slide-active .cat-carousel__image-wrap {
+  transform: scale(1);
 }
 
 .cat-carousel__image {
@@ -96,9 +105,9 @@
 .cat-carousel__label {
   margin: 0.8rem 0 0;
   font-family: var(--font-heading-family);
-  font-size: 1.2rem;
+  font-size: 0.92rem;
   font-weight: 400;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   text-align: left;
   color: var(--cc-text, #111111);
