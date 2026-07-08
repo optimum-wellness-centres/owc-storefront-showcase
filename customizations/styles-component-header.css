@@ -25,7 +25,7 @@
 
 .site-header__wordmark-image {
   display: block;
-  height: 2.6rem;
+  height: 3.6rem;
   width: auto;
   transition: opacity 0.2s ease;
 }
@@ -37,13 +37,13 @@
   opacity: 0;
 }
 
-.site-header__link:hover .site-header__wordmark-image--default,
-.site-header__link:focus-visible .site-header__wordmark-image--default {
+.site-header:hover .site-header__wordmark-image--default,
+.site-header:focus-within .site-header__wordmark-image--default {
   opacity: 0;
 }
 
-.site-header__link:hover .site-header__wordmark-image--hover,
-.site-header__link:focus-visible .site-header__wordmark-image--hover {
+.site-header:hover .site-header__wordmark-image--hover,
+.site-header:focus-within .site-header__wordmark-image--hover {
   opacity: 1;
 }
 
