@@ -91,17 +91,17 @@
 
 .cat-carousel__index {
   display: block;
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   font-weight: 600;
   letter-spacing: 0.12em;
   color: var(--cc-accent, #24407c);
-  margin: 1rem 0 0;
+  margin: 0.8rem 0 0;
 }
 
 .cat-carousel__label {
-  margin: 0.35rem 0 0;
+  margin: 0.3rem 0 0;
   font-family: var(--font-heading-family);
-  font-size: 1.5rem;
+  font-size: 1.2rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
