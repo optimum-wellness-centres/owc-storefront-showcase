@@ -164,7 +164,7 @@
 .cat-carousel__progress {
   display: flex;
   gap: 6px;
-  margin-top: 2rem;
+  margin-top: 1.5rem;
 }
 
 .cat-carousel__progress-segment {
