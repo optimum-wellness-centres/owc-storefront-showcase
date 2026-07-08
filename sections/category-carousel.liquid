@@ -14,12 +14,24 @@
       </div>
     {%- endif -%}
 
+    {%- liquid
+      # Which category is centered on load: the first block with
+      # "Center this category on load" checked, else the middle block.
+      assign initial_index = section.blocks.size | minus: 1 | divided_by: 2
+      for block in section.blocks
+        if block.settings.default_center
+          assign initial_index = forloop.index0
+          break
+        endif
+      endfor
+    -%}
     <swiper-container
       class="cat-carousel__swiper"
       data-slide-count="{{ section.blocks.size }}"
       slides-per-view="auto"
       centered-slides="true"
       loop="true"
+      initial-slide="{{ initial_index }}"
       space-between="55"
       speed="500"
       mousewheel="true"
