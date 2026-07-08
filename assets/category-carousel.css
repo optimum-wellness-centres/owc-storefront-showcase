@@ -49,11 +49,9 @@
      pan-y here (and on the card link below) leaves vertical page-scroll
      native but hands horizontal gestures to Swiper. */
   touch-action: pan-y;
-  /* Peeking edge slides get hard-clipped mid-letter by the viewport edge,
-     which reads as broken; fade them out instead. Narrow band starting from
-     35% opacity so it softens the cut without swallowing the edge cards. */
-  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35) 0, #000 3.5%, #000 96.5%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35) 0, #000 3.5%, #000 96.5%, rgba(0, 0, 0, 0.35) 100%);
+  /* TEMP: fade disabled for comparison — restore the mask if keeping it.
+     (Was: narrow 3.5% band easing to 35% opacity at the edges, to soften
+     the mid-letter clipping of peeking edge slides.) */
 }
 
 .cat-carousel__item {
