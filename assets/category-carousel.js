@@ -27,35 +27,27 @@ function initCategoryCarousels() {
       );
 
       if (segments.length) {
-        let attemptsLeft = 120; // ~2s at 60fps, then give up rather than loop forever
-
-        const bindProgress = () => {
-          const swiper = swiperEl.swiper;
-          // swiper-container upgrades/initializes asynchronously — if it's
-          // not ready yet, try again on the next frame instead of silently
-          // never binding (this is why clicks worked but progress didn't:
-          // clicks read swiperEl.swiper lazily at click-time, this didn't).
-          if (!swiper) {
-            attemptsLeft -= 1;
-            if (attemptsLeft > 0) requestAnimationFrame(bindProgress);
-            return;
-          }
-
-          const updateProgress = () => {
-            segments.forEach((segment, i) => {
-              segment.classList.toggle('is-active', i === swiper.realIndex);
-            });
-          };
-
-          // realIndex can change from free-mode/mousewheel momentum settling
-          // rather than a discrete slideTo, so listen broadly rather than
-          // relying on just one event name.
-          swiper.on('slideChange', updateProgress);
-          swiper.on('realIndexChange', updateProgress);
-          swiper.on('transitionEnd', updateProgress);
-          updateProgress();
+        const updateProgress = () => {
+          const activeSlide = swiperEl.querySelector('.cat-carousel__item.swiper-slide-active');
+          if (!activeSlide) return;
+          const index = Number(activeSlide.dataset.realIndex);
+          segments.forEach((segment, i) => {
+            segment.classList.toggle('is-active', i === index);
+          });
         };
-        bindProgress();
+
+        // Swiper's realIndex/slideChange event never reliably fired for this
+        // loop + free-mode + mousewheel combination, but the swiper-slide-active
+        // class it applies IS always correct (that's what drives the scale/
+        // caption effects, which work). Watching that class directly instead
+        // of trusting Swiper's JS event API sidesteps the whole problem.
+        const observer = new MutationObserver(updateProgress);
+        observer.observe(swiperEl, {
+          attributes: true,
+          attributeFilter: ['class'],
+          subtree: true,
+        });
+        updateProgress();
       }
     });
 }
