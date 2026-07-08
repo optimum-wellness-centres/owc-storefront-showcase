@@ -54,15 +54,7 @@
      its own shadow root, and relying on multi-level color inheritance across
      that boundary flickers as Swiper clones/recycles slides for the loop. */
   color: var(--cc-text, #111111);
-  transform: scale(0.86);
-  opacity: 0.5;
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1), opacity 0.45s ease;
   touch-action: pan-y;
-}
-
-.cat-carousel__item.swiper-slide-active .cat-carousel__card {
-  transform: scale(1);
-  opacity: 1;
 }
 
 .cat-carousel__image-wrap {
@@ -77,6 +69,11 @@
   height: 100%;
   object-fit: cover;
   display: block;
+  transition: transform 0.5s ease;
+}
+
+.cat-carousel__card:hover .cat-carousel__image {
+  transform: scale(1.04);
 }
 
 .cat-carousel__label {
