@@ -11,56 +11,48 @@
   }
 
   .site-header__inline-menu .site-header__dropdown-menu {
-    top: calc(100% + 6px);
+    top: calc(100% + 16px);
   }
 }
 
-/* Optimum text wordmark */
-.site-header__wordmark {
-  display: block;
-  font-family: 'DM Serif Display', serif;
-  font-style: normal;
-  font-weight: 400;
-  font-size: 2.8rem;
-  letter-spacing: -0.02em;
-  text-transform: none;
-  white-space: nowrap;
-  line-height: 1;
-  color: currentColor;
-}
-
-/* Optimum logo wordmark (image, with color swap on hover) */
+/* Optimum logo — blue by default (blends with hero), swaps to black on
+   hover/focus via a crossfade between two stacked images. */
 .site-header__wordmark-logo {
   position: relative;
   display: inline-block;
-  height: 5.5rem;
+  line-height: 0;
 }
 
 .site-header__wordmark-image {
   display: block;
-  height: 100%;
+  height: 3.6rem;
   width: auto;
+  transition: opacity 0.2s ease;
+}
+
+/* Just enough of a trim to give the cart/search icons room on mobile —
+   they're close to fitting already, so keep this modest. */
+@media screen and (max-width: 899px) {
+  .site-header__wordmark-image {
+    height: 3.2rem;
+  }
 }
 
 .site-header__wordmark-image--hover {
   position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.site-header__link:hover .site-header__wordmark-image--default {
+  top: 0;
+  left: 0;
   opacity: 0;
 }
 
-.site-header__link:hover .site-header__wordmark-image--hover {
+.site-header:hover .site-header__wordmark-image--default,
+.site-header:focus-within .site-header__wordmark-image--default {
+  opacity: 0;
+}
+
+.site-header:hover .site-header__wordmark-image--hover,
+.site-header:focus-within .site-header__wordmark-image--hover {
   opacity: 1;
-}
-
-@media screen and (max-width: 549px) {
-  .site-header__wordmark-logo {
-    height: 3.6rem;
-  }
 }
 
 /* Two-line nav items for middle-center layout (nav left, wordmark center) */
