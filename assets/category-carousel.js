@@ -27,6 +27,8 @@ function initCategoryCarousels() {
       );
 
       if (segments.length) {
+        let attemptsLeft = 120; // ~2s at 60fps, then give up rather than loop forever
+
         const bindProgress = () => {
           const swiper = swiperEl.swiper;
           // swiper-container upgrades/initializes asynchronously — if it's
@@ -34,7 +36,8 @@ function initCategoryCarousels() {
           // never binding (this is why clicks worked but progress didn't:
           // clicks read swiperEl.swiper lazily at click-time, this didn't).
           if (!swiper) {
-            requestAnimationFrame(bindProgress);
+            attemptsLeft -= 1;
+            if (attemptsLeft > 0) requestAnimationFrame(bindProgress);
             return;
           }
 
