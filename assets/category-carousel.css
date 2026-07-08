@@ -174,12 +174,13 @@
   transition: background 0.3s ease;
 }
 
-.cat-carousel__progress-segment.is-active {
-  background: var(--cc-accent, #24407c);
-}
-
 .cat-carousel--inverted .cat-carousel__progress-segment {
   background: rgba(255, 255, 255, 0.2);
+}
+
+.cat-carousel__progress-segment.is-active,
+.cat-carousel--inverted .cat-carousel__progress-segment.is-active {
+  background: var(--cc-accent, #24407c);
 }
 
 /* ─── Inverted (dark) variant ──────────────────── */
