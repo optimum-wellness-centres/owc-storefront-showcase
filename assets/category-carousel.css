@@ -50,9 +50,10 @@
      native but hands horizontal gestures to Swiper. */
   touch-action: pan-y;
   /* Peeking edge slides get hard-clipped mid-letter by the viewport edge,
-     which reads as broken; fade them out instead. */
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%);
+     which reads as broken; fade them out instead. Narrow band starting from
+     35% opacity so it softens the cut without swallowing the edge cards. */
+  -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35) 0, #000 3.5%, #000 96.5%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(to right, rgba(0, 0, 0, 0.35) 0, #000 3.5%, #000 96.5%, rgba(0, 0, 0, 0.35) 100%);
 }
 
 .cat-carousel__item {
