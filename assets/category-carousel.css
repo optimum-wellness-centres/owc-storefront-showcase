@@ -1,6 +1,6 @@
 /* ─── Layout ───────────────────────────────────── */
 .cat-carousel {
-  padding: 3rem 0;
+  padding: 2.25rem 0;
   background: var(--cc-bg, #ffffff);
   color: var(--cc-text, #111111);
   transition: background 0.3s ease, color 0.3s ease;
@@ -14,7 +14,7 @@
 
 .cat-carousel__header {
   max-width: 720px;
-  margin: 0 auto 1.5rem;
+  margin: 0 auto 1.15rem;
   text-align: center;
 }
 
@@ -22,7 +22,7 @@
   font-family: var(--font-heading-family);
   font-style: var(--font-heading-style);
   font-weight: 600;
-  font-size: 2.4rem;
+  font-size: 1.85rem;
   line-height: 1.08;
   letter-spacing: -0.03em;
   margin: 0;
@@ -32,9 +32,9 @@
 .cat-carousel__header::after {
   content: '';
   display: block;
-  width: 44px;
+  width: 34px;
   height: 2px;
-  margin: 1.25rem auto 0;
+  margin: 1rem auto 0;
   background: var(--cc-accent, #24407c);
 }
 
@@ -42,7 +42,7 @@
 .cat-carousel__swiper {
   display: block;
   width: 100%;
-  padding: 1rem 0 0.5rem;
+  padding: 0.75rem 0 0.4rem;
   /* Theme-wide reset sets touch-action: manipulation on all <a> tags, which
      lets the browser claim horizontal drags for native handling before
      Swiper's own touch handler sees them — swipe silently does nothing.
