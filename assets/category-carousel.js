@@ -19,35 +19,39 @@ function initCategoryCarousels() {
         });
       });
 
-      // Segmented progress indicator — one segment per slide, active one
-      // highlighted. Swiper's own built-in pagination lives inside its
-      // shadow DOM, which made it unreliable to restyle from outside.
+      // Segmented progress indicator + shared active-category caption.
+      // Swiper's own built-in pagination lives inside its shadow DOM, which
+      // made it unreliable to restyle from outside.
       const segments = Array.from(
         swiperEl.parentElement.querySelectorAll('[data-cat-carousel-progress-segment]')
       );
+      const captionEl = swiperEl.parentElement.querySelector(
+        '[data-cat-carousel-active-caption]'
+      );
 
-      if (segments.length) {
-        const updateProgress = () => {
+      if (segments.length || captionEl) {
+        const updateActive = () => {
           const activeSlide = swiperEl.querySelector('.cat-carousel__item.swiper-slide-active');
           if (!activeSlide) return;
           const index = Number(activeSlide.dataset.realIndex);
           segments.forEach((segment, i) => {
             segment.classList.toggle('is-active', i === index);
           });
+          if (captionEl) captionEl.textContent = activeSlide.dataset.caption || '';
         };
 
         // Swiper's realIndex/slideChange event never reliably fired for this
         // loop + free-mode + mousewheel combination, but the swiper-slide-active
-        // class it applies IS always correct (that's what drives the scale/
-        // caption effects, which work). Watching that class directly instead
-        // of trusting Swiper's JS event API sidesteps the whole problem.
-        const observer = new MutationObserver(updateProgress);
+        // class it applies IS always correct (that's what drives the scale
+        // effect, which works). Watching that class directly instead of
+        // trusting Swiper's JS event API sidesteps the whole problem.
+        const observer = new MutationObserver(updateActive);
         observer.observe(swiperEl, {
           attributes: true,
           attributeFilter: ['class'],
           subtree: true,
         });
-        updateProgress();
+        updateActive();
       }
     });
 }
