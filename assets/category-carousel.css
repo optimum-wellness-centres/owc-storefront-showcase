@@ -29,13 +29,13 @@
   color: inherit;
 }
 
-.cat-carousel__header::after {
-  content: '';
-  display: block;
-  width: 34px;
-  height: 2px;
-  margin: 1rem auto 0;
-  background: var(--cc-accent, #24407c);
+.cat-carousel__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cc-accent, #24407c);
+  font-weight: 600;
+  margin: 0 0 1rem;
 }
 
 /* ─── Swiper track ─────────────────────────────── */
