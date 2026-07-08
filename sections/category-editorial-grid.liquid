@@ -79,7 +79,10 @@
           </div>
           <div class="cat-grid__panel-content">
             {%- if section.settings[title_key] != blank -%}
-              <h3 class="cat-grid__panel-title">{{ section.settings[title_key] }}</h3>
+              <h3 class="cat-grid__panel-title">
+                <span class="cat-grid__panel-title-text">{{ section.settings[title_key] }}</span>
+                {%- render 'icons', icon: 'arrow', size: '0.62em', class: 'cat-grid__panel-title-arrow' -%}
+              </h3>
             {%- endif -%}
             {%- if section.settings[desc_key] != blank -%}
               <p class="cat-grid__panel-desc">{{ section.settings[desc_key] }}</p>
