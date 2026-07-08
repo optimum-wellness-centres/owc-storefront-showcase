@@ -29,6 +29,40 @@
   color: currentColor;
 }
 
+/* Optimum logo wordmark (image, with color swap on hover) */
+.site-header__wordmark-logo {
+  position: relative;
+  display: inline-block;
+  height: 5.5rem;
+}
+
+.site-header__wordmark-image {
+  display: block;
+  height: 100%;
+  width: auto;
+}
+
+.site-header__wordmark-image--hover {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.site-header__link:hover .site-header__wordmark-image--default {
+  opacity: 0;
+}
+
+.site-header__link:hover .site-header__wordmark-image--hover {
+  opacity: 1;
+}
+
+@media screen and (max-width: 549px) {
+  .site-header__wordmark-logo {
+    height: 3.6rem;
+  }
+}
+
 /* Two-line nav items for middle-center layout (nav left, wordmark center) */
 @media screen and (min-width: 900px) {
   .site-header__container--middle-center .site-header__inline-menu-list {
