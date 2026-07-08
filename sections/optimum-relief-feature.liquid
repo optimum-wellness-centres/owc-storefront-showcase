@@ -127,12 +127,26 @@
   padding: 5rem 4rem;
 }
 
+.relief-feature__image-panel--fill {
+  padding: 0;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
 .relief-feature__image {
   max-height: 500px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   display: block;
+}
+
+.relief-feature__image-panel--fill .relief-feature__image {
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  max-width: none;
+  object-fit: cover;
 }
 
 .relief-feature__image--placeholder {
