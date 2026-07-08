@@ -25,16 +25,34 @@ function initCategoryCarousels() {
       const segments = Array.from(
         swiperEl.parentElement.querySelectorAll('[data-cat-carousel-progress-segment]')
       );
-      const swiper = swiperEl.swiper;
 
-      if (segments.length && swiper) {
-        const updateProgress = () => {
-          segments.forEach((segment, i) => {
-            segment.classList.toggle('is-active', i === swiper.realIndex);
-          });
+      if (segments.length) {
+        const bindProgress = () => {
+          const swiper = swiperEl.swiper;
+          // swiper-container upgrades/initializes asynchronously — if it's
+          // not ready yet, try again on the next frame instead of silently
+          // never binding (this is why clicks worked but progress didn't:
+          // clicks read swiperEl.swiper lazily at click-time, this didn't).
+          if (!swiper) {
+            requestAnimationFrame(bindProgress);
+            return;
+          }
+
+          const updateProgress = () => {
+            segments.forEach((segment, i) => {
+              segment.classList.toggle('is-active', i === swiper.realIndex);
+            });
+          };
+
+          // realIndex can change from free-mode/mousewheel momentum settling
+          // rather than a discrete slideTo, so listen broadly rather than
+          // relying on just one event name.
+          swiper.on('slideChange', updateProgress);
+          swiper.on('realIndexChange', updateProgress);
+          swiper.on('transitionEnd', updateProgress);
+          updateProgress();
         };
-        swiper.on('slideChange', updateProgress);
-        updateProgress();
+        bindProgress();
       }
     });
 }
