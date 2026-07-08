@@ -59,6 +59,7 @@
                   {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'cat-carousel__image cat-carousel__image--placeholder' }}
                 {%- endif -%}
               </div>
+              <span class="cat-carousel__index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
               <p class="cat-carousel__label">{{ collection.title }}</p>
             </a>
             {%- if collection.description != blank -%}
@@ -76,6 +77,7 @@
               <div class="cat-carousel__image-wrap">
                 {{ 'collection-' | append: i | placeholder_svg_tag: 'cat-carousel__image cat-carousel__image--placeholder' }}
               </div>
+              <span class="cat-carousel__index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
               <p class="cat-carousel__label">Collection name</p>
             </a>
             <div class="cat-carousel__caption">
