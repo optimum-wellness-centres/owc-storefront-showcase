@@ -21,12 +21,21 @@
 .cat-carousel__heading {
   font-family: var(--font-heading-family);
   font-style: var(--font-heading-style);
-  font-weight: var(--font-heading-weight);
-  font-size: 2rem;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  font-size: 2.4rem;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   margin: 0;
   color: inherit;
+}
+
+.cat-carousel__header::after {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 2px;
+  margin: 1.25rem auto 0;
+  background: var(--cc-accent, #24407c);
 }
 
 /* ─── Swiper track ─────────────────────────────── */
@@ -80,8 +89,17 @@
   display: block;
 }
 
+.cat-carousel__index {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--cc-accent, #24407c);
+  margin: 1rem 0 0;
+}
+
 .cat-carousel__label {
-  margin: 0.75rem 0 0;
+  margin: 0.35rem 0 0;
   font-family: var(--font-heading-family);
   font-size: 1.5rem;
   font-weight: 400;
@@ -89,6 +107,21 @@
   text-transform: uppercase;
   text-align: left;
   color: var(--cc-text, #111111);
+  display: inline-block;
+  transition: transform 0.25s ease;
+}
+
+.cat-carousel__label::after {
+  content: ' \2192';
+  display: inline-block;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cat-carousel__card:hover .cat-carousel__label::after {
+  opacity: 1;
+  transform: translateX(0);
 }
 
 /* ─── Caption (only visible while centered/active) ─── */
