@@ -19,19 +19,19 @@ function initCategoryCarousels() {
         });
       });
 
-      // Custom progress bar — Swiper's own built-in pagination lives inside
-      // its shadow DOM, which made it unreliable to restyle from outside.
-      // Driving a plain element we own instead gives full control over it.
-      const progressFill = swiperEl.parentElement.querySelector(
-        '[data-cat-carousel-progress-fill]'
+      // Segmented progress indicator — one segment per slide, active one
+      // highlighted. Swiper's own built-in pagination lives inside its
+      // shadow DOM, which made it unreliable to restyle from outside.
+      const segments = Array.from(
+        swiperEl.parentElement.querySelectorAll('[data-cat-carousel-progress-segment]')
       );
-      const slideCount = Number(swiperEl.dataset.slideCount) || 1;
       const swiper = swiperEl.swiper;
 
-      if (progressFill && swiper && slideCount > 1) {
+      if (segments.length && swiper) {
         const updateProgress = () => {
-          const fraction = swiper.realIndex / (slideCount - 1);
-          progressFill.style.transform = `scaleX(${fraction})`;
+          segments.forEach((segment, i) => {
+            segment.classList.toggle('is-active', i === swiper.realIndex);
+          });
         };
         swiper.on('slideChange', updateProgress);
         updateProgress();
