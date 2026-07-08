@@ -3,19 +3,36 @@
   {{ 'category-carousel.css' | asset_url | stylesheet_tag }}
 
   <div class="cat-carousel__inner">
-    {%- if section.settings.heading != blank -%}
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
       <div class="cat-carousel__header">
-        <h2 class="cat-carousel__heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cat-carousel__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="cat-carousel__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
       </div>
     {%- endif -%}
 
+    {%- liquid
+      # Which category is centered on load: the first block with
+      # "Center this category on load" checked, else the middle block.
+      assign initial_index = section.blocks.size | minus: 1 | divided_by: 2
+      for block in section.blocks
+        if block.settings.default_center
+          assign initial_index = forloop.index0
+          break
+        endif
+      endfor
+    -%}
     <swiper-container
       class="cat-carousel__swiper"
       data-slide-count="{{ section.blocks.size }}"
       slides-per-view="auto"
       centered-slides="true"
       loop="true"
-      space-between="24"
+      initial-slide="{{ initial_index }}"
+      space-between="55"
       speed="500"
       mousewheel="true"
       mousewheel-force-to-axis="true"
@@ -85,6 +102,12 @@
   "settings": [
     {
       "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "text",
       "id": "heading",
       "label": "Heading",
       "default": "Find What Your Body Needs"
@@ -112,6 +135,13 @@
           "id": "caption",
           "label": "Caption",
           "info": "Shown below the carousel when this category is centered. Defaults to the collection's description if left blank."
+        },
+        {
+          "type": "checkbox",
+          "id": "default_center",
+          "label": "Center this category on load",
+          "info": "If multiple are checked, the first wins. Falls back to the middle category.",
+          "default": false
         }
       ]
     }

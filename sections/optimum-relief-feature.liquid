@@ -130,8 +130,11 @@
   padding: 5rem 4rem;
 }
 
+/* Not truly edge-to-edge: a generous inset + large radius floats the photo
+   as a rounded card inside the panel (Healf-style) instead of a flush half.
+   Left inset larger than right to nudge the card toward the content panel. */
 .relief-feature__image-panel--fill {
-  padding: 0;
+  padding: 4rem 3rem 4rem 5rem;
   align-items: stretch;
   justify-content: stretch;
 }
@@ -150,6 +153,7 @@
   max-height: none;
   max-width: none;
   object-fit: cover;
+  border-radius: 24px;
 }
 
 .relief-feature__image--placeholder {
@@ -319,7 +323,11 @@
   }
 
   .relief-feature__image-panel--fill {
-    padding: 0;
+    padding: 1.25rem;
+  }
+
+  .relief-feature__image-panel--fill .relief-feature__image {
+    border-radius: 18px;
   }
 
   .relief-feature__content-panel {
