@@ -79,7 +79,10 @@
           </div>
           <div class="cat-grid__panel-content">
             {%- if section.settings[title_key] != blank -%}
-              <h3 class="cat-grid__panel-title">{{ section.settings[title_key] }}</h3>
+              <h3 class="cat-grid__panel-title">
+                <span class="cat-grid__panel-title-text">{{ section.settings[title_key] }}</span>
+                {%- render 'icons', icon: 'arrow', size: '0.62em', class: 'cat-grid__panel-title-arrow' -%}
+              </h3>
             {%- endif -%}
             {%- if section.settings[desc_key] != blank -%}
               <p class="cat-grid__panel-desc">{{ section.settings[desc_key] }}</p>
@@ -246,9 +249,10 @@
   transform-origin: left center;
 }
 
-.cat-grid__panel-title::after {
-  content: ' \2192';
+.cat-grid__panel-title-arrow {
   display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.2em;
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -261,7 +265,7 @@
   transform: scale(1.025);
 }
 
-.cat-grid__panel:hover .cat-grid__panel-title::after {
+.cat-grid__panel:hover .cat-grid__panel-title-arrow {
   opacity: 1;
   transform: translateX(0);
 }

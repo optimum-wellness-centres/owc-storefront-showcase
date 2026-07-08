@@ -1,0 +1,131 @@
+/* ─── Layout ───────────────────────────────────── */
+.newsletter-modern {
+  padding: 4.5rem 0;
+  background: var(--nlm-bg, #ffffff);
+  color: var(--nlm-text, #111111);
+  text-align: center;
+}
+
+.newsletter-modern__inner {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.newsletter-modern__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nlm-accent, #24407c);
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.newsletter-modern__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: 600;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.85rem;
+  color: inherit;
+}
+
+.newsletter-modern__body {
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: var(--nlm-muted, #666666);
+  margin: 0 0 2.25rem;
+}
+
+/* ─── Form (reuses snippets/newsletter-form.liquid for real submission
+   to Shopify's customer list — only the visual layer is custom) ─── */
+.newsletter-modern__form-wrap {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.newsletter-modern .newsletter-form__input-wrapper {
+  position: relative;
+}
+
+.newsletter-modern .newsletter-form__input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--nlm-border, rgba(0, 0, 0, 0.2));
+  border-radius: 0;
+  padding: 0.8rem 2.5rem 0.8rem 0;
+  font-size: 0.95rem;
+  color: var(--nlm-text, #111111);
+  transition: border-color 0.25s ease;
+}
+
+.newsletter-modern .newsletter-form__input:focus {
+  outline: none;
+  border-bottom-color: var(--nlm-accent, #24407c);
+}
+
+.newsletter-modern .newsletter-form__input::placeholder {
+  color: var(--nlm-muted, #888888);
+  opacity: 1;
+}
+
+.newsletter-modern .newsletter-form__button {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  background: transparent;
+  border: none;
+  padding: 0.4rem;
+  color: var(--nlm-accent, #24407c);
+  cursor: pointer;
+  opacity: 0.8;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.newsletter-modern .newsletter-form__button:hover {
+  opacity: 1;
+  transform: translateY(-50%) translateX(3px);
+}
+
+.newsletter-modern .newsletter-form__icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+
+.newsletter-modern .form-message {
+  margin-top: 0.9rem;
+  font-size: 0.82rem;
+  justify-content: center;
+}
+
+.newsletter-modern .form-message__icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+.newsletter-modern__microcopy {
+  margin: 1.1rem 0 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--nlm-muted, #999999);
+}
+
+/* ─── Inverted (dark) variant ──────────────────── */
+.newsletter-modern--inverted {
+  --nlm-bg: #000000;
+  --nlm-text: #f5f5f5;
+  --nlm-muted: #9a9a9a;
+  --nlm-border: rgba(255, 255, 255, 0.25);
+  --nlm-accent: #8fa8dd;
+}
+
+@media screen and (min-width: 700px) {
+  .newsletter-modern__heading {
+    font-size: 2.3rem;
+  }
+}
