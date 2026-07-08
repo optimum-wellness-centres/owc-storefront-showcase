@@ -13,8 +13,9 @@
 }
 
 .cat-carousel__header {
-  max-width: 560px;
-  margin: 0 0 2.5rem;
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  text-align: center;
 }
 
 .cat-carousel__heading {
