@@ -80,9 +80,9 @@
 }
 
 .cat-carousel__label {
-  margin: 0.9rem 0 0;
+  margin: 1rem 0 0;
   font-family: var(--font-heading-family);
-  font-size: 1rem;
+  font-size: 1.5rem;
   font-weight: 400;
   letter-spacing: 0.08em;
   text-transform: uppercase;
