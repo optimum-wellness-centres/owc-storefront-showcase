@@ -158,6 +158,41 @@
   border-bottom: 1px solid currentColor;
 }
 
+/* ─── Progress bar (plain element we own — not Swiper's built-in
+   pagination, which lives inside its shadow DOM and can't reliably be
+   restyled from outside) ─── */
+.cat-carousel__progress {
+  position: relative;
+  height: 5px;
+  margin-top: 2rem;
+  background: rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.cat-carousel__progress-fill {
+  position: absolute;
+  inset: 0;
+  transform-origin: left center;
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+  background-color: #ffffff;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.4'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, #ffffff 0%, #cfcfcf 45%, #ffffff 100%);
+  background-repeat: repeat, no-repeat;
+  background-size: 8px 8px, 220% 100%;
+  animation: cat-carousel-noise-drift 6s linear infinite;
+}
+
+@keyframes cat-carousel-noise-drift {
+  0% { background-position: 0 0, 0% 0; }
+  100% { background-position: 60px 0, 100% 0; }
+}
+
+.cat-carousel--inverted .cat-carousel__progress {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 /* ─── Inverted (dark) variant ──────────────────── */
 .cat-carousel--inverted {
   --cc-bg: #000000;
