@@ -52,7 +52,7 @@
 }
 
 .cat-carousel__item {
-  --cc-card-w: clamp(220px, 62vw, 340px);
+  --cc-card-w: clamp(175px, 48vw, 265px);
   width: var(--cc-card-w);
 }
 
