@@ -13,7 +13,9 @@
         <img
           src="{{ section.settings.product_image | image_url: width: 900 }}"
           srcset="{{ section.settings.product_image | image_url: width: 500 }} 500w,
-                  {{ section.settings.product_image | image_url: width: 900 }} 900w"
+                  {{ section.settings.product_image | image_url: width: 900 }} 900w,
+                  {{ section.settings.product_image | image_url: width: 1400 }} 1400w,
+                  {{ section.settings.product_image | image_url: width: 1800 }} 1800w"
           sizes="(min-width: 900px) 50vw, 100vw"
           alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
           loading="lazy"
