@@ -1,3 +1,11 @@
+{%- liquid
+  if section.settings.collection_list.count > 0
+    assign slide_count = section.settings.collection_list.count
+  else
+    assign slide_count = 5
+  endif
+-%}
+
 <section class="cat-carousel cat-carousel--{{ section.id }}{% if section.settings.invert_colors %} cat-carousel--inverted{% endif %}">
 
   {{ 'category-carousel.css' | asset_url | stylesheet_tag }}
@@ -11,7 +19,7 @@
 
     <swiper-container
       class="cat-carousel__swiper"
-      data-slide-count="{{ section.blocks.size }}"
+      data-slide-count="{{ slide_count }}"
       slides-per-view="auto"
       centered-slides="true"
       loop="true"
@@ -22,50 +30,57 @@
       free-mode="true"
       free-mode-sticky="true"
     >
-      {%- for block in section.blocks -%}
-        {%- liquid
-          assign collection = block.settings.collection
-          if block.settings.caption != blank
-            assign caption_text = block.settings.caption
-          elsif collection != blank and collection.description != blank
-            assign caption_text = collection.description | strip_html | truncate: 140
-          else
-            assign caption_text = ''
-          endif
-        -%}
-        <swiper-slide
-          class="cat-carousel__item"
-          data-real-index="{{ forloop.index0 }}"
-          data-caption="{{ caption_text | escape }}"
-          {{ block.shopify_attributes }}
-        >
-          <a href="{{ collection.url | default: '#' }}" class="cat-carousel__card" data-cat-carousel-card>
-            <div class="cat-carousel__image-wrap">
-              {%- if collection.featured_image != blank -%}
-                <img
-                  src="{{ collection.featured_image | image_url: width: 700 }}"
-                  srcset="{{ collection.featured_image | image_url: width: 400 }} 400w,
-                          {{ collection.featured_image | image_url: width: 700 }} 700w"
-                  sizes="(min-width: 700px) 300px, 60vw"
-                  alt="{{ collection.featured_image.alt | default: collection.title | escape }}"
-                  loading="lazy"
-                  class="cat-carousel__image"
-                >
-              {%- else -%}
-                {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'cat-carousel__image cat-carousel__image--placeholder' }}
-              {%- endif -%}
+      {%- if section.settings.collection_list.count > 0 -%}
+        {%- for collection in section.settings.collection_list -%}
+          <swiper-slide class="cat-carousel__item" data-real-index="{{ forloop.index0 }}">
+            <a href="{{ collection.url }}" class="cat-carousel__card" data-cat-carousel-card>
+              <div class="cat-carousel__image-wrap">
+                {%- if collection.featured_image != blank -%}
+                  <img
+                    src="{{ collection.featured_image | image_url: width: 700 }}"
+                    srcset="{{ collection.featured_image | image_url: width: 400 }} 400w,
+                            {{ collection.featured_image | image_url: width: 700 }} 700w"
+                    sizes="(min-width: 700px) 300px, 60vw"
+                    alt="{{ collection.featured_image.alt | default: collection.title | escape }}"
+                    loading="lazy"
+                    class="cat-carousel__image"
+                  >
+                {%- else -%}
+                  {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'cat-carousel__image cat-carousel__image--placeholder' }}
+                {%- endif -%}
+              </div>
+              <span class="cat-carousel__index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <p class="cat-carousel__label">{{ collection.title }}</p>
+            </a>
+            {%- if collection.description != blank -%}
+              <div class="cat-carousel__caption">
+                <p class="cat-carousel__caption-text">{{ collection.description | strip_html | truncate: 140 }}</p>
+                <a href="{{ collection.url }}" class="cat-carousel__caption-link">Shop {{ collection.title }}</a>
+              </div>
+            {%- endif -%}
+          </swiper-slide>
+        {%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..5) -%}
+          <swiper-slide class="cat-carousel__item" data-real-index="{{ forloop.index0 }}">
+            <a href="#" class="cat-carousel__card" data-cat-carousel-card>
+              <div class="cat-carousel__image-wrap">
+                {{ 'collection-' | append: i | placeholder_svg_tag: 'cat-carousel__image cat-carousel__image--placeholder' }}
+              </div>
+              <span class="cat-carousel__index">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <p class="cat-carousel__label">Collection name</p>
+            </a>
+            <div class="cat-carousel__caption">
+              <p class="cat-carousel__caption-text">Select your store's collections below to show each one's title, image, and description here.</p>
             </div>
-            <p class="cat-carousel__label">{{ collection.title | default: 'Collection name' }}</p>
-          </a>
-        </swiper-slide>
-      {%- endfor -%}
+          </swiper-slide>
+        {%- endfor -%}
+      {%- endif -%}
     </swiper-container>
 
-    <p class="cat-carousel__active-caption" data-cat-carousel-active-caption></p>
-
-    {%- if section.blocks.size > 1 -%}
+    {%- if slide_count > 1 -%}
       <div class="cat-carousel__progress" data-cat-carousel-progress>
-        {%- for block in section.blocks -%}
+        {%- for i in (1..slide_count) -%}
           <span class="cat-carousel__progress-segment" data-cat-carousel-progress-segment></span>
         {%- endfor -%}
       </div>
@@ -90,42 +105,22 @@
       "default": "Find What Your Body Needs"
     },
     {
+      "type": "collection_list",
+      "id": "collection_list",
+      "label": "Collections",
+      "info": "Each collection's title, image, and description are pulled in automatically.",
+      "limit": 16
+    },
+    {
       "type": "checkbox",
       "id": "invert_colors",
       "label": "Invert colors (dark background)",
       "default": true
     }
   ],
-  "blocks": [
-    {
-      "type": "category",
-      "name": "Category",
-      "settings": [
-        {
-          "type": "collection",
-          "id": "collection",
-          "label": "Collection",
-          "info": "Title, image, and description are pulled in automatically."
-        },
-        {
-          "type": "text",
-          "id": "caption",
-          "label": "Caption",
-          "info": "Shown below the carousel when this category is centered. Defaults to the collection's description if left blank."
-        }
-      ]
-    }
-  ],
   "presets": [
     {
-      "name": "Category Carousel",
-      "blocks": [
-        { "type": "category" },
-        { "type": "category" },
-        { "type": "category" },
-        { "type": "category" },
-        { "type": "category" }
-      ]
+      "name": "Category Carousel"
     }
   ]
 }

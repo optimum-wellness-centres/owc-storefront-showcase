@@ -8,15 +8,12 @@
 <section class="relief-feature relief-feature--{{ section.id }}">
   <div class="relief-feature__grid{% unless image_first %} relief-feature__grid--reversed{% endunless %}">
 
-    <div class="relief-feature__image-panel{% if section.settings.image_fill %} relief-feature__image-panel--fill{% endif %}">
+    <div class="relief-feature__image-panel">
       {%- if section.settings.product_image != blank -%}
         <img
           src="{{ section.settings.product_image | image_url: width: 900 }}"
           srcset="{{ section.settings.product_image | image_url: width: 500 }} 500w,
-                  {{ section.settings.product_image | image_url: width: 900 }} 900w,
-                  {{ section.settings.product_image | image_url: width: 1400 }} 1400w,
-                  {{ section.settings.product_image | image_url: width: 1800 }} 1800w,
-                  {{ section.settings.product_image | image_url: width: 2600 }} 2600w"
+                  {{ section.settings.product_image | image_url: width: 900 }} 900w"
           sizes="(min-width: 900px) 50vw, 100vw"
           alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
           loading="lazy"
@@ -130,26 +127,12 @@
   padding: 5rem 4rem;
 }
 
-.relief-feature__image-panel--fill {
-  padding: 0;
-  align-items: stretch;
-  justify-content: stretch;
-}
-
 .relief-feature__image {
   max-height: 500px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
   display: block;
-}
-
-.relief-feature__image-panel--fill .relief-feature__image {
-  width: 100%;
-  height: 100%;
-  max-height: none;
-  max-width: none;
-  object-fit: cover;
 }
 
 .relief-feature__image--placeholder {
@@ -318,10 +301,6 @@
     min-height: 300px;
   }
 
-  .relief-feature__image-panel--fill {
-    padding: 0;
-  }
-
   .relief-feature__content-panel {
     padding: 3rem 1.5rem;
   }
@@ -356,13 +335,6 @@
       "type": "image_picker",
       "id": "product_image",
       "label": "Product image"
-    },
-    {
-      "type": "checkbox",
-      "id": "image_fill",
-      "label": "Fill image panel edge-to-edge",
-      "info": "Crops the image to fill the full box instead of centering it within padding.",
-      "default": false
     },
     {
       "type": "color",
