@@ -8,7 +8,7 @@
 <section class="relief-feature relief-feature--{{ section.id }}">
   <div class="relief-feature__grid{% unless image_first %} relief-feature__grid--reversed{% endunless %}">
 
-    <div class="relief-feature__image-panel">
+    <div class="relief-feature__image-panel{% if section.settings.image_fill %} relief-feature__image-panel--fill{% endif %}">
       {%- if section.settings.product_image != blank -%}
         <img
           src="{{ section.settings.product_image | image_url: width: 900 }}"
