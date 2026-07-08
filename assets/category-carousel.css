@@ -21,7 +21,10 @@
 .cat-carousel__heading {
   font-family: var(--font-heading-family);
   font-style: var(--font-heading-style);
-  font-weight: 600;
+  /* The theme only loads the heading font at its configured weight — any
+     hardcoded heavier value gets faux-bolded by the browser (smeared
+     outlines), which is why this once looked "too bold". */
+  font-weight: var(--font-heading-weight);
   font-size: 1.85rem;
   line-height: 1.08;
   letter-spacing: -0.03em;
