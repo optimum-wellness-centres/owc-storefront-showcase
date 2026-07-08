@@ -1,17 +1,17 @@
 {% style %}
   .cat-carousel--{{ section.id }} swiper-container::part(pagination) {
     position: static;
-    margin-top: 1.5rem;
+    margin-top: 2rem;
   }
 
-  .cat-carousel--{{ section.id }} swiper-container::part(bullet) {
+  .cat-carousel--{{ section.id }} swiper-container::part(progressbar) {
     background: var(--cc-text, #111111);
-    opacity: 0.25;
+    opacity: 0.15;
+    height: 1px;
   }
 
-  .cat-carousel--{{ section.id }} swiper-container::part(bullet-active) {
+  .cat-carousel--{{ section.id }} swiper-container::part(progressbar-fill) {
     background: var(--cc-accent, #24407c);
-    opacity: 1;
   }
 {% endstyle %}
 
@@ -34,7 +34,7 @@
       space-between="24"
       speed="500"
       pagination="true"
-      pagination-clickable="true"
+      pagination-type="progressbar"
       mousewheel="true"
       mousewheel-force-to-axis="true"
       free-mode="true"
