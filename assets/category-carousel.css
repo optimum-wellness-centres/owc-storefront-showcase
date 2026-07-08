@@ -169,7 +169,10 @@
 
 /* ─── Inverted (dark) variant ──────────────────── */
 .cat-carousel--inverted {
-  --cc-bg: #000000;
+  /* Deep blue-cast ink, not pure #000 — pure black next to the store's soft
+     white editorial sections reads harsh/void; the subtle brand-navy cast
+     keeps it in the same palette family. */
+  --cc-bg: #0c111c;
   --cc-text: #f5f5f5;
   --cc-caption-text: #b7bcc4;
   --cc-accent: #8fa8dd;
@@ -177,18 +180,6 @@
 
 .cat-carousel--inverted .cat-carousel__image-wrap {
   background: #262a31;
-}
-
-.cat-carousel--inverted .cat-carousel__heading {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-}
-
-.cat-carousel--inverted .cat-carousel__label {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 400;
-  letter-spacing: 0.06em;
 }
 
 @media screen and (min-width: 700px) {
