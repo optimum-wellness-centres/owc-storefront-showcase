@@ -79,22 +79,15 @@
   opacity: 1;
 }
 
-/* The active-card emphasis scales the IMAGE only, growing upward from a
-   bottom origin — scaling the whole card also scaled and shifted the label,
-   leaving the row of card titles at ragged, uneven baselines. This keeps
-   every label identical and on one line. */
+/* No size emphasis on the active card — all images identical; the centered
+   slide is indicated by the opacity dim on its neighbours, the caption
+   below, and the progress bar. (Snap-to-center itself is Swiper's
+   centered-slides + free-mode-sticky, independent of any styling.) */
 .cat-carousel__image-wrap {
   width: 100%;
   aspect-ratio: 4 / 5;
   overflow: hidden;
   background: #e5e5e5;
-  transform: scale(0.92);
-  transform-origin: bottom center;
-  transition: transform 0.45s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.cat-carousel__item.swiper-slide-active .cat-carousel__image-wrap {
-  transform: scale(1);
 }
 
 .cat-carousel__image {
