@@ -3,9 +3,14 @@
   {{ 'category-carousel.css' | asset_url | stylesheet_tag }}
 
   <div class="cat-carousel__inner">
-    {%- if section.settings.heading != blank -%}
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
       <div class="cat-carousel__header">
-        <h2 class="cat-carousel__heading">{{ section.settings.heading }}</h2>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="cat-carousel__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="cat-carousel__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
       </div>
     {%- endif -%}
 
@@ -83,6 +88,12 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Shop by Category"
+    },
     {
       "type": "text",
       "id": "heading",
