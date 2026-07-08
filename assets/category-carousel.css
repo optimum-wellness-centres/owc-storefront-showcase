@@ -1,6 +1,6 @@
 /* ─── Layout ───────────────────────────────────── */
 .cat-carousel {
-  padding: 4rem 0;
+  padding: 3rem 0;
   background: var(--cc-bg, #ffffff);
   color: var(--cc-text, #111111);
   transition: background 0.3s ease, color 0.3s ease;
@@ -9,12 +9,12 @@
 .cat-carousel__inner {
   max-width: 1400px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 1.5rem;
 }
 
 .cat-carousel__header {
   max-width: 720px;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2rem;
   text-align: center;
 }
 
