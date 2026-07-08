@@ -1,8 +1,11 @@
 /*
- * Desktop only: anchor dropdown menus to the nav row, not the full header height.
- * The large logo inflates --site-header-height, pushing dropdowns far below nav items.
- * Making .site-header__inline-menu the positioned ancestor and using top: 100% fixes this.
- * Scoped to min-width: 900px so mobile drawer is unaffected.
+ * Desktop only: nav dropdowns render as a left-anchored side panel (not
+ * anchored under the individual nav item) — white background, black text,
+ * near-instant appearance, spanning a generous width/height of the
+ * viewport. Scoped to min-width: 900px so mobile drawer is unaffected, and
+ * scoped to .site-header__inline-menu so the separate localization
+ * (language/currency) dropdown, which reuses .site-header__dropdown-menu
+ * outside the inline nav, is unaffected.
  * Note: if mega menus are ever enabled, they will need a breakout override here.
  */
 @media screen and (min-width: 900px) {
@@ -11,7 +14,29 @@
   }
 
   .site-header__inline-menu .site-header__dropdown-menu {
-    top: calc(100% + 16px);
+    position: fixed;
+    left: 0;
+    top: var(--site-header-height);
+    width: 27vw;
+    min-width: 320px;
+    height: calc(100vh - var(--site-header-height));
+    transform: none;
+    transition-duration: 80ms;
+  }
+
+  .site-header__inline-menu .site-header__dropdown-menu-list {
+    background-color: #ffffff;
+    color: #000000;
+    height: 100%;
+    max-height: none;
+    border: none;
+    box-shadow: var(--box-shadow--bottom);
+    padding: var(--space-large) var(--space-medium);
+  }
+
+  .site-header__inline-menu .site-header__dropdown-menu-link {
+    color: #000000;
+    font-size: 1rem;
   }
 }
 
