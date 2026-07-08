@@ -30,6 +30,14 @@
   transition: opacity 0.2s ease;
 }
 
+/* Just enough of a trim to give the cart/search icons room on mobile —
+   they're close to fitting already, so keep this modest. */
+@media screen and (max-width: 899px) {
+  .site-header__wordmark-image {
+    height: 3.2rem;
+  }
+}
+
 .site-header__wordmark-image--hover {
   position: absolute;
   top: 0;
