@@ -77,6 +77,12 @@
         {%- endfor -%}
       {%- endif -%}
     </swiper-container>
+
+    {%- if slide_count > 1 -%}
+      <div class="cat-carousel__progress" data-cat-carousel-progress>
+        <div class="cat-carousel__progress-fill" data-cat-carousel-progress-fill></div>
+      </div>
+    {%- endif -%}
   </div>
 
 </section>
