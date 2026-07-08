@@ -126,7 +126,7 @@
 
 /* ─── Inverted (dark) variant ──────────────────── */
 .cat-carousel--inverted {
-  --cc-bg: #14171c;
+  --cc-bg: #000000;
   --cc-text: #f5f5f5;
   --cc-caption-text: #b7bcc4;
   --cc-accent: #8fa8dd;
