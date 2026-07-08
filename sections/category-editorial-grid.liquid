@@ -249,9 +249,10 @@
   transform-origin: left center;
 }
 
-.cat-grid__panel-title::after {
-  content: ' \2192';
+.cat-grid__panel-title-arrow {
   display: inline-block;
+  vertical-align: middle;
+  margin-left: 0.45em;
   opacity: 0;
   transform: translateX(-6px);
   transition: opacity 0.25s ease, transform 0.25s ease;
@@ -264,7 +265,7 @@
   transform: scale(1.025);
 }
 
-.cat-grid__panel:hover .cat-grid__panel-title::after {
+.cat-grid__panel:hover .cat-grid__panel-title-arrow {
   opacity: 1;
   transform: translateX(0);
 }
