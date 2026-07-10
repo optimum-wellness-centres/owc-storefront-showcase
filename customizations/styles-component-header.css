@@ -1,18 +1,72 @@
 /*
- * Desktop only: anchor dropdown menus to the nav row, not the full header height.
- * The large logo inflates --site-header-height, pushing dropdowns far below nav items.
- * Making .site-header__inline-menu the positioned ancestor and using top: 100% fixes this.
- * Scoped to min-width: 900px so mobile drawer is unaffected.
- * Note: if mega menus are ever enabled, they will need a breakout override here.
+ * Desktop only: Healf-style nav panels.
+ * The panel's positioned ancestor is .site-header itself (made relative
+ * below), so the geometry is pure edge-anchoring with no pixel offsets:
+ *  - top: 100%  -> begins exactly where the white header band ends
+ *  - left: 0    -> flush with the viewport's left edge, same for all three
+ *  - height: 90vh -> matches the hero's height ratio (banner_height_desktop),
+ *    so the panel bottom lands on the hero's bottom at any zoom level.
  */
 @media screen and (min-width: 900px) {
-  .site-header__inline-menu {
+  .site-header {
     position: relative;
   }
 
-  .site-header__inline-menu .site-header__dropdown-menu {
-    top: calc(100% + 16px);
+  .site-header__inline-menu .site-header__dropdown-menu.dropdown-panel {
+    top: 100%;
+    left: 0;
+    /* Fade in place — the default slide-down animation starts the panel
+       shifted up, flashing an overlap over the nav band mid-transition. */
+    transform: translateY(0);
+    width: min(560px, 58vw);
+    /* Measured by header-hover-menu.js to land exactly on the hero's
+       bottom edge; the vh value is only a fallback for pages without a
+       hero banner. */
+    height: var(--nav-panel-height, 78vh);
+    overflow-y: auto;
+    background-color: var(--color-site-header-bg);
+    border: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
+    border-top: 0;
+    border-left: 0;
+    box-shadow: 0 18px 40px -18px var(--color-box-shadow);
+    /* Left padding measured by header-hover-menu.js so the link column
+       aligns exactly with the first nav item at any width/zoom. */
+    padding: 1.6rem 2.4rem 2.4rem var(--nav-panel-pad-left, 3.75rem);
   }
+}
+
+/* Utility group: Bestsellers / Shop All — stacked like the other groups,
+   set apart by a hairline */
+.dropdown-panel__utility {
+  padding-bottom: 1.3rem;
+  margin-bottom: 1.5rem;
+  border-bottom: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
+}
+
+.dropdown-panel__utility:empty {
+  display: none;
+}
+
+/* Audience group: Men / Women / Children */
+.dropdown-panel__audience {
+  margin-bottom: 1.5rem;
+}
+
+.dropdown-panel__audience:not(:empty) + .dropdown-panel__categories {
+  padding-top: 1.3rem;
+  border-top: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
+}
+
+.dropdown-panel .site-header__dropdown-menu-link {
+  display: block;
+  padding: 0.42rem 0;
+  text-decoration: none;
+}
+
+.dropdown-panel .site-header__dropdown-menu-link:hover {
+  text-decoration: underline;
+  text-decoration-color: hsla(var(--color-link-raw), 0.3);
+  text-underline-offset: var(--link-underline-offset);
 }
 
 /* Optimum logo — blue by default (blends with hero), swaps to black on
@@ -58,7 +112,7 @@
 /* Two-line nav items for middle-center layout (nav left, wordmark center) */
 @media screen and (min-width: 900px) {
   .site-header__container--middle-center .site-header__inline-menu-list {
-    justify-content: center;
+    justify-content: flex-start;
   }
 
   .site-header__container--middle-center .site-header__link-copy {
