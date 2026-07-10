@@ -77,3 +77,95 @@
   font-weight: 400;
   color: hsla(var(--color-foreground-raw), 0.55);
 }
+
+/* ─── Collapsed-filters mode polish (Healf-style "Show Filters" bar) ──── */
+.facets__drawer-opener-button {
+  border: 1px solid hsla(var(--color-foreground-raw), 0.14);
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 400;
+  min-height: 2.6rem;
+  padding-left: 1.15rem;
+  padding-right: 1.15rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.facets__drawer-opener-button:hover {
+  background-color: hsla(var(--color-foreground-raw), 0.04);
+  box-shadow: none;
+}
+
+/* Sort: borderless text control, Healf's "Relevancy ⌄" look */
+.facets__sorting .form-dropdown select {
+  border: none;
+  background: transparent;
+  font-size: 0.9rem;
+  height: 2.4rem;
+}
+
+.facets__sorting .form-dropdown select:hover {
+  background: transparent;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Visually hide the "Sort by:" label (kept for screen readers) — the
+   select's own value reads as the control, like Healf */
+.facets__sorting label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ─── Inline horizontal filter panel (desktop collapse mode) ──────────── */
+.facets__inline-panel {
+  grid-column: 1 / -1;
+  padding: 0.4rem 0 0.8rem;
+}
+
+.facets__inline-panel-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem 4.5rem;
+}
+
+.facets__inline-group-title {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: hsla(var(--color-foreground-raw), 0.55);
+  margin: 0 0 0.7rem;
+}
+
+.facets__inline-item {
+  padding: 0.18rem 0;
+}
+
+.facets__inline-price input {
+  width: 6.5rem;
+  border: 1px solid hsla(var(--color-foreground-raw), 0.14);
+  border-radius: 8px;
+  height: 2.4rem;
+  padding: 0 0.7rem;
+}
+
+/* ─── Divider cleanup: hairlines read as dated chrome ─────────────────── */
+.facets__product-count {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Toggle is a grid child of .facets__form (1fr column) — without this it
+   stretches the full track width. Compact, left-pinned, one size. */
+.facets__panel-toggle {
+  justify-self: start;
+  width: max-content;
+  font-size: 0.88rem;
+}
