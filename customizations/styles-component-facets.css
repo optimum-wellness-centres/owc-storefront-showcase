@@ -1,0 +1,79 @@
+/* ─── Modern (shadcn-style) facet controls ──────────────────────────────
+   Compact triggers with hairline borders and soft radii, detached popover
+   panels with a floating shadow, and muted labels — replaces the stock
+   connected-tab look (triangle marker, seam bridge, zeroed corners). */
+
+/* Trigger buttons */
+.facets__summary {
+  border: 1px solid hsla(var(--color-foreground-raw), 0.12);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  min-height: 2.4rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.facets__summary:hover {
+  background-color: hsla(var(--color-foreground-raw), 0.04);
+}
+
+/* Kill the stock "active" triangle; show active state on the control itself */
+.facets__summary--active::before {
+  display: none;
+}
+
+.facets__summary--active {
+  border-color: hsla(var(--color-foreground-raw), 0.35);
+  background-color: hsla(var(--color-foreground-raw), 0.04);
+}
+
+/* Detach the open panel: no merged-tab seam, keep the trigger's shape */
+.facets__disclosure[open] > .facets__summary {
+  border-bottom: 1px solid hsla(var(--color-foreground-raw), 0.12);
+  border-radius: 8px;
+}
+
+.facets__disclosure[open] > .facets__summary::after {
+  display: none;
+}
+
+.facets__disclosure[open] > .facets__summary span {
+  top: 0;
+}
+
+/* Popover panel: floating card with soft shadow */
+.facets__display {
+  border: 1px solid hsla(var(--color-foreground-raw), 0.1);
+  border-radius: 10px;
+  margin-top: 6px;
+  box-shadow: 0 10px 32px -12px rgba(0, 0, 0, 0.18);
+}
+
+/* Muted, small labels ("Filter:" / "Sort by:") */
+.facets__wrapper > h2,
+.facets__sorting label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: hsla(var(--color-foreground-raw), 0.55);
+}
+
+/* Sort select: match the trigger buttons */
+.facets__sorting .form-dropdown select {
+  border: 1px solid hsla(var(--color-foreground-raw), 0.12);
+  border-radius: 8px;
+  font-size: 0.85rem;
+  height: 2.4rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.facets__sorting .form-dropdown select:hover {
+  background-color: hsla(var(--color-foreground-raw), 0.04);
+}
+
+/* Product count: quiet meta text instead of a bold headline */
+.facets__product-count-text {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: hsla(var(--color-foreground-raw), 0.55);
+}

@@ -1,0 +1,52 @@
+/* ─── Modern card treatment (Healf-style tiles) ─────────────────────────
+   Theme-wide default for every product card: the image sits inside a
+   rounded tile with a hairline ring, shown in full (contain) rather than
+   cropped (cover) — mixed product photography reads uniform. Subtle zoom
+   + ring darken on hover. */
+.product-card .image-container--product {
+  background: #ffffff;
+  border: 1px solid hsla(var(--color-foreground-raw), 0.08);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.product-card .image-container--product img {
+  object-fit: contain;
+  /* img is absolutely positioned at 100%/100%; border-box padding insets
+     the product within the tile without overflowing it */
+  box-sizing: border-box;
+  padding: 7%;
+  transition: transform 0.45s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-card:hover .image-container--product {
+    border-color: hsla(var(--color-foreground-raw), 0.18);
+  }
+
+  .product-card:hover .image-container--product img {
+    transform: scale(1.045);
+  }
+}
+
+/* Quieter product meta: muted price under a plain-weight title */
+.product-card .product-price {
+  font-size: 0.92em;
+  color: hsla(var(--color-foreground-raw), 0.62);
+}
+
+/* Quick add: minimal uppercase pill instead of the solid accent block */
+.product-card__button.button--secondary {
+  --button-background-color: #ffffff;
+  --button-background-color-raw: 0, 0%, 100%;
+  --button-foreground-color: var(--color-foreground);
+  --button-foreground-color-raw: var(--color-foreground-raw);
+
+  border: 1px solid hsla(var(--color-foreground-raw), 0.18);
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
