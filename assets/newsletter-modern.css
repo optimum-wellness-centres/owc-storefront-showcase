@@ -16,7 +16,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--nlm-accent, #24407c);
+  color: var(--nlm-accent, #1d1d1d);
   font-weight: 600;
   margin: 0 0 1rem;
 }
@@ -64,7 +64,7 @@
 
 .newsletter-modern .newsletter-form__input:focus {
   outline: none;
-  border-bottom-color: var(--nlm-accent, #24407c);
+  border-bottom-color: var(--nlm-accent, #1d1d1d);
 }
 
 .newsletter-modern .newsletter-form__input::placeholder {
@@ -80,7 +80,7 @@
   background: transparent;
   border: none;
   padding: 0.4rem;
-  color: var(--nlm-accent, #24407c);
+  color: var(--nlm-accent, #1d1d1d);
   cursor: pointer;
   opacity: 0.8;
   transition: opacity 0.2s ease, transform 0.2s ease;
@@ -121,7 +121,7 @@
   --nlm-text: #f5f5f5;
   --nlm-muted: #9a9a9a;
   --nlm-border: rgba(255, 255, 255, 0.25);
-  --nlm-accent: #8fa8dd;
+  --nlm-accent: #d9d9d9;
 }
 
 @media screen and (min-width: 700px) {

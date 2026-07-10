@@ -36,7 +36,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--cc-accent, #24407c);
+  color: var(--cc-accent, #1d1d1d);
   font-weight: 600;
   margin: 0 0 1rem;
 }
@@ -160,7 +160,7 @@
 
 .cat-carousel__progress-segment.is-active,
 .cat-carousel--inverted .cat-carousel__progress-segment.is-active {
-  background: var(--cc-accent, #24407c);
+  background: var(--cc-accent, #1d1d1d);
 }
 
 /* ─── Inverted (dark) variant ──────────────────── */
@@ -171,7 +171,7 @@
   --cc-bg: #14161c;
   --cc-text: #f5f5f5;
   --cc-caption-text: #b7bcc4;
-  --cc-accent: #8fa8dd;
+  --cc-accent: #d9d9d9;
 }
 
 .cat-carousel--inverted .cat-carousel__image-wrap {
