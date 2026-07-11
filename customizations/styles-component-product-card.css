@@ -36,8 +36,9 @@
   color: hsla(var(--color-foreground-raw), 0.62);
 }
 
-/* Quick add: minimal uppercase pill instead of the solid accent block */
-.product-card__button.button--secondary {
+/* Quick add: minimal uppercase pill instead of the solid accent block
+   (both variants: direct add-to-cart and the see-options modal opener) */
+.product-card__button {
   --button-background-color: #ffffff;
   --button-background-color-raw: 0, 0%, 100%;
   --button-foreground-color: var(--color-foreground);
