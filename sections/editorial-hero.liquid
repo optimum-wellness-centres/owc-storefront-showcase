@@ -1,5 +1,33 @@
-<section class="editorial-hero editorial-hero--{{ section.settings.background_style }}">
-  <div class="container--page">
+{%- liquid
+  assign has_image = false
+  if section.settings.background_image != blank
+    assign has_image = true
+  endif
+-%}
+
+<section class="editorial-hero editorial-hero--{{ section.id }} editorial-hero--{{ section.settings.background_style }}{% if has_image %} editorial-hero--has-image{% endif %}">
+  {%- if has_image -%}
+    <div class="editorial-hero__media">
+      <img
+        src="{{ section.settings.background_image | image_url: width: 2400 }}"
+        srcset="{{ section.settings.background_image | image_url: width: 1200 }} 1200w,
+                {{ section.settings.background_image | image_url: width: 1800 }} 1800w,
+                {{ section.settings.background_image | image_url: width: 2400 }} 2400w,
+                {{ section.settings.background_image | image_url: width: 3200 }} 3200w"
+        sizes="100vw"
+        alt="{{ section.settings.background_image.alt | escape }}"
+        loading="lazy"
+        width="{{ section.settings.background_image.width }}"
+        height="{{ section.settings.background_image.height }}"
+        class="editorial-hero__media-image"
+      >
+      {%- if section.settings.overlay_opacity > 0 -%}
+        <div class="editorial-hero__overlay" style="opacity: {{ section.settings.overlay_opacity | times: 0.01 }};"></div>
+      {%- endif -%}
+    </div>
+  {%- endif -%}
+
+  <div class="container--page editorial-hero__container">
     <div class="editorial-hero__inner">
       {%- if section.settings.eyebrow != blank -%}
         <p class="editorial-hero__eyebrow">{{ section.settings.eyebrow }}</p>
@@ -17,10 +45,33 @@
   </div>
 </section>
 
+{% style %}
+  {%- if section.settings.min_height > 0 -%}
+    .editorial-hero--{{ section.id }} {
+      min-height: {{ section.settings.min_height }}vh;
+    }
+  {%- endif -%}
+
+  .editorial-hero--{{ section.id }} .editorial-hero__inner {
+    max-width: {{ section.settings.content_max_width }}px;
+    transform: translateY({{ section.settings.vertical_offset }}px);
+  }
+
+  {%- if section.settings.custom_text_color_on -%}
+    .editorial-hero--{{ section.id }},
+    .editorial-hero--{{ section.id }} .editorial-hero__heading {
+      color: {{ section.settings.text_color }};
+    }
+  {%- endif -%}
+{% endstyle %}
+
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,420&display=swap">
 <style>
 .editorial-hero {
   padding: 7rem 0 6rem;
+  position: relative;
+  display: flex;
+  align-items: center;
 }
 
 .editorial-hero--white {
@@ -38,8 +89,37 @@
   color: #f5f3ef;
 }
 
+/* With a background image the text defaults to light (most hero imagery
+   runs dark/moody); the custom text color setting overrides either way. */
+.editorial-hero--has-image {
+  color: #f5f3ef;
+}
+
+.editorial-hero__media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.editorial-hero__media-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.editorial-hero__overlay {
+  position: absolute;
+  inset: 0;
+  background: #14161c;
+}
+
+.editorial-hero__container {
+  position: relative;
+  width: 100%;
+}
+
 .editorial-hero__inner {
-  max-width: 880px;
   margin: 0 auto;
   text-align: center;
 }
@@ -51,6 +131,10 @@
   font-weight: 600;
   opacity: 0.55;
   margin: 0 0 1.6rem;
+}
+
+.editorial-hero--has-image .editorial-hero__eyebrow {
+  opacity: 0.8;
 }
 
 .editorial-hero__heading {
@@ -71,13 +155,18 @@
   opacity: 0.72;
 }
 
+.editorial-hero--has-image .editorial-hero__subtext {
+  opacity: 0.88;
+}
+
 .editorial-hero__cta {
   display: inline-flex;
   margin-top: 2.4rem;
 }
 
-/* Ink variant: button flips to light so it doesn't vanish */
-.editorial-hero--ink .editorial-hero__cta {
+/* Dark contexts: button flips to light so it doesn't vanish */
+.editorial-hero--ink .editorial-hero__cta,
+.editorial-hero--has-image .editorial-hero__cta {
   --button-background-color: #f5f3ef;
   --button-background-color-raw: 40, 23%, 95%;
   --button-foreground-color: #14161c;
@@ -98,15 +187,89 @@
   "class": "section",
   "settings": [
     {
+      "type": "header",
+      "content": "Background"
+    },
+    {
       "type": "select",
       "id": "background_style",
-      "label": "Background",
+      "label": "Background color",
+      "info": "Used when no background image is set.",
       "options": [
         { "value": "white", "label": "White" },
         { "value": "beige", "label": "Beige" },
         { "value": "ink", "label": "Ink (dark)" }
       ],
       "default": "white"
+    },
+    {
+      "type": "image_picker",
+      "id": "background_image",
+      "label": "Background image",
+      "info": "Sits behind the text. Text defaults to light when set."
+    },
+    {
+      "type": "range",
+      "id": "overlay_opacity",
+      "label": "Image overlay",
+      "info": "Darkens the image for text legibility.",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 25
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "min_height",
+      "label": "Section height",
+      "info": "0 = natural height from the content.",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "vh",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "content_max_width",
+      "label": "Text width",
+      "min": 480,
+      "max": 1100,
+      "step": 20,
+      "unit": "px",
+      "default": 880
+    },
+    {
+      "type": "range",
+      "id": "vertical_offset",
+      "label": "Vertical offset",
+      "info": "Nudges the text block up (negative) or down (positive).",
+      "min": -120,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "default": 0
+    },
+    {
+      "type": "header",
+      "content": "Text"
+    },
+    {
+      "type": "checkbox",
+      "id": "custom_text_color_on",
+      "label": "Use custom text color",
+      "default": false
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Custom text color",
+      "default": "#14161c"
     },
     {
       "type": "text",
