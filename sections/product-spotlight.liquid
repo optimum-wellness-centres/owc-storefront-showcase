@@ -1,0 +1,214 @@
+<section class="product-spotlight">
+  <div class="container--page">
+
+    <div class="product-spotlight__header">
+      <div class="product-spotlight__header-copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="product-spotlight__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="product-spotlight__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.subtext != blank -%}
+          <p class="product-spotlight__subtext">{{ section.settings.subtext }}</p>
+        {%- endif -%}
+      </div>
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="button product-spotlight__cta">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+
+    <div class="product-spotlight__grid">
+      {%- for block in section.blocks -%}
+        <div
+          class="product-spotlight__cell{% if forloop.first %} product-spotlight__cell--feature{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          {%- if block.settings.product != blank -%}
+            {%- liquid
+              if forloop.first
+                assign cell_image_sizes = '(min-width: 900px) 50vw, 100vw'
+              else
+                assign cell_image_sizes = '(min-width: 900px) 25vw, 50vw'
+              endif
+            -%}
+            {%- render 'product-card',
+              product_card_product: block.settings.product,
+              section_id: section.id,
+              image_sizes: cell_image_sizes,
+              show_price: true,
+              show_vendor: section.settings.show_vendor,
+              name_font_size: 'medium',
+              enable_quick_add: settings.product_quick_add_enabled,
+              location: forloop.index
+            -%}
+          {%- else -%}
+            {%- render 'product-card-placeholder' -%}
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.product-spotlight {
+  padding: 4.5rem 0;
+  background: #ffffff;
+}
+
+.product-spotlight__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 2rem;
+  margin-bottom: 2.25rem;
+}
+
+.product-spotlight__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6c6c6c;
+  font-weight: 600;
+  margin: 0 0 0.8rem;
+}
+
+.product-spotlight__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.product-spotlight__subtext {
+  max-width: 60ch;
+  margin: 0.9rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: hsla(var(--color-foreground-raw), 0.65);
+}
+
+.product-spotlight__cta {
+  flex: none;
+}
+
+/* Asymmetric grid: first product is the hero tile (2x2), the rest fill a
+   2x2 of standard tiles beside it. Tiles themselves come from the shared
+   product-card component, so quick add / pricing / hover zoom all match
+   the rest of the store. */
+.product-spotlight__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem 1.25rem;
+}
+
+.product-spotlight__cell--feature {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.product-spotlight__cell--feature .product-card__title {
+  font-size: 1.2rem;
+}
+
+@media screen and (max-width: 899px) {
+  .product-spotlight {
+    padding: 3rem 0;
+  }
+
+  .product-spotlight__header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
+  }
+
+  .product-spotlight__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-spotlight__cell--feature {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Product Spotlight",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 5,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Clinically Considered"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Recovery Protocol"
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Supporting text",
+      "info": "Optional short line under the heading.",
+      "default": "A focused set of essentials, chosen for how they work together."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop collection"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show product brand",
+      "default": true
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "The first product block renders as the large feature tile."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Spotlight",
+      "blocks": [
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" },
+        { "type": "product" }
+      ]
+    }
+  ]
+}
+{% endschema %}
