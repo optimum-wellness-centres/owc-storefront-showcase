@@ -1,0 +1,107 @@
+<section class="image-break">
+  <div class="{% if section.settings.style == 'contained' %}container--page{% endif %}">
+    <div class="image-break__frame image-break__frame--{{ section.settings.style }}">
+      {%- if section.settings.image != blank -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 2400 }}"
+          srcset="{{ section.settings.image | image_url: width: 1200 }} 1200w,
+                  {{ section.settings.image | image_url: width: 1800 }} 1800w,
+                  {{ section.settings.image | image_url: width: 2400 }} 2400w,
+                  {{ section.settings.image | image_url: width: 3200 }} 3200w"
+          sizes="100vw"
+          alt="{{ section.settings.image.alt | default: section.settings.caption | escape }}"
+          loading="lazy"
+          width="{{ section.settings.image.width }}"
+          height="{{ section.settings.image.height }}"
+          class="image-break__image"
+        >
+      {%- else -%}
+        {{ 'lifestyle-1' | placeholder_svg_tag: 'image-break__image image-break__image--placeholder' }}
+      {%- endif -%}
+    </div>
+    {%- if section.settings.caption != blank -%}
+      <p class="image-break__caption {% if section.settings.style == 'full' %}space--viewport-sides{% endif %}">
+        {{ section.settings.caption }}
+      </p>
+    {%- endif -%}
+  </div>
+</section>
+
+<style>
+.image-break {
+  padding: 1.5rem 0;
+  background: #ffffff;
+}
+
+.image-break__frame {
+  overflow: hidden;
+}
+
+.image-break__frame--contained {
+  border-radius: 24px;
+}
+
+.image-break__image {
+  display: block;
+  width: 100%;
+  max-height: 72vh;
+  object-fit: cover;
+}
+
+.image-break__image--placeholder {
+  opacity: 0.3;
+  aspect-ratio: 3 / 1;
+}
+
+.image-break__caption {
+  margin: 0.9rem 0 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: hsla(var(--color-foreground-raw), 0.5);
+}
+
+@media screen and (max-width: 699px) {
+  .image-break__frame--contained {
+    border-radius: 14px;
+  }
+
+  .image-break__image {
+    max-height: 60vh;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Image Break",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Wide images work best (2:1 to 4:1). Tall images are capped and cropped."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "full", "label": "Full bleed" },
+        { "value": "contained", "label": "Contained, rounded" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "text",
+      "id": "caption",
+      "label": "Caption",
+      "info": "Optional small line under the image."
+    }
+  ],
+  "presets": [
+    { "name": "Image Break" }
+  ]
+}
+{% endschema %}

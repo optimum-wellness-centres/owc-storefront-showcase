@@ -1,0 +1,144 @@
+<section class="editorial-hero editorial-hero--{{ section.settings.background_style }}">
+  <div class="container--page">
+    <div class="editorial-hero__inner">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="editorial-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h1 class="editorial-hero__heading">{{ section.settings.heading }}</h1>
+      {%- endif -%}
+      {%- if section.settings.subtext != blank -%}
+        <p class="editorial-hero__subtext">{{ section.settings.subtext }}</p>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="button editorial-hero__cta">{{ section.settings.cta_label }}</a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,420&display=swap">
+<style>
+.editorial-hero {
+  padding: 7rem 0 6rem;
+}
+
+.editorial-hero--white {
+  background: #ffffff;
+  color: #14161c;
+}
+
+.editorial-hero--beige {
+  background: #efece6;
+  color: #14161c;
+}
+
+.editorial-hero--ink {
+  background: #14161c;
+  color: #f5f3ef;
+}
+
+.editorial-hero__inner {
+  max-width: 880px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.editorial-hero__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+  opacity: 0.55;
+  margin: 0 0 1.6rem;
+}
+
+.editorial-hero__heading {
+  font-family: 'Fraunces', serif;
+  font-weight: 420;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: inherit;
+}
+
+.editorial-hero__subtext {
+  max-width: 56ch;
+  margin: 1.8rem auto 0;
+  font-size: 1.02rem;
+  line-height: 1.75;
+  opacity: 0.72;
+}
+
+.editorial-hero__cta {
+  display: inline-flex;
+  margin-top: 2.4rem;
+}
+
+/* Ink variant: button flips to light so it doesn't vanish */
+.editorial-hero--ink .editorial-hero__cta {
+  --button-background-color: #f5f3ef;
+  --button-background-color-raw: 40, 23%, 95%;
+  --button-foreground-color: #14161c;
+  --button-foreground-color-raw: 225, 17%, 9%;
+}
+
+@media screen and (max-width: 699px) {
+  .editorial-hero {
+    padding: 4.5rem 0 4rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Editorial Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "background_style",
+      "label": "Background",
+      "options": [
+        { "value": "white", "label": "White" },
+        { "value": "beige", "label": "Beige" },
+        { "value": "ink", "label": "Ink (dark)" }
+      ],
+      "default": "white"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Optimum Mind & Movement"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Recovery isn't a luxury. It's the routine."
+    },
+    {
+      "type": "textarea",
+      "id": "subtext",
+      "label": "Supporting text",
+      "default": "Everything we carry is chosen the same way: does it help your body do what it already knows how to do — sleep deeper, move freer, recover faster."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link"
+    }
+  ],
+  "presets": [
+    { "name": "Editorial Hero" }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,118 @@
+<section class="stats-strip">
+  <div class="container--page">
+    <div class="stats-strip__row">
+      {%- for block in section.blocks -%}
+        <div class="stats-strip__stat" {{ block.shopify_attributes }}>
+          <span class="stats-strip__value">{{ block.settings.value }}</span>
+          <span class="stats-strip__label">{{ block.settings.label }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+.stats-strip {
+  padding: 3.2rem 0;
+  background: #ffffff;
+}
+
+.stats-strip__row {
+  display: flex;
+  justify-content: center;
+}
+
+.stats-strip__stat {
+  flex: 1;
+  max-width: 300px;
+  text-align: center;
+  padding: 0.4rem 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.stats-strip__stat + .stats-strip__stat {
+  border-left: 1px solid hsla(var(--color-foreground-raw), 0.12);
+}
+
+.stats-strip__value {
+  font-family: var(--font-heading-family);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: #14161c;
+}
+
+.stats-strip__label {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: hsla(var(--color-foreground-raw), 0.55);
+  font-weight: 600;
+}
+
+@media screen and (max-width: 699px) {
+  .stats-strip {
+    padding: 2.4rem 0;
+  }
+
+  .stats-strip__row {
+    flex-wrap: wrap;
+    gap: 1.6rem 0;
+  }
+
+  .stats-strip__stat {
+    flex: 1 1 50%;
+    max-width: none;
+    padding: 0 1rem;
+  }
+
+  /* On two-across rows only the second column keeps a divider */
+  .stats-strip__stat:nth-child(odd) {
+    border-left: 0;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Stats Strip",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 4,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "100%"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Curated in Canada"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stats Strip",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "50+", "label": "Curated products" } },
+        { "type": "stat", "settings": { "value": "12", "label": "Wellness categories" } },
+        { "type": "stat", "settings": { "value": "8%", "label": "Menthol, clinically dosed" } },
+        { "type": "stat", "settings": { "value": "🇨🇦", "label": "Made in Canada" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
