@@ -8,32 +8,81 @@
 <section class="split-banner split-banner--{{ section.id }}">
   <div class="split-banner__grid{% unless image_first %} split-banner__grid--reversed{% endunless %}">
 
-    <div class="split-banner__image-panel{% if section.settings.image_style == 'inset' %} split-banner__image-panel--inset{% endif %}">
-      <div class="split-banner__image-frame">
-        {%- if section.settings.cta_url != blank -%}
-          <a href="{{ section.settings.cta_url }}" class="split-banner__image-link" tabindex="-1" aria-hidden="true">
-        {%- endif -%}
-        {%- if section.settings.image != blank -%}
-          <img
-            src="{{ section.settings.image | image_url: width: 1200 }}"
-            srcset="{{ section.settings.image | image_url: width: 700 }} 700w,
-                    {{ section.settings.image | image_url: width: 1200 }} 1200w,
-                    {{ section.settings.image | image_url: width: 1800 }} 1800w"
-            sizes="(min-width: 900px) 50vw, 100vw"
-            alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
-            loading="lazy"
-            width="{{ section.settings.image.width }}"
-            height="{{ section.settings.image.height }}"
-            class="split-banner__image"
-          >
-        {%- else -%}
-          {{ 'lifestyle-2' | placeholder_svg_tag: 'split-banner__image split-banner__image--placeholder' }}
-        {%- endif -%}
-        {%- if section.settings.cta_url != blank -%}
-          </a>
-        {%- endif -%}
+    {%- if section.settings.media_type == 'products' and section.blocks.size > 0 -%}
+      <div class="split-banner__image-panel split-banner__image-panel--products">
+        <div class="split-banner__products">
+          {%- for block in section.blocks limit: 4 -%}
+            {%- assign sb_product = block.settings.product -%}
+            <a
+              href="{{ sb_product.url | default: '#' }}"
+              class="split-banner__product"
+              {{ block.shopify_attributes }}
+            >
+              <div class="split-banner__product-tile">
+                {%- if sb_product.featured_media != blank -%}
+                  <img
+                    src="{{ sb_product.featured_media | image_url: width: 600 }}"
+                    srcset="{{ sb_product.featured_media | image_url: width: 400 }} 400w,
+                            {{ sb_product.featured_media | image_url: width: 600 }} 600w"
+                    sizes="(min-width: 900px) 20vw, 45vw"
+                    alt="{{ sb_product.featured_media.alt | default: sb_product.title | escape }}"
+                    loading="lazy"
+                    width="{{ sb_product.featured_media.width }}"
+                    height="{{ sb_product.featured_media.height }}"
+                    class="split-banner__product-image"
+                  >
+                {%- else -%}
+                  {{ 'product-1' | placeholder_svg_tag: 'split-banner__product-image split-banner__product-image--placeholder' }}
+                {%- endif -%}
+              </div>
+              {%- if section.settings.show_product_vendor and sb_product.vendor != blank -%}
+                <span class="split-banner__product-vendor">{{ sb_product.vendor }}</span>
+              {%- endif -%}
+              {%- if section.settings.show_product_titles -%}
+                <span class="split-banner__product-title">{{ sb_product.title | default: 'Product' }}</span>
+              {%- endif -%}
+              {%- if section.settings.show_product_prices and sb_product != blank -%}
+                <span class="split-banner__product-price">
+                  {%- if sb_product.price_varies -%}
+                    {%- assign sb_money = sb_product.price_min | money -%}
+                    {{ 'products.product.price.from_price_html' | t: price: sb_money }}
+                  {%- else -%}
+                    {{ sb_product.price | money }}
+                  {%- endif -%}
+                </span>
+              {%- endif -%}
+            </a>
+          {%- endfor -%}
+        </div>
       </div>
-    </div>
+    {%- else -%}
+      <div class="split-banner__image-panel{% if section.settings.image_style == 'inset' %} split-banner__image-panel--inset{% endif %}">
+        <div class="split-banner__image-frame">
+          {%- if section.settings.cta_url != blank -%}
+            <a href="{{ section.settings.cta_url }}" class="split-banner__image-link" tabindex="-1" aria-hidden="true">
+          {%- endif -%}
+          {%- if section.settings.image != blank -%}
+            <img
+              src="{{ section.settings.image | image_url: width: 1200 }}"
+              srcset="{{ section.settings.image | image_url: width: 700 }} 700w,
+                      {{ section.settings.image | image_url: width: 1200 }} 1200w,
+                      {{ section.settings.image | image_url: width: 1800 }} 1800w"
+              sizes="(min-width: 900px) 50vw, 100vw"
+              alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+              loading="lazy"
+              width="{{ section.settings.image.width }}"
+              height="{{ section.settings.image.height }}"
+              class="split-banner__image"
+            >
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'split-banner__image split-banner__image--placeholder' }}
+          {%- endif -%}
+          {%- if section.settings.cta_url != blank -%}
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
 
     <div class="split-banner__content-panel">
       <div class="split-banner__content">
@@ -131,6 +180,91 @@
   opacity: 0.3;
 }
 
+/* Product-grid media: 2x2 of small tiles in place of the image */
+.split-banner__image-panel--products {
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 3rem 4rem 5rem;
+}
+
+.split-banner__grid--reversed .split-banner__image-panel--products {
+  padding: 4rem 5rem 4rem 3rem;
+}
+
+.split-banner__products {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.6rem 1.4rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+.split-banner__product {
+  display: block;
+  text-decoration: none;
+  color: #111;
+}
+
+.split-banner__product-tile {
+  aspect-ratio: 1 / 1;
+  background: #ffffff;
+  border: 1px solid hsla(var(--color-foreground-raw), 0.08);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.split-banner__product:hover .split-banner__product-tile {
+  border-color: hsla(var(--color-foreground-raw), 0.18);
+}
+
+.split-banner__product-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  box-sizing: border-box;
+  padding: 9%;
+  display: block;
+  transition: transform 0.45s ease;
+}
+
+.split-banner__product:hover .split-banner__product-image {
+  transform: scale(1.045);
+}
+
+.split-banner__product-image--placeholder {
+  opacity: 0.3;
+}
+
+.split-banner__product-vendor {
+  display: block;
+  margin-top: 0.7rem;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: hsla(var(--color-foreground-raw), 0.5);
+}
+
+.split-banner__product-title {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  color: #111;
+}
+
+.split-banner__product-vendor + .split-banner__product-title {
+  margin-top: 0.2rem;
+}
+
+.split-banner__product-price {
+  display: block;
+  margin-top: 0.25rem;
+  font-size: 0.8rem;
+  color: hsla(var(--color-foreground-raw), 0.55);
+}
+
 /* Content panel */
 .split-banner__content-panel {
   display: flex;
@@ -206,6 +340,15 @@
     padding: 1.25rem;
   }
 
+  .split-banner__image-panel--products,
+  .split-banner__grid--reversed .split-banner__image-panel--products {
+    padding: 2rem 1.25rem 0.5rem;
+  }
+
+  .split-banner__products {
+    gap: 1.2rem 1rem;
+  }
+
   .split-banner__image-panel--inset .split-banner__image-frame {
     border-radius: 16px;
   }
@@ -231,16 +374,26 @@
       "id": "layout",
       "label": "Layout",
       "options": [
-        { "value": "image-first", "label": "Image left, content right" },
-        { "value": "content-first", "label": "Content left, image right" }
+        { "value": "image-first", "label": "Media left, content right" },
+        { "value": "content-first", "label": "Content left, media right" }
       ],
       "default": "image-first"
+    },
+    {
+      "type": "select",
+      "id": "media_type",
+      "label": "Media",
+      "options": [
+        { "value": "image", "label": "Image" },
+        { "value": "products", "label": "Product grid (add Product blocks)" }
+      ],
+      "default": "image"
     },
     {
       "type": "image_picker",
       "id": "image",
       "label": "Image",
-      "info": "Square (1:1) works best."
+      "info": "Used when Media is set to Image. Square (1:1) works best."
     },
     {
       "type": "select",
@@ -298,6 +451,43 @@
       "id": "cta_url",
       "label": "Button link",
       "info": "Also makes the image clickable."
+    },
+    {
+      "type": "header",
+      "content": "Product grid display"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_titles",
+      "label": "Show titles",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_prices",
+      "label": "Show prices",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_vendor",
+      "label": "Show brand",
+      "default": false
+    }
+  ],
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product",
+          "info": "Shown when Media is set to Product grid (up to 4)."
+        }
+      ]
     }
   ],
   "presets": [
