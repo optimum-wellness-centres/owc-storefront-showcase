@@ -1,0 +1,309 @@
+{%- liquid
+  assign image_first = true
+  if section.settings.layout == 'content-first'
+    assign image_first = false
+  endif
+-%}
+
+<section class="split-banner split-banner--{{ section.id }}">
+  <div class="split-banner__grid{% unless image_first %} split-banner__grid--reversed{% endunless %}">
+
+    <div class="split-banner__image-panel{% if section.settings.image_style == 'inset' %} split-banner__image-panel--inset{% endif %}">
+      <div class="split-banner__image-frame">
+        {%- if section.settings.cta_url != blank -%}
+          <a href="{{ section.settings.cta_url }}" class="split-banner__image-link" tabindex="-1" aria-hidden="true">
+        {%- endif -%}
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            srcset="{{ section.settings.image | image_url: width: 700 }} 700w,
+                    {{ section.settings.image | image_url: width: 1200 }} 1200w,
+                    {{ section.settings.image | image_url: width: 1800 }} 1800w"
+            sizes="(min-width: 900px) 50vw, 100vw"
+            alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+            loading="lazy"
+            width="{{ section.settings.image.width }}"
+            height="{{ section.settings.image.height }}"
+            class="split-banner__image"
+          >
+        {%- else -%}
+          {{ 'lifestyle-2' | placeholder_svg_tag: 'split-banner__image split-banner__image--placeholder' }}
+        {%- endif -%}
+        {%- if section.settings.cta_url != blank -%}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="split-banner__content-panel">
+      <div class="split-banner__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="split-banner__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="split-banner__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.description != blank -%}
+          <p class="split-banner__description">{{ section.settings.description }}</p>
+        {%- endif -%}
+        {%- if section.settings.cta_label != blank -%}
+          <a href="{{ section.settings.cta_url }}" class="split-banner__cta">
+            {{ section.settings.cta_label }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+
+  </div>
+</section>
+
+{% style %}
+  .split-banner--{{ section.id }} {
+    background: {{ section.settings.section_bg }};
+  }
+
+  .split-banner--{{ section.id }} .split-banner__image-panel {
+    background: {{ section.settings.image_panel_bg }};
+  }
+{% endstyle %}
+
+<style>
+.split-banner {
+  overflow: hidden;
+}
+
+.split-banner__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 520px;
+}
+
+.split-banner__grid--reversed .split-banner__image-panel {
+  order: 2;
+}
+.split-banner__grid--reversed .split-banner__content-panel {
+  order: 1;
+}
+
+/* Image panel — "fill" is edge-to-edge; "inset" floats the photo as a
+   rounded card inside the panel (same treatment as the relief feature). */
+.split-banner__image-panel {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+}
+
+.split-banner__image-panel--inset {
+  padding: 4rem 3rem 4rem 5rem;
+}
+
+.split-banner__grid--reversed .split-banner__image-panel--inset {
+  padding: 4rem 5rem 4rem 3rem;
+}
+
+.split-banner__image-frame {
+  width: 100%;
+  overflow: hidden;
+}
+
+.split-banner__image-panel--inset .split-banner__image-frame {
+  border-radius: 24px;
+}
+
+.split-banner__image-link {
+  display: block;
+  height: 100%;
+}
+
+.split-banner__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.split-banner__image-panel:hover .split-banner__image {
+  transform: scale(1.04);
+}
+
+.split-banner__image--placeholder {
+  opacity: 0.3;
+}
+
+/* Content panel */
+.split-banner__content-panel {
+  display: flex;
+  align-items: center;
+  padding: 5rem 5.5rem;
+}
+
+.split-banner__content {
+  width: 100%;
+  max-width: 460px;
+}
+
+.split-banner__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6c6c6c;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.split-banner__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: #111;
+  margin: 0 0 1.1rem;
+}
+
+.split-banner__description {
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: #555;
+  margin: 0 0 2.2rem;
+}
+
+.split-banner__cta {
+  display: inline-block;
+  background: #232631;
+  color: #ffffff;
+  padding: 1rem 2.4rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 999px;
+  transition: opacity 0.2s ease;
+}
+
+.split-banner__cta:hover {
+  color: #ffffff;
+  opacity: 0.85;
+}
+
+/* Mobile: stacked, image on top */
+@media screen and (max-width: 899px) {
+  .split-banner__grid {
+    grid-template-columns: 1fr;
+    min-height: unset;
+  }
+
+  .split-banner__grid--reversed .split-banner__image-panel,
+  .split-banner__grid--reversed .split-banner__content-panel {
+    order: unset;
+  }
+
+  .split-banner__image-panel--inset,
+  .split-banner__grid--reversed .split-banner__image-panel--inset {
+    padding: 1.25rem;
+  }
+
+  .split-banner__image-panel--inset .split-banner__image-frame {
+    border-radius: 16px;
+  }
+
+  .split-banner__image-frame {
+    aspect-ratio: 1 / 1;
+  }
+
+  .split-banner__content-panel {
+    padding: 2.5rem 1.5rem 3rem;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Split Banner",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout",
+      "options": [
+        { "value": "image-first", "label": "Image left, content right" },
+        { "value": "content-first", "label": "Content left, image right" }
+      ],
+      "default": "image-first"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image",
+      "info": "Square (1:1) works best."
+    },
+    {
+      "type": "select",
+      "id": "image_style",
+      "label": "Image style",
+      "options": [
+        { "value": "fill", "label": "Fill the half edge-to-edge" },
+        { "value": "inset", "label": "Rounded card, inset" }
+      ],
+      "default": "inset"
+    },
+    {
+      "type": "color",
+      "id": "image_panel_bg",
+      "label": "Image panel background",
+      "info": "Visible around the image in the inset style.",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "section_bg",
+      "label": "Section background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Sleep & Relaxation"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built for Deeper Rest"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Supplements, aromatherapy, and bedding essentials chosen to turn winding down into something you look forward to."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop Sleep"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link",
+      "info": "Also makes the image clickable."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Split Banner"
+    }
+  ]
+}
+{% endschema %}
