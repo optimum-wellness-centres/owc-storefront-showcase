@@ -1,52 +1,73 @@
 <section class="product-spotlight">
   <div class="container--page">
 
-    <div class="product-spotlight__header">
-      {%- if section.settings.eyebrow != blank -%}
-        <p class="product-spotlight__eyebrow">{{ section.settings.eyebrow }}</p>
-      {%- endif -%}
-      {%- if section.settings.heading != blank -%}
-        <h2 class="product-spotlight__heading">{{ section.settings.heading }}</h2>
-      {%- endif -%}
-      {%- if section.settings.subtext != blank -%}
-        <p class="product-spotlight__subtext">{{ section.settings.subtext }}</p>
-      {%- endif -%}
-      {%- if section.settings.cta_label != blank -%}
-        <a href="{{ section.settings.cta_url }}" class="button product-spotlight__cta">
-          {{ section.settings.cta_label }}
-        </a>
-      {%- endif -%}
-    </div>
+    <div class="product-spotlight__layout">
 
-    <div class="product-spotlight__grid">
-      {%- for block in section.blocks -%}
-        <div
-          class="product-spotlight__cell{% if forloop.first %} product-spotlight__cell--feature{% endif %}"
-          {{ block.shopify_attributes }}
-        >
-          {%- if block.settings.product != blank -%}
-            {%- liquid
-              if forloop.first
-                assign cell_image_sizes = '(min-width: 900px) 50vw, 100vw'
-              else
-                assign cell_image_sizes = '(min-width: 900px) 25vw, 50vw'
-              endif
-            -%}
-            {%- render 'product-card',
-              product_card_product: block.settings.product,
-              section_id: section.id,
-              image_sizes: cell_image_sizes,
-              show_price: true,
-              show_vendor: section.settings.show_vendor,
-              name_font_size: 'medium',
-              enable_quick_add: settings.product_quick_add_enabled,
-              location: forloop.index
-            -%}
-          {%- else -%}
-            {%- render 'product-card-placeholder' -%}
+      {%- comment -%}
+        Left column: header copy + CTA with the feature product beneath.
+        Right column: independent 2x2 quadrant of the remaining products,
+        top-aligned with the title.
+      {%- endcomment -%}
+      <div class="product-spotlight__left">
+        <div class="product-spotlight__header">
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="product-spotlight__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
+          {%- if section.settings.heading != blank -%}
+            <h2 class="product-spotlight__heading">{{ section.settings.heading }}</h2>
+          {%- endif -%}
+          {%- if section.settings.subtext != blank -%}
+            <p class="product-spotlight__subtext">{{ section.settings.subtext }}</p>
+          {%- endif -%}
+          {%- if section.settings.cta_label != blank -%}
+            <a href="{{ section.settings.cta_url }}" class="button product-spotlight__cta">
+              {{ section.settings.cta_label }}
+            </a>
           {%- endif -%}
         </div>
-      {%- endfor -%}
+
+        {%- assign feature_block = section.blocks.first -%}
+        {%- if feature_block -%}
+          <div class="product-spotlight__cell product-spotlight__cell--feature" {{ feature_block.shopify_attributes }}>
+            {%- if feature_block.settings.product != blank -%}
+              {%- render 'product-card',
+                product_card_product: feature_block.settings.product,
+                section_id: section.id,
+                image_sizes: '(min-width: 900px) 50vw, 100vw',
+                show_price: true,
+                show_vendor: section.settings.show_vendor,
+                name_font_size: 'medium',
+                enable_quick_add: settings.product_quick_add_enabled,
+                location: 1
+              -%}
+            {%- else -%}
+              {%- render 'product-card-placeholder' -%}
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="product-spotlight__right">
+        {%- for block in section.blocks offset: 1 -%}
+          <div class="product-spotlight__cell" {{ block.shopify_attributes }}>
+            {%- if block.settings.product != blank -%}
+              {%- render 'product-card',
+                product_card_product: block.settings.product,
+                section_id: section.id,
+                image_sizes: '(min-width: 900px) 25vw, 50vw',
+                show_price: true,
+                show_vendor: section.settings.show_vendor,
+                name_font_size: 'medium',
+                enable_quick_add: settings.product_quick_add_enabled,
+                location: forloop.index | plus: 1
+              -%}
+            {%- else -%}
+              {%- render 'product-card-placeholder' -%}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
     </div>
 
   </div>
@@ -60,15 +81,17 @@
 
 /* Capped narrower than the page container so the whole section sits
    comfortably within one typical desktop viewport */
-.product-spotlight__header,
-.product-spotlight__grid {
+.product-spotlight__layout {
   max-width: 1120px;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 0 2.5rem;
+  align-items: start;
 }
 
 .product-spotlight__header {
-  margin-bottom: 1.5rem;
+  margin-bottom: 2rem;
 }
 
 .product-spotlight__eyebrow {
@@ -103,25 +126,11 @@
   margin-top: 1.4rem;
 }
 
-/* Asymmetric grid: first product is the hero tile (2x2), the rest fill a
-   2x2 of standard tiles beside it. Tiles themselves come from the shared
-   product-card component, so quick add / pricing / hover zoom all match
-   the rest of the store. */
-.product-spotlight__grid {
+/* Right column: independent 2x2 quadrant, top-aligned with the title */
+.product-spotlight__right {
   display: grid;
-  /* Section height is set by the SMALL tiles (two rows of them), so the
-     way to keep the feature big without a tall section is a strong column
-     ratio: feature ~1.7x the width of each small column. */
-  grid-template-columns: 2.1fr 1fr 1fr;
+  grid-template-columns: 1fr 1fr;
   gap: 1.4rem 1.25rem;
-}
-
-.product-spotlight__cell--feature {
-  grid-column: 1;
-  grid-row: 1 / 3;
-  /* Top-aligned with the small tiles so the whole grid shares one clean
-     top edge under the header */
-  align-self: start;
 }
 
 .product-spotlight__cell--feature .product-card__title {
@@ -133,19 +142,9 @@
     padding: 3rem 0;
   }
 
-  .product-spotlight__header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.25rem;
-  }
-
-  .product-spotlight__grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .product-spotlight__cell--feature {
-    grid-column: 1 / -1;
-    grid-row: auto;
+  .product-spotlight__layout {
+    grid-template-columns: 1fr;
+    gap: 2rem 0;
   }
 }
 </style>
