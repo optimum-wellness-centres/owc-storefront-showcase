@@ -171,6 +171,19 @@
       .split-banner--{{ section.id }} {
         min-height: {{ section.settings.bg_height }}vh;
       }
+
+      {%- if section.settings.bg_text_indent > 0 -%}
+        /* Percentage of the row width, so the indent scales with the page
+           and stays aligned with capped sections above/below at any zoom */
+        .split-banner--{{ section.id }} .split-banner__content--on-image {
+          margin-left: {{ section.settings.bg_text_indent }}%;
+        }
+
+        .split-banner--{{ section.id }} .split-banner__content--push-right {
+          margin-left: auto;
+          margin-right: {{ section.settings.bg_text_indent }}%;
+        }
+      {%- endif -%}
     }
 
     {%- if section.settings.bg_text_tone == 'custom' -%}
@@ -610,6 +623,17 @@
       "label": "Custom text color",
       "info": "Used when Text tone is Custom.",
       "default": "#14161c"
+    },
+    {
+      "type": "range",
+      "id": "bg_text_indent",
+      "label": "Text indent (background style)",
+      "info": "Pushes the text in from its side of the banner. Percent-based, so it stays aligned with the sections above at any zoom.",
+      "min": 0,
+      "max": 20,
+      "step": 1,
+      "unit": "%",
+      "default": 0
     },
     {
       "type": "color",
