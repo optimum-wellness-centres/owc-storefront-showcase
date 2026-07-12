@@ -38,7 +38,7 @@
     {%- endif -%}
   </div>
   <div class="split-banner__bg-inner container--page">
-    <div class="split-banner__content split-banner__content--on-image{% if image_first %} split-banner__content--push-right{% endif %}">
+    <div class="split-banner__content split-banner__content--on-image split-banner__content--tone-{{ section.settings.bg_text_tone }}{% if image_first %} split-banner__content--push-right{% endif %}">
       {%- if section.settings.eyebrow != blank -%}
         <p class="split-banner__eyebrow">{{ section.settings.eyebrow }}</p>
       {%- endif -%}
@@ -172,6 +172,30 @@
         min-height: {{ section.settings.bg_height }}vh;
       }
     }
+
+    {%- if section.settings.bg_text_tone == 'custom' -%}
+      {%- liquid
+        assign custom_tone = section.settings.bg_text_color
+        assign cta_label_color = '#ffffff'
+        assign tone_brightness = custom_tone | color_brightness
+        if tone_brightness > 128
+          assign cta_label_color = '#14161c'
+        endif
+      -%}
+      .split-banner--{{ section.id }} .split-banner__eyebrow {
+        color: {{ custom_tone | color_modify: 'alpha', 0.65 }};
+      }
+      .split-banner--{{ section.id }} .split-banner__heading {
+        color: {{ custom_tone }};
+      }
+      .split-banner--{{ section.id }} .split-banner__description {
+        color: {{ custom_tone | color_modify: 'alpha', 0.8 }};
+      }
+      .split-banner--{{ section.id }} .split-banner__cta {
+        background: {{ custom_tone }};
+        color: {{ cta_label_color }};
+      }
+    {%- endif -%}
   {%- endif -%}
 {% endstyle %}
 
@@ -222,27 +246,44 @@
   margin-left: auto;
 }
 
-/* Light text over imagery */
-.split-banner__content--on-image .split-banner__eyebrow {
+/* Text tones over imagery */
+.split-banner__content--tone-light .split-banner__eyebrow {
   color: rgba(245, 243, 239, 0.75);
 }
 
-.split-banner__content--on-image .split-banner__heading {
+.split-banner__content--tone-light .split-banner__heading {
   color: #f5f3ef;
 }
 
-.split-banner__content--on-image .split-banner__description {
+.split-banner__content--tone-light .split-banner__description {
   color: rgba(245, 243, 239, 0.85);
 }
 
-.split-banner__content--on-image .split-banner__cta {
+.split-banner__content--tone-light .split-banner__cta {
   background: #f5f3ef;
   color: #14161c;
 }
 
-.split-banner__content--on-image .split-banner__cta:hover {
+.split-banner__content--tone-light .split-banner__cta:hover {
   color: #14161c;
   opacity: 0.88;
+}
+
+.split-banner__content--tone-dark .split-banner__eyebrow {
+  color: rgba(20, 22, 28, 0.6);
+}
+
+.split-banner__content--tone-dark .split-banner__heading {
+  color: #14161c;
+}
+
+.split-banner__content--tone-dark .split-banner__description {
+  color: rgba(20, 22, 28, 0.75);
+}
+
+.split-banner__content--tone-dark .split-banner__cta {
+  background: #14161c;
+  color: #ffffff;
 }
 
 .split-banner__grid {
@@ -551,6 +592,24 @@
       "step": 5,
       "unit": "%",
       "default": 20
+    },
+    {
+      "type": "select",
+      "id": "bg_text_tone",
+      "label": "Text tone (background style)",
+      "options": [
+        { "value": "light", "label": "Light" },
+        { "value": "dark", "label": "Dark" },
+        { "value": "custom", "label": "Custom color" }
+      ],
+      "default": "light"
+    },
+    {
+      "type": "color",
+      "id": "bg_text_color",
+      "label": "Custom text color",
+      "info": "Used when Text tone is Custom.",
+      "default": "#14161c"
     },
     {
       "type": "color",
