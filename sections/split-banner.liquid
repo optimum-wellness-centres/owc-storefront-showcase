@@ -3,9 +3,59 @@
   if section.settings.layout == 'content-first'
     assign image_first = false
   endif
+
+  assign bg_mode = false
+  if section.settings.media_type == 'image' and section.settings.image_style == 'background'
+    assign bg_mode = true
+  endif
 -%}
 
-<section class="split-banner split-banner--{{ section.id }}">
+<section class="split-banner split-banner--{{ section.id }}{% if bg_mode %} split-banner--bg{% endif %}">
+{%- if bg_mode -%}
+  {%- comment -%}
+    Full-image background: the photo spans the whole section, text sits on
+    one side (Layout setting: "Media left" puts the text right, and vice
+    versa — matching where the text would sit in split mode).
+  {%- endcomment -%}
+  <div class="split-banner__bg-media">
+    {%- if section.settings.image != blank -%}
+      <img
+        src="{{ section.settings.image | image_url: width: 2400 }}"
+        srcset="{{ section.settings.image | image_url: width: 1200 }} 1200w,
+                {{ section.settings.image | image_url: width: 1800 }} 1800w,
+                {{ section.settings.image | image_url: width: 2400 }} 2400w,
+                {{ section.settings.image | image_url: width: 3200 }} 3200w"
+        sizes="100vw"
+        alt="{{ section.settings.image.alt | default: section.settings.heading | escape }}"
+        loading="lazy"
+        width="{{ section.settings.image.width }}"
+        height="{{ section.settings.image.height }}"
+        class="split-banner__bg-image"
+      >
+    {%- endif -%}
+    {%- if section.settings.bg_overlay_opacity > 0 -%}
+      <div class="split-banner__bg-overlay" style="opacity: {{ section.settings.bg_overlay_opacity | times: 0.01 }};"></div>
+    {%- endif -%}
+  </div>
+  <div class="split-banner__bg-inner container--page">
+    <div class="split-banner__content split-banner__content--on-image{% if image_first %} split-banner__content--push-right{% endif %}">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="split-banner__eyebrow">{{ section.settings.eyebrow }}</p>
+      {%- endif -%}
+      {%- if section.settings.heading != blank -%}
+        <h2 class="split-banner__heading">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.settings.description != blank -%}
+        <p class="split-banner__description">{{ section.settings.description }}</p>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_url }}" class="split-banner__cta">
+          {{ section.settings.cta_label }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+{%- else -%}
   <div class="split-banner__grid{% unless image_first %} split-banner__grid--reversed{% endunless %}">
 
     {%- if section.settings.media_type == 'products' and section.blocks.size > 0 -%}
@@ -104,6 +154,7 @@
     </div>
 
   </div>
+{%- endif -%}
 </section>
 
 {% style %}
@@ -114,11 +165,84 @@
   .split-banner--{{ section.id }} .split-banner__image-panel {
     background: {{ section.settings.image_panel_bg }};
   }
+
+  {%- if bg_mode -%}
+    @media screen and (min-width: 900px) {
+      .split-banner--{{ section.id }} {
+        min-height: {{ section.settings.bg_height }}vh;
+      }
+    }
+  {%- endif -%}
 {% endstyle %}
 
 <style>
 .split-banner {
   overflow: hidden;
+}
+
+/* ─── Full-image background mode ───────────────── */
+.split-banner--bg {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.split-banner__bg-media {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.split-banner__bg-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.split-banner__bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: #14161c;
+}
+
+.split-banner__bg-inner {
+  position: relative;
+  width: 100%;
+  display: flex;
+  padding-top: 4rem;
+  padding-bottom: 4rem;
+}
+
+.split-banner__content--on-image {
+  max-width: 460px;
+}
+
+.split-banner__content--push-right {
+  margin-left: auto;
+}
+
+/* Light text over imagery */
+.split-banner__content--on-image .split-banner__eyebrow {
+  color: rgba(245, 243, 239, 0.75);
+}
+
+.split-banner__content--on-image .split-banner__heading {
+  color: #f5f3ef;
+}
+
+.split-banner__content--on-image .split-banner__description {
+  color: rgba(245, 243, 239, 0.85);
+}
+
+.split-banner__content--on-image .split-banner__cta {
+  background: #f5f3ef;
+  color: #14161c;
+}
+
+.split-banner__content--on-image .split-banner__cta:hover {
+  color: #14161c;
+  opacity: 0.88;
 }
 
 .split-banner__grid {
@@ -401,9 +525,32 @@
       "label": "Image style",
       "options": [
         { "value": "fill", "label": "Fill the half edge-to-edge" },
-        { "value": "inset", "label": "Rounded card, inset" }
+        { "value": "inset", "label": "Rounded card, inset" },
+        { "value": "background", "label": "Full-width background, text over one side" }
       ],
       "default": "inset"
+    },
+    {
+      "type": "range",
+      "id": "bg_height",
+      "label": "Background banner height",
+      "info": "Background style only.",
+      "min": 35,
+      "max": 90,
+      "step": 5,
+      "unit": "vh",
+      "default": 55
+    },
+    {
+      "type": "range",
+      "id": "bg_overlay_opacity",
+      "label": "Background overlay",
+      "info": "Background style only — darkens the image for text legibility.",
+      "min": 0,
+      "max": 80,
+      "step": 5,
+      "unit": "%",
+      "default": 20
     },
     {
       "type": "color",

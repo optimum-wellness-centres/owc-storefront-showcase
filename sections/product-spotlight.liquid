@@ -1,4 +1,4 @@
-<section class="product-spotlight">
+<section class="product-spotlight product-spotlight--{{ section.id }}">
   <div class="container--page">
 
     <div class="product-spotlight__layout">
@@ -72,6 +72,16 @@
 
   </div>
 </section>
+
+{% style %}
+  @media screen and (min-width: 900px) {
+    .product-spotlight--{{ section.id }} .product-spotlight__right {
+      /* Percentage of the layout width, so the offset scales with the
+         page at any zoom/viewport instead of drifting like a px value */
+      margin-top: {{ section.settings.quadrant_offset }}%;
+    }
+  }
+{% endstyle %}
 
 <style>
 .product-spotlight {
@@ -190,7 +200,19 @@
       "type": "checkbox",
       "id": "show_vendor",
       "label": "Show product brand",
-      "default": true
+      "info": "Vendor line under each title. Off while everything is house-brand.",
+      "default": false
+    },
+    {
+      "type": "range",
+      "id": "quadrant_offset",
+      "label": "Product grid offset",
+      "info": "Pushes the right-hand grid down to balance against the header + feature column. Percent-based so it holds at any zoom.",
+      "min": 0,
+      "max": 25,
+      "step": 1,
+      "unit": "%",
+      "default": 8
     }
   ],
   "blocks": [
