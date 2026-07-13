@@ -69,8 +69,9 @@
   text-underline-offset: var(--link-underline-offset);
 }
 
-/* Optimum logo — single static black image (the old blue-default/black-hover
-   crossfade is gone along with the second stacked image). */
+/* Optimum logo — black by default; over the transparent header (homepage,
+   not scrolled/hovered) it swaps to the editor-set "transparent logo"
+   image. Same display-toggling contract as the native heading-logo. */
 .site-header__wordmark-logo {
   position: relative;
   display: inline-block;
@@ -81,6 +82,31 @@
   display: block;
   height: 3.6rem;
   width: auto;
+}
+
+.site-header__wordmark-image--transparent {
+  display: none;
+}
+
+.body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent .site-header__wordmark-image--default {
+  display: none;
+}
+
+.body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent .site-header__wordmark-image--transparent {
+  display: block;
+}
+
+/* Hover / focus / open search make the header solid — the black logo returns */
+.body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent:hover .site-header__wordmark-image--default,
+.body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent:focus-within .site-header__wordmark-image--default,
+html.search-open .body--template-index .section--site-header .site-header--transparent .site-header__wordmark-image--default {
+  display: block;
+}
+
+.body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent:hover .site-header__wordmark-image--transparent,
+.body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent:focus-within .site-header__wordmark-image--transparent,
+html.search-open .body--template-index .section--site-header .site-header--transparent .site-header__wordmark-image--transparent {
+  display: none;
 }
 
 /* Just enough of a trim to give the cart/search icons room on mobile —
