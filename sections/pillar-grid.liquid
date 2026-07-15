@@ -1,0 +1,274 @@
+<section class="pillar-grid">
+  <div class="container--page">
+
+    <div class="pillar-grid__header">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="pillar-grid__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pillar-grid__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.body != blank -%}
+          <p class="pillar-grid__body">{{ section.settings.body }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+
+    <div class="pillar-grid__row">
+      {%- for block in section.blocks -%}
+        <a
+          href="{{ block.settings.url | default: '#' }}"
+          class="pillar-grid__pillar"
+          {{ block.shopify_attributes }}
+        >
+          <div class="pillar-grid__image-wrap">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                srcset="{{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 900 }} 900w,
+                        {{ block.settings.image | image_url: width: 1400 }} 1400w"
+                sizes="(min-width: 900px) 33vw, 100vw"
+                alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                loading="lazy"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                class="pillar-grid__image"
+              >
+            {%- else -%}
+              {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'pillar-grid__image pillar-grid__image--placeholder' }}
+            {%- endif -%}
+          </div>
+
+          <p class="pillar-grid__number">{{ forloop.index | prepend: '0' }}</p>
+          {%- if block.settings.title != blank -%}
+            <h3 class="pillar-grid__title">{{ block.settings.title }}</h3>
+          {%- endif -%}
+          {%- if block.settings.description != blank -%}
+            <p class="pillar-grid__desc">{{ block.settings.description }}</p>
+          {%- endif -%}
+          {%- if block.settings.link_label != blank -%}
+            <span class="pillar-grid__link">{{ block.settings.link_label }}</span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+
+  </div>
+</section>
+
+<style>
+.pillar-grid {
+  padding: 4rem 0 4.5rem;
+  background: #ffffff;
+}
+
+.pillar-grid__header {
+  max-width: 1180px;
+  margin: 0 auto 2.4rem;
+}
+
+.pillar-grid__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6c6c6c;
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+}
+
+.pillar-grid__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.9rem, 3.2vw, 2.8rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  color: #14161c;
+}
+
+.pillar-grid__body {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: hsla(var(--color-foreground-raw), 0.65);
+}
+
+.pillar-grid__row {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.4rem;
+}
+
+.pillar-grid__pillar {
+  display: block;
+  text-decoration: none;
+  color: #14161c;
+}
+
+.pillar-grid__image-wrap {
+  aspect-ratio: 3 / 4;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #efece6;
+}
+
+.pillar-grid__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s ease;
+}
+
+.pillar-grid__pillar:hover .pillar-grid__image {
+  transform: scale(1.045);
+}
+
+.pillar-grid__image--placeholder {
+  opacity: 0.3;
+}
+
+.pillar-grid__number {
+  margin: 1.1rem 0 0;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: hsla(var(--color-foreground-raw), 0.45);
+}
+
+.pillar-grid__title {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: 1.35rem;
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+  margin: 0.35rem 0 0;
+  color: inherit;
+}
+
+.pillar-grid__desc {
+  margin: 0.55rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: hsla(var(--color-foreground-raw), 0.62);
+}
+
+.pillar-grid__link {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #14161c;
+}
+
+.pillar-grid__link::after {
+  content: ' \2192';
+  display: inline-block;
+  transform: translateX(0);
+  transition: transform 0.25s ease;
+}
+
+.pillar-grid__pillar:hover .pillar-grid__link::after {
+  transform: translateX(4px);
+}
+
+@media screen and (max-width: 899px) {
+  .pillar-grid {
+    padding: 3rem 0;
+  }
+
+  .pillar-grid__row {
+    grid-template-columns: 1fr;
+    gap: 2.2rem;
+  }
+
+  .pillar-grid__image-wrap {
+    aspect-ratio: 3 / 2;
+    border-radius: 14px;
+  }
+}
+</style>
+
+{% schema %}
+{
+  "name": "Pillar Grid",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Curated Wellness"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Built on Three Pillars"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Everything in the store belongs to one of three jobs: helping you rest deeper, fuel smarter, or recover faster."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Portrait (3:4) works best."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Sleep & Relaxation"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "Link label",
+          "default": "Shop now"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pillar Grid",
+      "blocks": [
+        { "type": "pillar" },
+        { "type": "pillar" },
+        { "type": "pillar" }
+      ]
+    }
+  ]
+}
+{% endschema %}
