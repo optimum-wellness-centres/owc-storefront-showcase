@@ -98,7 +98,11 @@
   max-width: var(--content-max-width, 1400px);
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  /* minmax(0,1fr) + gap (instead of per-column padding) keeps all three
+     tracks genuinely equal — asymmetric padding was rendering the first
+     pillar's image wider than the others */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 2.2rem;
 }
 
 .pillar-band__pillar {
@@ -107,12 +111,8 @@
   align-items: flex-start;
   text-decoration: none;
   color: #14161c;
-  padding: 1.8rem 2.2rem 0 0;
+  padding: 1.8rem 0 0;
   border-top: 1px solid hsla(var(--color-foreground-raw), 0.18);
-}
-
-.pillar-band__pillar + .pillar-band__pillar {
-  padding-left: 2.2rem;
 }
 
 .pillar-band__number {
@@ -197,8 +197,7 @@
     grid-template-columns: 1fr;
   }
 
-  .pillar-band__pillar,
-  .pillar-band__pillar + .pillar-band__pillar {
+  .pillar-band__pillar {
     padding: 1.5rem 0;
   }
 }
