@@ -510,6 +510,27 @@
   "settings": [
     {
       "type": "select",
+      "id": "display_style",
+      "label": "Display style",
+      "options": [
+        { "value": "split", "label": "Split (image + content panel)" },
+        { "value": "card", "label": "Image card (title + button overlaid)" }
+      ],
+      "default": "split"
+    },
+    {
+      "type": "range",
+      "id": "card_overlay_opacity",
+      "label": "Card overlay",
+      "info": "Card style only — darkens the image for text legibility.",
+      "min": 0,
+      "max": 60,
+      "step": 5,
+      "unit": "%",
+      "default": 15
+    },
+    {
+      "type": "select",
       "id": "layout",
       "label": "Layout",
       "options": [
