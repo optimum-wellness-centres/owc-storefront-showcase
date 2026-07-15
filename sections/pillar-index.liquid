@@ -1,0 +1,335 @@
+<section class="pillar-index" data-pillar-index>
+  <div class="container--page">
+    <div class="pillar-index__layout">
+
+      <div class="pillar-index__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="pillar-index__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="pillar-index__heading">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.body != blank -%}
+          <p class="pillar-index__body">{{ section.settings.body }}</p>
+        {%- endif -%}
+
+        <div class="pillar-index__list">
+          {%- for block in section.blocks -%}
+            <a
+              href="{{ block.settings.url | default: '#' }}"
+              class="pillar-index__row{% if forloop.first %} is-active{% endif %}"
+              data-pillar-row="{{ forloop.index0 }}"
+              {{ block.shopify_attributes }}
+            >
+              <span class="pillar-index__number">{{ forloop.index | prepend: '0' }}</span>
+              <span class="pillar-index__row-main">
+                <span class="pillar-index__title">{{ block.settings.title }}</span>
+                {%- if block.settings.description != blank -%}
+                  <span class="pillar-index__desc">{{ block.settings.description }}</span>
+                {%- endif -%}
+              </span>
+              <span class="pillar-index__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          {%- endfor -%}
+        </div>
+      </div>
+
+      <div class="pillar-index__media" aria-hidden="true">
+        {%- for block in section.blocks -%}
+          <div class="pillar-index__frame{% if forloop.first %} is-active{% endif %}" data-pillar-frame="{{ forloop.index0 }}">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 1000 }}"
+                srcset="{{ block.settings.image | image_url: width: 700 }} 700w,
+                        {{ block.settings.image | image_url: width: 1000 }} 1000w,
+                        {{ block.settings.image | image_url: width: 1400 }} 1400w"
+                sizes="(min-width: 900px) 45vw, 100vw"
+                alt=""
+                loading="lazy"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                class="pillar-index__image"
+              >
+            {%- else -%}
+              {{ 'collection-' | append: forloop.index | placeholder_svg_tag: 'pillar-index__image pillar-index__image--placeholder' }}
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<style>
+.pillar-index {
+  padding: 4.5rem 0;
+  background: #ffffff;
+}
+
+.pillar-index__layout {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.pillar-index__eyebrow {
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #6c6c6c;
+  font-weight: 600;
+  margin: 0 0 0.9rem;
+}
+
+.pillar-index__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.9rem, 3.2vw, 2.7rem);
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 0;
+  color: #14161c;
+}
+
+.pillar-index__body {
+  max-width: 54ch;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: hsla(var(--color-foreground-raw), 0.65);
+}
+
+.pillar-index__list {
+  margin-top: 2.2rem;
+}
+
+.pillar-index__row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.4rem;
+  padding: 1.35rem 0.25rem;
+  text-decoration: none;
+  color: #14161c;
+  border-top: 1px solid hsla(var(--color-foreground-raw), 0.12);
+  transition: opacity 0.25s ease;
+}
+
+.pillar-index__row:last-child {
+  border-bottom: 1px solid hsla(var(--color-foreground-raw), 0.12);
+}
+
+/* Inactive rows recede so the hovered pillar owns the moment */
+.pillar-index__list:hover .pillar-index__row:not(.is-active) {
+  opacity: 0.45;
+}
+
+.pillar-index__number {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  color: hsla(var(--color-foreground-raw), 0.45);
+  flex: none;
+}
+
+.pillar-index__row-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.pillar-index__title {
+  display: block;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
+}
+
+.pillar-index__desc {
+  display: block;
+  margin-top: 0.45rem;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: hsla(var(--color-foreground-raw), 0.6);
+  /* Collapsed unless active */
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height 0.35s ease, opacity 0.35s ease;
+}
+
+.pillar-index__row.is-active .pillar-index__desc {
+  max-height: 6em;
+  opacity: 1;
+}
+
+.pillar-index__arrow {
+  flex: none;
+  font-size: 1.1rem;
+  transform: translateX(-4px);
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+}
+
+.pillar-index__row.is-active .pillar-index__arrow {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Single crossfading frame */
+.pillar-index__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #efece6;
+}
+
+.pillar-index__frame {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.pillar-index__frame.is-active {
+  opacity: 1;
+}
+
+.pillar-index__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.pillar-index__image--placeholder {
+  opacity: 0.3;
+}
+
+@media screen and (max-width: 899px) {
+  .pillar-index {
+    padding: 3rem 0;
+  }
+
+  .pillar-index__layout {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  /* Image leads on mobile; rows show fully expanded (no hover) */
+  .pillar-index__media {
+    order: -1;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+  }
+
+  .pillar-index__desc {
+    max-height: none;
+    opacity: 1;
+  }
+
+  .pillar-index__arrow {
+    opacity: 1;
+    transform: none;
+  }
+
+  .pillar-index__list:hover .pillar-index__row:not(.is-active) {
+    opacity: 1;
+  }
+}
+</style>
+
+<script>
+  (() => {
+    document.querySelectorAll('[data-pillar-index]').forEach((root) => {
+      const rows = root.querySelectorAll('[data-pillar-row]');
+      const frames = root.querySelectorAll('[data-pillar-frame]');
+
+      const activate = (index) => {
+        rows.forEach((row) => row.classList.toggle('is-active', row.dataset.pillarRow === index));
+        frames.forEach((frame) => frame.classList.toggle('is-active', frame.dataset.pillarFrame === index));
+      };
+
+      rows.forEach((row) => {
+        row.addEventListener('mouseenter', () => activate(row.dataset.pillarRow));
+        row.addEventListener('focus', () => activate(row.dataset.pillarRow));
+      });
+    });
+  })();
+</script>
+
+{% schema %}
+{
+  "name": "Pillar Index",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 3,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Curated Wellness"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Your routine has three jobs"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Rest deeper. Fuel smarter. Recover faster. Every product in the store answers to one of the three — and below, the categories that deliver them."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image",
+          "info": "Shown in the single frame when this pillar is hovered. Any orientation — displays as a square crop on desktop."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Sleep & Relaxation"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Pillar Index",
+      "blocks": [
+        { "type": "pillar" },
+        { "type": "pillar" },
+        { "type": "pillar" }
+      ]
+    }
+  ]
+}
+{% endschema %}
