@@ -1,0 +1,22 @@
+/* ─── Modern thumbnails ─────────────────────────────────────────────────
+   The theme's "soft" style resolves --border-radius-square to 50%, turning
+   thumbnails into circles. Rounded-rect tiles instead, matching the
+   product-card tile language: hairline ring, ink ring when active. */
+.media-gallery {
+  --media-gallery-thumbnail-size: 72px;
+}
+
+.media-gallery__thumbnail-button img {
+  border: 1px solid hsla(var(--color-foreground-raw), 0.12);
+  border-radius: 10px;
+  object-fit: cover;
+  transition: border-color 0.25s ease;
+}
+
+.media-gallery__thumbnail-button:hover img {
+  border-color: hsla(var(--color-foreground-raw), 0.35);
+}
+
+.media-gallery__thumbnail-button.is-active img {
+  border-color: #14161c;
+}
