@@ -7,10 +7,9 @@
 
 {%- if section.settings.display_style == 'card' -%}
 {%- comment -%}
-  Card style: rounded image tile (title overlaid top-left, pill CTA
-  bottom-right, clickable) with the descriptive content — eyebrow,
-  description, stats, ingredients — in a panel beside it. The Layout
-  setting decides which side the card sits on.
+  Card style: a single rounded image tile — title overlaid top-left, pill
+  CTA bottom-right, whole card clickable. Size via the card width/height
+  settings. The split style below carries the stats/ingredients detail.
 {%- endcomment -%}
 <section class="relief-feature relief-feature--{{ section.id }} relief-card-section">
     <a
