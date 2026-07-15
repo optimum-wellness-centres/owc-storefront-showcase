@@ -42,32 +42,30 @@
 
 </section>
 
+{% style %}
+  @media screen and (min-width: 900px) {
+    .relief-feature--{{ section.id }} .relief-card {
+      max-width: calc(var(--content-max-width, 1400px) * {{ section.settings.card_width | default: 100 }} / 100);
+      /* Height as a % of width — 48% ≈ the wide 2.1:1 card, 100% = square */
+      aspect-ratio: 100 / {{ section.settings.card_height | default: 48 }};
+    }
+  }
+{% endstyle %}
+
 <style>
 .relief-card-section {
   padding: 1.5rem 0;
 }
 
-.relief-card-layout {
-  max-width: var(--content-max-width, 1400px);
-  margin: 0 auto;
-  display: grid;
-  grid-template-columns: 1.2fr 1fr;
-  gap: 3.5rem;
-  align-items: center;
-}
-
-.relief-card-layout--reversed .relief-card {
-  order: 2;
-}
-
 .relief-card {
   position: relative;
   display: block;
-  aspect-ratio: 1.05 / 1;
+  margin: 0 auto;
   border-radius: 20px;
   overflow: hidden;
   background: #efece6;
   text-decoration: none;
+  /* max-width and aspect-ratio come from the section's size settings */
 }
 
 .relief-card__image {
@@ -119,112 +117,13 @@
   transform: translateY(-2px);
 }
 
-/* Content panel beside the card — same language as the old split layout */
-.relief-card-content__eyebrow {
-  display: block;
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #6c6c6c;
-  font-weight: 600;
-  margin: 0 0 1rem;
-  text-decoration: none;
-}
-
-.relief-card-content__eyebrow--link:hover {
-  opacity: 0.65;
-}
-
-.relief-card-content__description {
-  font-size: 1rem;
-  line-height: 1.75;
-  color: #555;
-  margin: 0 0 2.2rem;
-}
-
-.relief-card-content__stats {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #e0e0e0;
-  border-left: 1px solid #e0e0e0;
-  margin-bottom: 2.2rem;
-}
-
-.relief-card-content__stat {
-  display: flex;
-  flex-direction: column;
-  padding: 1.1rem 1rem;
-  border-right: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
-  gap: 0.25rem;
-}
-
-.relief-card-content__stat-value {
-  font-size: 1.9rem;
-  font-weight: 700;
-  color: #111;
-  line-height: 1;
-  letter-spacing: -0.03em;
-}
-
-.relief-card-content__stat-label {
-  font-size: 0.7rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: #999;
-}
-
-.relief-card-content__ingredients {
-  padding: 1.25rem 0;
-  border-top: 1px solid #e0e0e0;
-  border-bottom: 1px solid #e0e0e0;
-}
-
-.relief-card-content__ingredients-label {
-  font-size: 0.68rem;
-  text-transform: uppercase;
-  letter-spacing: 0.13em;
-  color: #bbb;
-  margin: 0 0 0.35rem;
-}
-
-.relief-card-content__ingredients-list {
-  font-size: 0.9rem;
-  color: #444;
-  margin: 0;
-  line-height: 1.6;
-}
-
-.relief-card-content__secondary-link {
-  display: inline-block;
-  margin-top: 1.4rem;
-  font-size: 0.82rem;
-  color: #888;
-  text-decoration: none;
-  letter-spacing: 0.04em;
-  transition: color 0.2s;
-}
-
-.relief-card-content__secondary-link:hover {
-  color: #111;
-}
-
 @media screen and (max-width: 899px) {
   .relief-card-section {
     padding: 1rem 0;
   }
 
-  .relief-card-layout {
-    grid-template-columns: 1fr;
-    gap: 1.8rem;
-    margin: 0 1rem;
-  }
-
-  .relief-card-layout--reversed .relief-card {
-    order: 0;
-  }
-
   .relief-card {
+    margin: 0 1rem;
     aspect-ratio: 4 / 5;
     border-radius: 14px;
   }
@@ -240,15 +139,6 @@
     bottom: 1.2rem;
   }
 
-  /* Keep mobile lean, matching the split style's behavior */
-  .relief-card-content__stats,
-  .relief-card-content__ingredients {
-    display: none;
-  }
-
-  .relief-card-content__description {
-    margin-bottom: 0.5rem;
-  }
 }
 </style>
 
@@ -648,6 +538,28 @@
       "step": 5,
       "unit": "%",
       "default": 15
+    },
+    {
+      "type": "range",
+      "id": "card_width",
+      "label": "Card width",
+      "info": "Card style only — percentage of the page content line.",
+      "min": 50,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 100
+    },
+    {
+      "type": "range",
+      "id": "card_height",
+      "label": "Card height",
+      "info": "Card style only — height relative to the card's width. Higher = taller.",
+      "min": 30,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
     },
     {
       "type": "select",
