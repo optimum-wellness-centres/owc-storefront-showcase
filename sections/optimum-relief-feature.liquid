@@ -5,6 +5,134 @@
   endif
 -%}
 
+{%- if section.settings.display_style == 'card' -%}
+{%- comment -%}
+  Card style: one large rounded image tile on the shared content line —
+  title overlaid top-left, pill CTA bottom-right, whole card clickable.
+  The split style's stats/ingredients don't render here; the product page
+  carries the detail.
+{%- endcomment -%}
+<section class="relief-feature relief-feature--{{ section.id }} relief-card-section">
+  <a
+    {% if section.settings.button_url != blank %}href="{{ section.settings.button_url }}"{% endif %}
+    class="relief-card"
+  >
+    {%- if section.settings.product_image != blank -%}
+      <img
+        src="{{ section.settings.product_image | image_url: width: 2000 }}"
+        srcset="{{ section.settings.product_image | image_url: width: 1000 }} 1000w,
+                {{ section.settings.product_image | image_url: width: 1400 }} 1400w,
+                {{ section.settings.product_image | image_url: width: 2000 }} 2000w,
+                {{ section.settings.product_image | image_url: width: 2800 }} 2800w"
+        sizes="(min-width: 1400px) 1400px, 100vw"
+        alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
+        loading="lazy"
+        width="{{ section.settings.product_image.width }}"
+        height="{{ section.settings.product_image.height }}"
+        class="relief-card__image"
+      >
+    {%- endif -%}
+    {%- if section.settings.card_overlay_opacity > 0 -%}
+      <span class="relief-card__overlay" style="opacity: {{ section.settings.card_overlay_opacity | times: 0.01 }};"></span>
+    {%- endif -%}
+    <span class="relief-card__title">{{ section.settings.heading }}</span>
+    {%- if section.settings.button_label != blank -%}
+      <span class="relief-card__cta">{{ section.settings.button_label }}</span>
+    {%- endif -%}
+  </a>
+</section>
+
+<style>
+.relief-card-section {
+  padding: 1.5rem 0;
+}
+
+.relief-card {
+  position: relative;
+  display: block;
+  max-width: var(--content-max-width, 1400px);
+  margin: 0 auto;
+  aspect-ratio: 2.1 / 1;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #efece6;
+  text-decoration: none;
+}
+
+.relief-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.relief-card:hover .relief-card__image {
+  transform: scale(1.03);
+}
+
+.relief-card__overlay {
+  position: absolute;
+  inset: 0;
+  background: #14161c;
+  pointer-events: none;
+}
+
+.relief-card__title {
+  position: absolute;
+  top: 2.2rem;
+  left: 2.6rem;
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+  color: #ffffff;
+}
+
+.relief-card__cta {
+  position: absolute;
+  right: 2rem;
+  bottom: 2rem;
+  background: #ffffff;
+  color: #14161c;
+  border-radius: 999px;
+  padding: 0.85rem 1.7rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: transform 0.25s ease;
+}
+
+.relief-card:hover .relief-card__cta {
+  transform: translateY(-2px);
+}
+
+@media screen and (max-width: 899px) {
+  .relief-card-section {
+    padding: 1rem 0;
+  }
+
+  .relief-card {
+    aspect-ratio: 4 / 5;
+    border-radius: 14px;
+    margin: 0 1rem;
+  }
+
+  .relief-card__title {
+    top: 1.4rem;
+    left: 1.5rem;
+    font-size: 1.5rem;
+  }
+
+  .relief-card__cta {
+    right: 1.2rem;
+    bottom: 1.2rem;
+  }
+}
+</style>
+
+{%- else -%}
 <section class="relief-feature relief-feature--{{ section.id }}">
   <div class="relief-feature__grid{% unless image_first %} relief-feature__grid--reversed{% endunless %}">
 
@@ -95,6 +223,7 @@
 
   </div>
 </section>
+{%- endif -%}
 
 {% style %}
   .relief-feature--{{ section.id }} {
