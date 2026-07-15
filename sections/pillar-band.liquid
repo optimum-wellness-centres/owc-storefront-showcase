@@ -14,6 +14,22 @@
       {%- for block in section.blocks -%}
         <a href="{{ block.settings.url | default: '#' }}" class="pillar-band__pillar" {{ block.shopify_attributes }}>
           <span class="pillar-band__number">{{ forloop.index | prepend: '0' }}</span>
+          {%- if block.settings.image != blank -%}
+            <span class="pillar-band__image-wrap">
+              <img
+                src="{{ block.settings.image | image_url: width: 900 }}"
+                srcset="{{ block.settings.image | image_url: width: 600 }} 600w,
+                        {{ block.settings.image | image_url: width: 900 }} 900w,
+                        {{ block.settings.image | image_url: width: 1400 }} 1400w"
+                sizes="(min-width: 900px) 33vw, 100vw"
+                alt="{{ block.settings.image.alt | default: block.settings.title | escape }}"
+                loading="lazy"
+                width="{{ block.settings.image.width }}"
+                height="{{ block.settings.image.height }}"
+                class="pillar-band__image"
+              >
+            </span>
+          {%- endif -%}
           <span class="pillar-band__title">{{ block.settings.title }}</span>
           {%- if block.settings.description != blank -%}
             <span class="pillar-band__desc">{{ block.settings.description }}</span>
