@@ -103,6 +103,9 @@
      pillar's image wider than the others */
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0 2.2rem;
+  /* One continuous rule across the row — per-column borders left gaps at
+     the grid gutters that read as broken dashes */
+  border-top: 1px solid hsla(var(--color-foreground-raw), 0.18);
 }
 
 .pillar-band__pillar {
@@ -112,7 +115,6 @@
   text-decoration: none;
   color: #14161c;
   padding: 1.8rem 0 0;
-  border-top: 1px solid hsla(var(--color-foreground-raw), 0.18);
 }
 
 .pillar-band__number {
@@ -199,6 +201,10 @@
 
   .pillar-band__pillar {
     padding: 1.5rem 0;
+  }
+
+  .pillar-band__pillar + .pillar-band__pillar {
+    border-top: 1px solid hsla(var(--color-foreground-raw), 0.14);
   }
 }
 </style>
