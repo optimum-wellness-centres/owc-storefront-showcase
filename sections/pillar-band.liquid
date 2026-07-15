@@ -14,7 +14,7 @@
       {%- for block in section.blocks -%}
         <a href="{{ block.settings.url | default: '#' }}" class="pillar-band__pillar" {{ block.shopify_attributes }}>
           <span class="pillar-band__number">{{ forloop.index | prepend: '0' }}</span>
-          {%- if block.settings.image != blank -%}
+          {%- if section.settings.show_images and block.settings.image != blank -%}
             <span class="pillar-band__image-wrap">
               <img
                 src="{{ block.settings.image | image_url: width: 900 }}"
