@@ -8,6 +8,9 @@
       {%- if section.settings.heading != blank -%}
         <h2 class="pillar-band__heading">{{ section.settings.heading }}</h2>
       {%- endif -%}
+      {%- if section.settings.body != blank -%}
+        <p class="pillar-band__body">{{ section.settings.body }}</p>
+      {%- endif -%}
     </div>
 
     <div class="pillar-band__columns">
