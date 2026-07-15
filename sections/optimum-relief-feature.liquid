@@ -7,39 +7,90 @@
 
 {%- if section.settings.display_style == 'card' -%}
 {%- comment -%}
-  Card style: one large rounded image tile on the shared content line —
-  title overlaid top-left, pill CTA bottom-right, whole card clickable.
-  The split style's stats/ingredients don't render here; the product page
-  carries the detail.
+  Card style: rounded image tile (title overlaid top-left, pill CTA
+  bottom-right, clickable) with the descriptive content — eyebrow,
+  description, stats, ingredients — in a panel beside it. The Layout
+  setting decides which side the card sits on.
 {%- endcomment -%}
 <section class="relief-feature relief-feature--{{ section.id }} relief-card-section">
-  <a
-    {% if section.settings.button_url != blank %}href="{{ section.settings.button_url }}"{% endif %}
-    class="relief-card"
-  >
-    {%- if section.settings.product_image != blank -%}
-      <img
-        src="{{ section.settings.product_image | image_url: width: 2000 }}"
-        srcset="{{ section.settings.product_image | image_url: width: 1000 }} 1000w,
-                {{ section.settings.product_image | image_url: width: 1400 }} 1400w,
-                {{ section.settings.product_image | image_url: width: 2000 }} 2000w,
-                {{ section.settings.product_image | image_url: width: 2800 }} 2800w"
-        sizes="(min-width: 1400px) 1400px, 100vw"
-        alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
-        loading="lazy"
-        width="{{ section.settings.product_image.width }}"
-        height="{{ section.settings.product_image.height }}"
-        class="relief-card__image"
-      >
-    {%- endif -%}
-    {%- if section.settings.card_overlay_opacity > 0 -%}
-      <span class="relief-card__overlay" style="opacity: {{ section.settings.card_overlay_opacity | times: 0.01 }};"></span>
-    {%- endif -%}
-    <span class="relief-card__title">{{ section.settings.heading }}</span>
-    {%- if section.settings.button_label != blank -%}
-      <span class="relief-card__cta">{{ section.settings.button_label }}</span>
-    {%- endif -%}
-  </a>
+  <div class="relief-card-layout{% unless image_first %} relief-card-layout--reversed{% endunless %}">
+
+    <a
+      {% if section.settings.button_url != blank %}href="{{ section.settings.button_url }}"{% endif %}
+      class="relief-card"
+    >
+      {%- if section.settings.product_image != blank -%}
+        <img
+          src="{{ section.settings.product_image | image_url: width: 2000 }}"
+          srcset="{{ section.settings.product_image | image_url: width: 1000 }} 1000w,
+                  {{ section.settings.product_image | image_url: width: 1400 }} 1400w,
+                  {{ section.settings.product_image | image_url: width: 2000 }} 2000w"
+          sizes="(min-width: 900px) 55vw, 100vw"
+          alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
+          loading="lazy"
+          width="{{ section.settings.product_image.width }}"
+          height="{{ section.settings.product_image.height }}"
+          class="relief-card__image"
+        >
+      {%- endif -%}
+      {%- if section.settings.card_overlay_opacity > 0 -%}
+        <span class="relief-card__overlay" style="opacity: {{ section.settings.card_overlay_opacity | times: 0.01 }};"></span>
+      {%- endif -%}
+      <span class="relief-card__title">{{ section.settings.heading }}</span>
+      {%- if section.settings.button_label != blank -%}
+        <span class="relief-card__cta">{{ section.settings.button_label }}</span>
+      {%- endif -%}
+    </a>
+
+    <div class="relief-card-content">
+      {%- if section.settings.eyebrow != blank -%}
+        {%- if section.settings.eyebrow_url != blank -%}
+          <a href="{{ section.settings.eyebrow_url }}" class="relief-card-content__eyebrow relief-card-content__eyebrow--link">{{ section.settings.eyebrow }}</a>
+        {%- else -%}
+          <p class="relief-card-content__eyebrow">{{ section.settings.eyebrow }}</p>
+        {%- endif -%}
+      {%- endif -%}
+
+      {%- if section.settings.description != blank -%}
+        <p class="relief-card-content__description">{{ section.settings.description }}</p>
+      {%- endif -%}
+
+      <div class="relief-card-content__stats">
+        {%- if section.settings.stat_1_value != blank -%}
+          <div class="relief-card-content__stat">
+            <span class="relief-card-content__stat-value">{{ section.settings.stat_1_value }}</span>
+            <span class="relief-card-content__stat-label">{{ section.settings.stat_1_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_2_value != blank -%}
+          <div class="relief-card-content__stat">
+            <span class="relief-card-content__stat-value">{{ section.settings.stat_2_value }}</span>
+            <span class="relief-card-content__stat-label">{{ section.settings.stat_2_label }}</span>
+          </div>
+        {%- endif -%}
+        {%- if section.settings.stat_3_value != blank -%}
+          <div class="relief-card-content__stat">
+            <span class="relief-card-content__stat-value">{{ section.settings.stat_3_value }}</span>
+            <span class="relief-card-content__stat-label">{{ section.settings.stat_3_label }}</span>
+          </div>
+        {%- endif -%}
+      </div>
+
+      {%- if section.settings.ingredients != blank -%}
+        <div class="relief-card-content__ingredients">
+          <p class="relief-card-content__ingredients-label">Additional Ingredients</p>
+          <p class="relief-card-content__ingredients-list">{{ section.settings.ingredients }}</p>
+        </div>
+      {%- endif -%}
+
+      {%- if section.settings.secondary_link_label != blank -%}
+        <a href="{{ section.settings.secondary_link_url }}" class="relief-card-content__secondary-link">
+          {{ section.settings.secondary_link_label }} &rarr;
+        </a>
+      {%- endif -%}
+    </div>
+
+  </div>
 </section>
 
 <style>
@@ -47,12 +98,23 @@
   padding: 1.5rem 0;
 }
 
+.relief-card-layout {
+  max-width: var(--content-max-width, 1400px);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3.5rem;
+  align-items: center;
+}
+
+.relief-card-layout--reversed .relief-card {
+  order: 2;
+}
+
 .relief-card {
   position: relative;
   display: block;
-  max-width: var(--content-max-width, 1400px);
-  margin: 0 auto;
-  aspect-ratio: 2.1 / 1;
+  aspect-ratio: 1.05 / 1;
   border-radius: 20px;
   overflow: hidden;
   background: #efece6;
