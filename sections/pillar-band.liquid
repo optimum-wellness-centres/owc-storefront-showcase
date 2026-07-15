@@ -86,6 +86,14 @@
   color: #14161c;
 }
 
+.pillar-band__body {
+  max-width: 62ch;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: hsla(var(--color-foreground-raw), 0.65);
+}
+
 .pillar-band__columns {
   max-width: 1180px;
   margin: 0 auto;
@@ -231,6 +239,12 @@
       "id": "heading",
       "label": "Heading",
       "default": "Your routine has three jobs"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body",
+      "default": "Everything we carry is chosen with the same goal: to help you sleep better, move more freely, and recover more effectively."
     }
   ],
   "blocks": [
