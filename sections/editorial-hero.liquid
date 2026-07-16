@@ -46,11 +46,20 @@
 </section>
 
 {% style %}
-  {%- if section.settings.min_height > 0 -%}
+  .editorial-hero--{{ section.id }} {
+    padding-top: {{ section.settings.padding_top }}px;
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    {%- if section.settings.min_height > 0 %}
+    min-height: {{ section.settings.min_height }}vh;
+    {%- endif %}
+  }
+
+  @media screen and (max-width: 699px) {
     .editorial-hero--{{ section.id }} {
-      min-height: {{ section.settings.min_height }}vh;
+      padding-top: {{ section.settings.padding_top | times: 0.65 | round }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.65 | round }}px;
     }
-  {%- endif -%}
+  }
 
   .editorial-hero--{{ section.id }} .editorial-hero__inner {
     max-width: {{ section.settings.content_max_width }}px;
@@ -68,7 +77,6 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,420&display=swap">
 <style>
 .editorial-hero {
-  padding: 7rem 0 6rem;
   position: relative;
   display: flex;
   align-items: center;
@@ -186,12 +194,6 @@
   --button-foreground-color: #14161c;
   --button-foreground-color-raw: 225, 17%, 9%;
 }
-
-@media screen and (max-width: 699px) {
-  .editorial-hero {
-    padding: 4.5rem 0 4rem;
-  }
-}
 </style>
 
 {% schema %}
@@ -240,13 +242,34 @@
     {
       "type": "range",
       "id": "min_height",
-      "label": "Section height",
-      "info": "0 = natural height from the content.",
+      "label": "Minimum height",
+      "info": "0 = natural height from the content. 100 = full screen.",
       "min": 0,
-      "max": 90,
+      "max": 100,
       "step": 5,
       "unit": "vh",
       "default": 0
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "info": "Scales down automatically on mobile.",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 112
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
     },
     {
       "type": "range",
