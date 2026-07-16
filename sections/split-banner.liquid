@@ -249,6 +249,9 @@
   display: flex;
   padding-top: 4rem;
   padding-bottom: 4rem;
+  /* Same 1040px rail as the split grid, spotlight, and hero — with the
+     text indent setting at 0, the text starts exactly on the rail. */
+  max-width: calc(1040px + var(--space-viewport-sides) * 2);
 }
 
 .split-banner__content--on-image {
@@ -304,9 +307,13 @@
 }
 
 /* Contained block matching the Product Spotlight's compact width — these
-   two sections share the featured page */
+   two sections share the featured page. Side padding mirrors
+   container--page so the 1040px content box lands on the exact same
+   rail at every viewport width. */
 .split-banner__grid {
-  max-width: 1040px;
+  max-width: calc(1040px + var(--space-viewport-sides) * 2);
+  padding-left: var(--space-viewport-sides);
+  padding-right: var(--space-viewport-sides);
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -364,11 +371,15 @@
   opacity: 0.3;
 }
 
-/* Product-grid media: 2x2 of small tiles in place of the image */
-.split-banner__image-panel--products {
+/* Product-grid media: 2x2 of small tiles in place of the image. No panel
+   chrome or inset in this mode — the tiles sit directly on the section
+   background, flush with the page's 1040px rail. (Overrides the
+   per-instance image_panel_bg rule by source order.) */
+.split-banner__grid .split-banner__image-panel--products {
   align-items: center;
-  justify-content: center;
-  padding: 2.75rem;
+  justify-content: flex-start;
+  padding: 2.75rem 0;
+  background: transparent;
 }
 
 .split-banner__products {
@@ -506,6 +517,9 @@
   .split-banner__grid {
     grid-template-columns: 1fr;
     min-height: unset;
+    /* Stacked mobile layout: the panels carry their own side padding */
+    padding-left: 0;
+    padding-right: 0;
   }
 
   .split-banner__grid--reversed .split-banner__image-panel,
@@ -518,7 +532,7 @@
     padding: 1.25rem;
   }
 
-  .split-banner__image-panel--products,
+  .split-banner__grid .split-banner__image-panel--products,
   .split-banner__grid--reversed .split-banner__image-panel--products {
     padding: 2rem 1.25rem 0.5rem;
   }

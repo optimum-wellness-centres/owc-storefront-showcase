@@ -141,6 +141,11 @@
 .editorial-hero__container {
   position: relative;
   width: 100%;
+  /* Featured-page rail: the product spotlight and split banners lay out
+     on a centered 1040px column; cap this container to the same column
+     (padding included) so left-aligned hero text starts on that rail
+     instead of at the viewport edge. */
+  max-width: calc(1040px + var(--space-viewport-sides) * 2);
 }
 
 .editorial-hero__inner {
