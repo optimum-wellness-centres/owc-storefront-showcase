@@ -85,14 +85,19 @@
 
 <style>
 .product-spotlight {
-  padding: 3.5rem 0;
+  padding: 2.75rem 0 3.25rem;
   background: #ffffff;
+  /* Square tiles inside this section regardless of the store-wide 4:5
+     card ratio — at feature-tile scale, 4:5 makes the section far taller
+     than a viewport */
+  --product-image-aspect-ratio: 1;
+  --product-image-aspect-ratio-fallback-padding-top: 100%;
 }
 
 /* Capped narrower than the page container so the whole section sits
    comfortably within one typical desktop viewport */
 .product-spotlight__layout {
-  max-width: 1120px;
+  max-width: 1040px;
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1.05fr 1fr;
@@ -101,7 +106,7 @@
 }
 
 .product-spotlight__header {
-  margin-bottom: 2rem;
+  margin-bottom: 1.6rem;
 }
 
 .product-spotlight__eyebrow {
