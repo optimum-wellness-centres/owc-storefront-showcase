@@ -1,113 +1,141 @@
-/* ─── Layout ───────────────────────────────────── */
 .cat-carousel {
-  padding: 2.25rem 0;
   background: var(--cc-bg, #ffffff);
-  color: var(--cc-text, #111111);
+  color: var(--cc-text, #14161c);
+  overflow: hidden;
+  padding-bottom: var(--cc-padding-bottom);
+  padding-top: var(--cc-padding-top);
   transition: background 0.3s ease, color 0.3s ease;
 }
 
 .cat-carousel__inner {
-  max-width: var(--content-max-width, 1400px);
   margin: 0 auto;
-  padding: 0 2rem;
+  max-width: calc(var(--cc-content-width, 1400px) + (var(--space-viewport-sides) * 2));
+  padding-left: var(--space-viewport-sides);
+  padding-right: var(--space-viewport-sides);
+  width: 100%;
 }
 
 .cat-carousel__header {
-  max-width: 720px;
-  margin: 0 auto 1.15rem;
+  align-items: flex-end;
+  display: flex;
+  gap: 2rem;
+  justify-content: space-between;
+}
+
+.cat-carousel__header--center {
+  align-items: center;
+  flex-direction: column;
   text-align: center;
 }
 
-.cat-carousel__heading {
-  font-family: var(--font-heading-family);
-  font-style: var(--font-heading-style);
-  /* The theme only loads the heading font at its configured weight — any
-     hardcoded heavier value gets faux-bolded by the browser (smeared
-     outlines), which is why this once looked "too bold". */
-  font-weight: var(--font-heading-weight);
-  font-size: 1.85rem;
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin: 0;
-  color: inherit;
+.cat-carousel__header-copy {
+  max-width: 760px;
 }
 
 .cat-carousel__eyebrow {
+  color: var(--cc-muted, rgba(20, 22, 28, 0.55));
+  font-family: var(--font-accent-family);
   font-size: 0.72rem;
+  font-weight: var(--font-accent-weight);
   letter-spacing: 0.16em;
+  line-height: 1.2;
+  margin: 0 0 0.85rem;
   text-transform: uppercase;
-  color: var(--cc-accent, #1d1d1d);
-  font-weight: 600;
-  margin: 0 0 1rem;
 }
 
-/* ─── Swiper track ─────────────────────────────── */
+.cat-carousel__heading {
+  color: inherit;
+  font-family: var(--font-heading-family);
+  font-size: clamp(2rem, 3.4vw, 3rem);
+  font-style: var(--font-heading-style);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  line-height: 1.05;
+  margin: 0;
+}
+
+.cat-carousel__navigation {
+  align-items: center;
+  display: flex;
+  flex: none;
+  gap: 1rem;
+}
+
+.cat-carousel__count {
+  color: var(--cc-muted, rgba(20, 22, 28, 0.55));
+  font-size: 0.78rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  margin: 0;
+}
+
+.cat-carousel__buttons {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.cat-carousel__button {
+  --slider-button-size: 2.65rem;
+  border: 1px solid var(--cc-border, rgba(20, 22, 28, 0.16));
+  border-radius: 999px;
+  color: var(--cc-text, #14161c);
+}
+
+.cat-carousel__button:hover {
+  background: var(--cc-button-hover, rgba(20, 22, 28, 0.06));
+  color: var(--cc-text, #14161c);
+}
+
 .cat-carousel__swiper {
   display: block;
-  width: 100%;
-  padding: 0.75rem 0 0.4rem;
-  /* Theme-wide reset sets touch-action: manipulation on all <a> tags, which
-     lets the browser claim horizontal drags for native handling before
-     Swiper's own touch handler sees them — swipe silently does nothing.
-     pan-y here (and on the card link below) leaves vertical page-scroll
-     native but hands horizontal gestures to Swiper. */
+  margin-top: 2.25rem;
+  overflow: hidden;
+  padding: 0;
   touch-action: pan-y;
-  /* TEMP: fade disabled for comparison — restore the mask if keeping it.
-     (Was: narrow 3.5% band easing to 35% opacity at the edges, to soften
-     the mid-letter clipping of peeking edge slides.) */
+  width: 100%;
 }
 
 .cat-carousel__item {
-  --cc-card-w: clamp(175px, 48vw, 265px);
-  width: var(--cc-card-w);
+  width: min(78vw, 320px);
 }
 
-/* ─── Card ─────────────────────────────────────── */
 .cat-carousel__card {
+  color: var(--cc-text, #14161c);
   display: block;
   text-decoration: none;
-  /* Explicit var(), not "inherit" — <swiper-slide> is a web component with
-     its own shadow root, and relying on multi-level color inheritance across
-     that boundary flickers as Swiper clones/recycles slides for the loop. */
-  color: var(--cc-text, #111111);
-  opacity: 0.75;
-  transition: opacity 0.45s ease;
   touch-action: pan-y;
 }
 
-.cat-carousel__item.swiper-slide-active .cat-carousel__card {
-  opacity: 1;
-}
-
-/* No size emphasis on the active card — all images identical; the centered
-   slide is indicated by the opacity dim on its neighbours, the caption
-   below, and the progress bar. (Snap-to-center itself is Swiper's
-   centered-slides + free-mode-sticky, independent of any styling.) */
 .cat-carousel__image-wrap {
-  width: 100%;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: var(--cc-image-ratio, 4 / 5);
+  background: var(--cc-image-bg, #eeeeee);
+  border-radius: 14px;
   overflow: hidden;
-  background: #e5e5e5;
+  width: 100%;
 }
 
 .cat-carousel__image {
-  width: 100%;
+  display: block;
   height: 100%;
   object-fit: cover;
-  display: block;
+  transition: transform 0.5s ease;
+  width: 100%;
+}
+
+.cat-carousel__card:hover .cat-carousel__image {
+  transform: scale(1.035);
 }
 
 .cat-carousel__label {
-  margin: 0.8rem 0 0;
-  font-family: var(--font-heading-family);
-  font-size: 0.92rem;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  text-align: left;
-  color: var(--cc-text, #111111);
+  color: inherit;
   display: inline-block;
-  transition: transform 0.25s ease;
+  font-family: var(--font-heading-family);
+  font-size: 1.02rem;
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  margin: 0.9rem 0 0;
 }
 
 .cat-carousel__label::after {
@@ -118,68 +146,105 @@
   transition: opacity 0.25s ease, transform 0.25s ease;
 }
 
-.cat-carousel__card:hover .cat-carousel__label::after {
+.cat-carousel__card:hover .cat-carousel__label::after,
+.cat-carousel__card:focus-visible .cat-carousel__label::after {
   opacity: 1;
   transform: translateX(0);
 }
 
-/* ─── Shared caption for whichever category is centered — sits below the
-   carousel, above the progress bar ─── */
+.cat-carousel__footer {
+  align-items: flex-end;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 760px) minmax(160px, 280px);
+  justify-content: space-between;
+  margin-top: 1.35rem;
+}
+
 .cat-carousel__active-caption {
-  max-width: 560px;
-  margin: 1.1rem auto 0;
-  text-align: center;
-  font-size: 0.82rem;
-  line-height: 1.55;
-  color: var(--cc-caption-text, #555555);
+  color: var(--cc-caption-text, rgba(20, 22, 28, 0.65));
+  font-size: 0.9rem;
+  line-height: 1.65;
+  margin: 0;
+  max-width: 68ch;
+  grid-column: 1;
 }
 
 .cat-carousel__active-caption:empty {
   display: none;
 }
 
-/* ─── Progress indicator: segmented bar (Instagram-Stories style) — one
-   thin segment per slide, active one brightened. Plain elements we own,
-   not Swiper's built-in pagination (which lives inside its shadow DOM). */
 .cat-carousel__progress {
-  display: flex;
-  gap: 6px;
-  margin-top: 1.5rem;
+  background: var(--cc-progress-bg, rgba(20, 22, 28, 0.16));
+  height: 2px;
+  overflow: hidden;
+  grid-column: 2;
+  width: 100%;
 }
 
-.cat-carousel__progress-segment {
-  flex: 1;
-  height: 3px;
-  background: rgba(0, 0, 0, 0.15);
-  transition: background 0.3s ease;
+.cat-carousel__progress-fill {
+  background: var(--cc-progress-fill, #14161c);
+  display: block;
+  height: 100%;
+  transition: width 0.35s ease;
 }
 
-.cat-carousel--inverted .cat-carousel__progress-segment {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-.cat-carousel__progress-segment.is-active,
-.cat-carousel--inverted .cat-carousel__progress-segment.is-active {
-  background: var(--cc-accent, #1d1d1d);
-}
-
-/* ─── Inverted (dark) variant ──────────────────── */
 .cat-carousel--inverted {
-  /* Deep blue-cast ink, not pure #000 — pure black next to the store's soft
-     white editorial sections reads harsh/void; the subtle brand-navy cast
-     keeps it in the same palette family. */
   --cc-bg: #14161c;
-  --cc-text: #f5f5f5;
-  --cc-caption-text: #b7bcc4;
-  --cc-accent: #d9d9d9;
+  --cc-border: rgba(245, 243, 239, 0.24);
+  --cc-button-hover: rgba(245, 243, 239, 0.08);
+  --cc-caption-text: rgba(245, 243, 239, 0.68);
+  --cc-image-bg: #262a31;
+  --cc-muted: rgba(245, 243, 239, 0.62);
+  --cc-progress-bg: rgba(245, 243, 239, 0.2);
+  --cc-progress-fill: #f5f3ef;
+  --cc-text: #f5f3ef;
 }
 
-.cat-carousel--inverted .cat-carousel__image-wrap {
-  background: #262a31;
+@media screen and (min-width: 700px) and (max-width: 899px) {
+  .cat-carousel__item {
+    width: calc((100% - var(--cc-card-gap)) / 2);
+  }
 }
 
-@media screen and (min-width: 700px) {
+@media screen and (max-width: 699px) {
+  .cat-carousel {
+    padding-bottom: calc(var(--cc-padding-bottom) * 0.75);
+    padding-top: calc(var(--cc-padding-top) * 0.75);
+  }
+
+  .cat-carousel__header,
+  .cat-carousel__header--center {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1.35rem;
+    text-align: left;
+  }
+
   .cat-carousel__heading {
-    font-size: 2.35rem;
+    font-size: clamp(1.85rem, 9vw, 2.5rem);
+  }
+
+  .cat-carousel__swiper {
+    margin-top: 1.75rem;
+    overflow: visible;
+  }
+
+  .cat-carousel__footer {
+    gap: 1.25rem;
+    grid-template-columns: 1fr;
+    margin-top: 1.15rem;
+  }
+
+  .cat-carousel__progress {
+    grid-column: 1;
+    max-width: 180px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-carousel__image,
+  .cat-carousel__progress-fill {
+    transition: none;
   }
 }
