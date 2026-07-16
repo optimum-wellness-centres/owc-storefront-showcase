@@ -250,15 +250,9 @@
 }
 
 .relief-feature__grid {
-  max-width: var(--content-max-width, 1200px);
-  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 480px;
-}
-
-.relief-feature {
-  padding: 1.25rem 0;
+  min-height: 580px;
 }
 
 .relief-feature__grid--reversed .relief-feature__image-panel {
@@ -268,21 +262,27 @@
   order: 1;
 }
 
-/* Image panel — rounded block within the contained grid */
+/* Image panel */
 .relief-feature__image-panel {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 2.5rem;
-  border-radius: 20px;
-  overflow: hidden;
+  padding: 5rem 4rem;
 }
 
-/* Inset mode: the photo floats as a second rounded card inside the panel */
+/* Not truly edge-to-edge: a generous inset + large radius floats the photo
+   as a rounded card inside the panel instead of a flush half.
+   Left inset larger than right to nudge the card toward the content panel. */
 .relief-feature__image-panel--fill {
-  padding: 2.5rem;
+  /* Outer inset rides the shared content line so the card's edge aligns
+     with the capped sections above/below */
+  padding: 4rem 3rem 4rem var(--content-inset, 5rem);
   align-items: stretch;
   justify-content: stretch;
+}
+
+.relief-feature__grid--reversed .relief-feature__image-panel--fill {
+  padding: 4rem var(--content-inset, 5rem) 4rem 3rem;
 }
 
 .relief-feature__image {
@@ -323,8 +323,12 @@
 .relief-feature__content-panel {
   display: flex;
   align-items: center;
-  padding: 3rem 3.5rem;
+  padding: 5rem var(--content-inset, 5.5rem) 5rem 5.5rem;
   background: #fff;
+}
+
+.relief-feature__grid--reversed .relief-feature__content-panel {
+  padding: 5rem 5.5rem 5rem var(--content-inset, 5.5rem);
 }
 
 .relief-feature__content {
