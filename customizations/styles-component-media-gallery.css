@@ -20,3 +20,17 @@
 .media-gallery__thumbnail-button.is-active img {
   border-color: #14161c;
 }
+
+/* ─── Product page: square main gallery ─────────────────────────────────
+   The gallery frames inherit the store-wide 4:5 card ratio, which blows
+   the main image up very tall at half-page width. Square frames here,
+   with the product shown in full (contain) like the card tiles — the
+   4:5 ratio stays in effect everywhere else. */
+.media-gallery .image-container--product {
+  aspect-ratio: 1 / 1;
+  --product-image-aspect-ratio-fallback-padding-top: 100%;
+}
+
+.media-gallery .image-container--product .object-fit__image--cover {
+  object-fit: contain;
+}
