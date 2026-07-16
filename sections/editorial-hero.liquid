@@ -52,6 +52,10 @@
     {%- if section.settings.min_height > 0 %}
     min-height: {{ section.settings.min_height }}vh;
     {%- endif %}
+    {%- if section.settings.max_height > 0 %}
+    max-height: {{ section.settings.max_height }}px;
+    overflow: hidden;
+    {%- endif %}
   }
 
   @media screen and (max-width: 699px) {
@@ -248,6 +252,17 @@
       "max": 100,
       "step": 5,
       "unit": "vh",
+      "default": 0
+    },
+    {
+      "type": "range",
+      "id": "max_height",
+      "label": "Maximum height (crop)",
+      "info": "0 = no cap. Caps the section and crops the background image top and bottom — the \"zoomed out\" look. The text stays centered; don't go below what it needs.",
+      "min": 0,
+      "max": 700,
+      "step": 20,
+      "unit": "px",
       "default": 0
     },
     {
