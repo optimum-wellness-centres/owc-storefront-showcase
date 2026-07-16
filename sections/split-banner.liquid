@@ -299,10 +299,18 @@
   color: #ffffff;
 }
 
+.split-banner {
+  padding: 1.25rem 0;
+}
+
+/* Contained on the shared content line — the old full-bleed halves ran
+   the media panel into the viewport edge while neighbors kept margins */
 .split-banner__grid {
+  max-width: var(--content-max-width, 1200px);
+  margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  min-height: 520px;
+  min-height: 480px;
 }
 
 .split-banner__grid--reversed .split-banner__image-panel {
@@ -312,20 +320,18 @@
   order: 1;
 }
 
-/* Image panel — "fill" is edge-to-edge; "inset" floats the photo as a
-   rounded card inside the panel (same treatment as the relief feature). */
+/* Image panel — rounded block within the contained grid; "inset" floats
+   the photo as a second rounded card inside it */
 .split-banner__image-panel {
   display: flex;
   align-items: stretch;
   justify-content: stretch;
+  border-radius: 20px;
+  overflow: hidden;
 }
 
 .split-banner__image-panel--inset {
-  padding: 4rem 3rem 4rem var(--content-inset, 5rem);
-}
-
-.split-banner__grid--reversed .split-banner__image-panel--inset {
-  padding: 4rem var(--content-inset, 5rem) 4rem 3rem;
+  padding: 2.5rem;
 }
 
 .split-banner__image-frame {
@@ -362,11 +368,7 @@
 .split-banner__image-panel--products {
   align-items: center;
   justify-content: center;
-  padding: 4rem 3rem 4rem var(--content-inset, 5rem);
-}
-
-.split-banner__grid--reversed .split-banner__image-panel--products {
-  padding: 4rem var(--content-inset, 5rem) 4rem 3rem;
+  padding: 2.75rem;
 }
 
 .split-banner__products {
@@ -447,11 +449,7 @@
 .split-banner__content-panel {
   display: flex;
   align-items: center;
-  padding: 5rem var(--content-inset, 5.5rem) 5rem 5.5rem;
-}
-
-.split-banner__grid--reversed .split-banner__content-panel {
-  padding: 5rem 5.5rem 5rem var(--content-inset, 5.5rem);
+  padding: 3rem 3.5rem;
 }
 
 .split-banner__content {
