@@ -34,3 +34,9 @@
 .media-gallery .image-container--product .object-fit__image--cover {
   object-fit: contain;
 }
+
+/* The contain-fit square exposes the grey loading-placeholder background
+   in the letterbox areas — white matches the product photography */
+.media-gallery .image-container--product {
+  background: #ffffff;
+}

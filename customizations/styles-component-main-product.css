@@ -1,0 +1,10 @@
+/* ─── Rein the hero in ──────────────────────────────────────────────────
+   Cap the whole two-column block below the page width and keep it
+   centered — both columns shrink symmetrically, so the gallery loses its
+   overwhelming scale without the composition going left-heavy. */
+@media screen and (min-width: 768px) {
+  .main-product--with-media .main-product__hero {
+    max-width: min(1240px, 90vw);
+    gap: 0 calc(var(--space-grid-gap) * 1.5);
+  }
+}
