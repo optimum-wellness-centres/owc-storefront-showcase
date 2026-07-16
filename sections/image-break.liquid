@@ -38,6 +38,8 @@
 }
 
 .image-break__frame--contained {
+  max-width: var(--content-max-width, 1400px);
+  margin: 0 auto;
   border-radius: 24px;
 }
 
@@ -54,7 +56,8 @@
 }
 
 .image-break__caption {
-  margin: 0.9rem 0 0;
+  max-width: var(--content-max-width, 1400px);
+  margin: 0.9rem auto 0;
   font-size: 0.78rem;
   letter-spacing: 0.06em;
   color: hsla(var(--color-foreground-raw), 0.5);
