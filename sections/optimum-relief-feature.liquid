@@ -45,7 +45,7 @@
   @media screen and (min-width: 900px) {
     .relief-feature--{{ section.id }} .relief-card {
       max-width: calc(var(--content-max-width, 1400px) * {{ section.settings.card_width | default: 100 }} / 100);
-      /* Height as a % of width — 48% ≈ the wide 2.1:1 card, 100% = square */
+      /* Height as a % of width — 50% = the wide 2:1 card, 100% = square */
       aspect-ratio: 100 / {{ section.settings.card_height | default: 50 }};
     }
   }
