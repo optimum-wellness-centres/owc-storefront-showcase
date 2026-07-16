@@ -70,6 +70,19 @@
     transform: translateY({{ section.settings.vertical_offset }}px);
   }
 
+  {%- if section.settings.text_alignment != 'center' %}
+  /* Off-center: the inner block and the subtext both center via auto
+     margins, so zero out the aligned side's margin to pull them over. */
+  .editorial-hero--{{ section.id }} .editorial-hero__inner {
+    text-align: {{ section.settings.text_alignment }};
+    margin-{{ section.settings.text_alignment }}: 0;
+  }
+
+  .editorial-hero--{{ section.id }} .editorial-hero__subtext {
+    margin-{{ section.settings.text_alignment }}: 0;
+  }
+  {%- endif %}
+
   {%- if section.settings.custom_text_color_on -%}
     .editorial-hero--{{ section.id }},
     .editorial-hero--{{ section.id }} .editorial-hero__heading {
@@ -78,7 +91,6 @@
   {%- endif -%}
 {% endstyle %}
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,420&display=swap">
 <style>
 .editorial-hero {
   position: relative;
@@ -150,9 +162,12 @@
 }
 
 .editorial-hero__heading {
-  font-family: 'Fraunces', serif;
-  font-weight: 420;
-  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  /* Lighter than the theme heading weight (500): the grotesque reads
+     heavy at display scale where the old serif read airy. */
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.5rem);
   line-height: 1.08;
   letter-spacing: -0.015em;
   margin: 0;
@@ -285,6 +300,12 @@
       "step": 4,
       "unit": "px",
       "default": 96
+    },
+    {
+      "type": "text_alignment",
+      "id": "text_alignment",
+      "label": "Text alignment",
+      "default": "center"
     },
     {
       "type": "range",
