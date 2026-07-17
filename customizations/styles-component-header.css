@@ -4,8 +4,7 @@
  * below), so the geometry is pure edge-anchoring with no pixel offsets:
  *  - top: 100%  -> begins exactly where the white header band ends
  *  - left: 0    -> flush with the viewport's left edge, same for all three
- *  - height: 90vh -> matches the hero's height ratio (banner_height_desktop),
- *    so the panel bottom lands on the hero's bottom at any zoom level.
+ *  - height fills the remaining viewport below the header.
  */
 @media screen and (min-width: 900px) {
   .site-header {
@@ -19,10 +18,9 @@
        shifted up, flashing an overlap over the nav band mid-transition. */
     transform: translateY(0);
     width: min(560px, 58vw);
-    /* Measured by header-hover-menu.js to land exactly on the hero's
-       bottom edge; the vh value is only a fallback for pages without a
-       hero banner. */
-    height: var(--nav-panel-height, 78vh);
+    /* Measured by header-hover-menu.js so the panel reaches the viewport
+       bottom even when announcement/header heights change. */
+    height: var(--nav-panel-height, calc(100vh - var(--site-header-height)));
     overflow-y: auto;
     background-color: var(--color-site-header-bg);
     border: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);

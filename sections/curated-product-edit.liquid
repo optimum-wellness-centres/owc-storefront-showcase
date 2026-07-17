@@ -290,7 +290,22 @@
   }
 
   .curated-product-edit__cta {
+    --button-background-color: #232631;
+    --button-background-color-raw: 224, 17%, 16%;
+    --button-foreground-color: #ffffff;
+    --button-foreground-color-raw: 0, 0%, 100%;
+
+    background-color: #232631;
+    color: #ffffff;
     flex: none;
+  }
+
+  .curated-product-edit__cta.button:hover {
+    --button-background-color: #000000;
+    background-color: #000000;
+    border-color: #000000;
+    box-shadow: none;
+    color: #ffffff;
   }
 
   .curated-product-edit__text-link {

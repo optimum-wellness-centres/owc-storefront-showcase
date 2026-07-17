@@ -36,16 +36,18 @@
   color: hsla(var(--color-foreground-raw), 0.62);
 }
 
-/* Quick add: minimal uppercase pill instead of the solid accent block
-   (both variants: direct add-to-cart and the see-options modal opener) */
+/* Quick add: soft neutral treatment for both direct add-to-cart and the
+   see-options modal opener. */
 .product-card__button {
-  --button-background-color: #ffffff;
-  --button-background-color-raw: 0, 0%, 100%;
-  --button-foreground-color: var(--color-foreground);
-  --button-foreground-color-raw: var(--color-foreground-raw);
+  --button-background-color: #f1f1ef;
+  --button-background-color-raw: 60, 7%, 94%;
+  --button-foreground-color: #111111;
+  --button-foreground-color-raw: 0, 0%, 7%;
 
-  border: 1px solid hsla(var(--color-foreground-raw), 0.18);
+  background-color: var(--button-background-color);
+  border: 1px solid rgba(17, 17, 17, 0.08);
   border-radius: 999px;
+  color: var(--button-foreground-color);
   font-size: 0.72rem;
   font-weight: 600;
   letter-spacing: 0.1em;
