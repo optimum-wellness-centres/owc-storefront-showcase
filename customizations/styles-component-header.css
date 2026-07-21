@@ -75,19 +75,29 @@
   padding-top: 1.5rem;
 }
 
+.dropdown-panel__footer-heading {
+  color: hsla(var(--color-foreground-raw), 0.5);
+  font-family: var(--font-accent-family);
+  font-size: 0.68rem;
+  font-weight: var(--font-accent-weight);
+  letter-spacing: 0.14em;
+  margin: 0 0 0.75rem;
+  text-transform: uppercase;
+}
+
 .dropdown-panel__footer-links {
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem 1.25rem;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 
 .dropdown-panel__footer-link {
   color: inherit;
-  font-size: 0.72rem;
-  font-weight: 500;
-  letter-spacing: 0.1em;
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.35;
   text-decoration: none;
-  text-transform: uppercase;
 }
 
 .dropdown-panel__footer-link:hover {
@@ -98,7 +108,7 @@
 
 .dropdown-panel__logo-link {
   display: block;
-  margin-top: 1.8rem;
+  margin-top: 1.4rem;
   width: min(215px, 65%);
 }
 
