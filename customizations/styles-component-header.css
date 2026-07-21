@@ -99,7 +99,7 @@
 .dropdown-panel__logo-link {
   display: block;
   margin-top: 1.8rem;
-  width: min(240px, 70%);
+  width: min(215px, 65%);
 }
 
 .dropdown-panel__logo {
