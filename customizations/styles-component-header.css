@@ -12,6 +12,8 @@
   }
 
   .site-header__inline-menu .site-header__dropdown-menu.dropdown-panel {
+    display: flex;
+    flex-direction: column;
     top: 100%;
     left: 0;
     /* Fade in place — the default slide-down animation starts the panel
@@ -65,6 +67,45 @@
   text-decoration: underline;
   text-decoration-color: hsla(var(--color-link-raw), 0.3);
   text-underline-offset: var(--link-underline-offset);
+}
+
+.dropdown-panel__footer {
+  border-top: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
+  margin-top: auto;
+  padding-top: 1.5rem;
+}
+
+.dropdown-panel__footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.25rem;
+}
+
+.dropdown-panel__footer-link {
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.dropdown-panel__footer-link:hover {
+  text-decoration: underline;
+  text-decoration-color: hsla(var(--color-link-raw), 0.3);
+  text-underline-offset: var(--link-underline-offset);
+}
+
+.dropdown-panel__logo-link {
+  display: block;
+  margin-top: 1.8rem;
+  width: min(240px, 70%);
+}
+
+.dropdown-panel__logo {
+  display: block;
+  height: auto;
+  width: 100%;
 }
 
 /* Optimum logo — black by default; over the transparent header (homepage,
