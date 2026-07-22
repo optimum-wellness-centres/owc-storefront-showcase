@@ -178,10 +178,10 @@
       {%- endif -%}
 
       {%- if paginate.pages > 1 -%}
-        <nav class="modern-blog__pagination" aria-label="{{ 'general.pagination.label' | t | escape }}">
+        <nav class="modern-blog__pagination" aria-label="{{ 'pagination.label' | t | escape }}">
           {%- if paginate.previous -%}
             <a href="{{ paginate.previous.url }}" class="modern-blog__pagination-direction">
-              <span aria-hidden="true">&larr;</span> {{ 'general.pagination.previous' | t }}
+              <span aria-hidden="true">&larr;</span> {{ 'pagination.previous' | t }}
             </a>
           {%- else -%}
             <span></span>
@@ -201,7 +201,7 @@
 
           {%- if paginate.next -%}
             <a href="{{ paginate.next.url }}" class="modern-blog__pagination-direction">
-              {{ 'general.pagination.next' | t }} <span aria-hidden="true">&rarr;</span>
+              {{ 'pagination.next' | t }} <span aria-hidden="true">&rarr;</span>
             </a>
           {%- else -%}
             <span></span>
