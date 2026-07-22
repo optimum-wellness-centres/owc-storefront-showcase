@@ -67,7 +67,7 @@
     </div>
 
     {%- if section.settings.story_image != blank or section.settings.statement != blank -%}
-      <div class="modern-about__feature modern-about__feature--{{ section.settings.story_image_position }}">
+      <div class="modern-about__feature modern-about__feature--{{ section.settings.story_image_position }}{% if section.settings.story_image == blank %} modern-about__feature--statement-only{% endif %}{% if section.settings.statement == blank %} modern-about__feature--image-only{% endif %}">
         {%- if section.settings.story_image != blank -%}
           <div class="modern-about__feature-media">
             {{ section.settings.story_image | image_url: width: 1800 | image_tag:
@@ -342,6 +342,20 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
     margin-top: clamp(4.5rem, 9vw, 9rem);
     min-height: clamp(28rem, 48vw, 44rem);
+  }
+
+  .modern-about__feature--statement-only,
+  .modern-about__feature--image-only {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: clamp(22rem, 35vw, 32rem);
+  }
+
+  .modern-about__feature--statement-only .modern-about__statement {
+    min-height: clamp(22rem, 35vw, 32rem);
+  }
+
+  .modern-about__feature--statement-only .modern-about__statement > p:last-child {
+    max-width: 18ch;
   }
 
   .modern-about__feature--right .modern-about__feature-media {
