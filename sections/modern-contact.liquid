@@ -80,13 +80,15 @@
         </aside>
       {%- endif -%}
 
-      <div class="modern-contact__form-card">
-        {%- if section.settings.form_eyebrow != blank -%}
-          <p class="modern-contact__form-eyebrow">{{ section.settings.form_eyebrow | escape }}</p>
-        {%- endif -%}
-        <h2 class="modern-contact__form-heading">{{ section.settings.form_heading | escape }}</h2>
-        {%- if section.settings.form_text != blank -%}
-          <div class="modern-contact__form-intro rte">{{ section.settings.form_text }}</div>
+      <div class="modern-contact__form-card{% unless section.settings.show_form_header %} modern-contact__form-card--no-header{% endunless %}">
+        {%- if section.settings.show_form_header -%}
+          {%- if section.settings.form_eyebrow != blank -%}
+            <p class="modern-contact__form-eyebrow">{{ section.settings.form_eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2 class="modern-contact__form-heading">{{ section.settings.form_heading | escape }}</h2>
+          {%- if section.settings.form_text != blank -%}
+            <div class="modern-contact__form-intro rte">{{ section.settings.form_text }}</div>
+          {%- endif -%}
         {%- endif -%}
 
         {%- form 'contact', id: form_id, class: 'modern-contact__form' -%}
@@ -484,6 +486,10 @@
 
   .modern-contact__form {
     margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .modern-contact__form-card--no-header .modern-contact__form {
+    margin-top: 0;
   }
 
   .modern-contact__field-grid {
@@ -895,6 +901,12 @@
     {
       "type": "header",
       "content": "Form"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_form_header",
+      "label": "Show form heading",
+      "default": false
     },
     {
       "type": "text",
