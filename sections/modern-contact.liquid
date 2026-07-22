@@ -31,8 +31,9 @@
       {%- endif -%}
     </header>
 
-    <div class="modern-contact__main">
-      <aside class="modern-contact__panel">
+    <div class="modern-contact__main{% unless section.settings.show_support_panel %} modern-contact__main--form-only{% endunless %}">
+      {%- if section.settings.show_support_panel -%}
+        <aside class="modern-contact__panel">
         {%- if section.settings.image != blank -%}
           <div class="modern-contact__media">
             {{ section.settings.image | image_url: width: 1800 | image_tag:
@@ -76,7 +77,8 @@
             </div>
           {%- endif -%}
         </div>
-      </aside>
+        </aside>
+      {%- endif -%}
 
       <div class="modern-contact__form-card">
         {%- if section.settings.form_eyebrow != blank -%}
@@ -300,7 +302,7 @@
 
   .modern-contact__title {
     font-family: var(--font-heading-family);
-    font-size: clamp(2.8rem, 6vw, 5.4rem);
+    font-size: clamp(2.6rem, 5vw, 4.5rem);
     font-style: var(--font-heading-style);
     font-weight: 400;
     letter-spacing: -0.045em;
@@ -335,9 +337,19 @@
     grid-template-columns: minmax(20rem, 0.8fr) minmax(0, 1.2fr);
   }
 
+  .modern-contact__main--form-only {
+    display: block;
+  }
+
+  .modern-contact__main--form-only .modern-contact__form-card {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 960px;
+  }
+
   .modern-contact__panel,
   .modern-contact__form-card {
-    border-radius: 20px;
+    border-radius: 6px;
     overflow: hidden;
   }
 
@@ -454,7 +466,7 @@
   }
 
   .modern-contact__form-heading {
-    font-size: clamp(2rem, 3.8vw, 3.25rem);
+    font-size: clamp(1.8rem, 3vw, 2.65rem);
   }
 
   .modern-contact__form-intro {
@@ -491,8 +503,8 @@
   .modern-contact__field select,
   .modern-contact__field textarea {
     background: var(--contact-field);
-    border: 1px solid transparent;
-    border-radius: 10px;
+    border: 1px solid hsla(var(--contact-text-raw), 0.12);
+    border-radius: 3px;
     color: var(--contact-text);
     font-family: inherit;
     font-size: 1rem;
@@ -552,6 +564,7 @@
 
   .modern-contact__submit {
     background: #14161c;
+    border-radius: 3px;
     color: #ffffff;
     min-width: 10rem;
   }
@@ -571,7 +584,7 @@
   }
 
   .modern-contact__message {
-    border-radius: 10px;
+    border-radius: 3px;
     display: grid;
     gap: 0.25rem;
     margin-bottom: 1.5rem;
@@ -599,11 +612,17 @@
     margin-top: 1rem;
   }
 
+  .modern-contact__main--form-only + .modern-contact__resources {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 960px;
+  }
+
   .modern-contact__resource {
     align-items: center;
     background: var(--contact-card);
     border: 1px solid hsla(var(--contact-text-raw), 0.08);
-    border-radius: 14px;
+    border-radius: 4px;
     color: inherit;
     display: flex;
     gap: 1rem;
@@ -775,7 +794,7 @@
     .modern-contact__panel,
     .modern-contact__form-card,
     .modern-contact__resource {
-      border-radius: 12px;
+      border-radius: 3px;
     }
 
     .modern-contact__field-grid {
@@ -838,6 +857,12 @@
     {
       "type": "header",
       "content": "Support panel"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_support_panel",
+      "label": "Show support panel",
+      "default": false
     },
     {
       "type": "image_picker",
