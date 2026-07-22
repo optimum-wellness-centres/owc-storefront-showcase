@@ -69,7 +69,7 @@
     </div>
 
     {%- if section.settings.story_image != blank or section.settings.statement != blank -%}
-      <div class="modern-about__feature modern-about__feature--{{ section.settings.story_image_position }}{% if section.settings.story_image == blank %} modern-about__feature--statement-only{% endif %}{% if section.settings.statement == blank %} modern-about__feature--image-only{% endif %}">
+      <div class="modern-about__feature modern-about__feature--{{ section.settings.story_image_position }}{% if section.settings.story_image != blank %} modern-about__feature--has-image{% else %} modern-about__feature--statement-only{% endif %}{% if section.settings.statement == blank %} modern-about__feature--image-only{% endif %}">
         {%- if section.settings.story_image != blank -%}
           <div class="modern-about__feature-media">
             {{ section.settings.story_image | image_url: width: 1800 | image_tag:
@@ -362,15 +362,16 @@
   }
 
   .modern-about__feature {
-    display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+    background: var(--about-accent);
     margin-top: clamp(4.5rem, 9vw, 9rem);
     min-height: clamp(22rem, 35vw, 32rem);
+    overflow: hidden;
+    position: relative;
   }
 
   .modern-about__feature--statement-only,
   .modern-about__feature--image-only {
-    grid-template-columns: minmax(0, 1fr);
+    min-height: clamp(22rem, 35vw, 32rem);
   }
 
   .modern-about__feature--statement-only .modern-about__statement {
@@ -381,32 +382,51 @@
     max-width: 18ch;
   }
 
-  .modern-about__feature--right .modern-about__feature-media {
-    order: 2;
-  }
-
-  .modern-about__feature--right .modern-about__statement {
-    order: 1;
-  }
-
   .modern-about__feature-media {
-    background: var(--about-surface);
-    overflow: hidden;
-    position: relative;
+    bottom: 0;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    width: max-content;
+    z-index: 0;
+  }
+
+  .modern-about__feature--right .modern-about__feature-media {
+    right: 0;
+  }
+
+  .modern-about__feature--left .modern-about__feature-media {
+    left: 0;
   }
 
   .modern-about__feature-image {
-    inset: 0;
-    position: absolute;
+    height: 100%;
+    max-width: none;
+    object-fit: contain;
+    position: static;
+    width: auto;
   }
 
   .modern-about__statement {
-    background: var(--about-accent);
     color: var(--about-accent-text);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    min-height: clamp(22rem, 35vw, 32rem);
     padding: clamp(2rem, 4.5vw, 4.5rem);
+    position: relative;
+    width: 100%;
+    z-index: 1;
+  }
+
+  .modern-about__feature--has-image.modern-about__feature--right .modern-about__statement {
+    background: linear-gradient(90deg, var(--about-accent) 0%, var(--about-accent) 42%, transparent 78%);
+    padding-right: clamp(16rem, 42vw, 40rem);
+  }
+
+  .modern-about__feature--has-image.modern-about__feature--left .modern-about__statement {
+    background: linear-gradient(270deg, var(--about-accent) 0%, var(--about-accent) 42%, transparent 78%);
+    padding-left: clamp(16rem, 42vw, 40rem);
   }
 
   .modern-about__statement-eyebrow,
@@ -609,17 +629,14 @@
       gap: 2rem;
     }
 
-    .modern-about__feature {
-      grid-template-columns: minmax(0, 1fr);
+    .modern-about__feature--has-image.modern-about__feature--right .modern-about__statement {
+      background: linear-gradient(90deg, var(--about-accent) 0%, var(--about-accent) 48%, transparent 88%);
+      padding-right: clamp(7rem, 34vw, 14rem);
     }
 
-    .modern-about__feature-media {
-      height: 22rem;
-    }
-
-    .modern-about__feature--right .modern-about__feature-media,
-    .modern-about__feature--right .modern-about__statement {
-      order: initial;
+    .modern-about__feature--has-image.modern-about__feature--left .modern-about__statement {
+      background: linear-gradient(270deg, var(--about-accent) 0%, var(--about-accent) 48%, transparent 88%);
+      padding-left: clamp(7rem, 34vw, 14rem);
     }
 
     .modern-about__statement {
@@ -758,7 +775,7 @@
           "label": "Right"
         }
       ],
-      "default": "left"
+      "default": "right"
     },
     {
       "type": "text",
