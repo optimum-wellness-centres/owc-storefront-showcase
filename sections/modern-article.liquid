@@ -1,0 +1,915 @@
+{%- liquid
+  assign article_words = article.content | strip_html | split: ' ' | size
+  assign reading_minutes = article_words | divided_by: 200
+  if reading_minutes < 1
+    assign reading_minutes = 1
+  endif
+  assign article_image_position = article.image.presentation.focal_point | default: 'center'
+  assign article_image_style = 'object-position: ' | append: article_image_position | append: ';'
+-%}
+
+<article
+  class="modern-article modern-article--{{ section.id }}{% if article.image == blank %} modern-article--no-image{% endif %}"
+  style="
+    --article-background: {{ section.settings.background_color }};
+    --article-surface: {{ section.settings.surface_color }};
+    --article-text: {{ section.settings.text_color }};
+    --article-text-raw: {{ section.settings.text_color.hue }}, {{ section.settings.text_color.saturation }}%, {{ section.settings.text_color.lightness }}%;
+    --article-copy-width: {{ section.settings.copy_width }}px;
+  "
+  itemscope
+  itemtype="https://schema.org/BlogPosting"
+>
+  <div class="modern-article__container container--page">
+    <a href="{{ blog.url }}" class="modern-article__back-link">
+      <span aria-hidden="true">&larr;</span> {{ section.settings.back_label | escape }}
+    </a>
+
+    <header class="modern-article__header">
+      <div>
+        <p class="modern-article__eyebrow">
+          {%- if article.tags.first != blank -%}
+            {{ article.tags.first | escape }}
+          {%- else -%}
+            {{ blog.title | escape }}
+          {%- endif -%}
+        </p>
+        <h1 class="modern-article__title" itemprop="headline">{{ article.title | escape }}</h1>
+      </div>
+
+      <div class="modern-article__header-details">
+        {%- if section.settings.show_excerpt and article.excerpt != blank -%}
+          <div class="modern-article__excerpt rte" itemprop="description">{{ article.excerpt }}</div>
+        {%- endif -%}
+
+        <div class="modern-article__header-meta">
+          {%- if section.settings.show_date -%}
+            <span itemprop="datePublished">
+              {{ article.published_at | time_tag: format: settings.date_format }}
+            </span>
+          {%- endif -%}
+          {%- if section.settings.show_author and article.author != blank -%}
+            <span itemprop="author" itemscope itemtype="https://schema.org/Person">
+              <span itemprop="name">{{ article.author | escape }}</span>
+            </span>
+          {%- endif -%}
+          {%- if section.settings.show_reading_time -%}
+            <span>{{ reading_minutes }} {{ section.settings.minute_label | escape }}</span>
+          {%- endif -%}
+        </div>
+      </div>
+    </header>
+
+    {%- if article.image != blank -%}
+      <div class="modern-article__hero" itemprop="image">
+        {{ article.image | image_url: width: 2600 | image_tag:
+          alt: article.image.alt,
+          loading: 'eager',
+          sizes: '(min-width: 1500px) 1400px, 100vw',
+          widths: '750, 1100, 1500, 1800, 2200, 2600',
+          class: 'modern-article__hero-image',
+          style: article_image_style
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="modern-article__layout">
+      <aside class="modern-article__sidebar">
+        <div class="modern-article__sidebar-inner">
+          {%- if section.settings.show_tags and article.tags.size > 0 -%}
+            <div class="modern-article__sidebar-group">
+              <p class="modern-article__sidebar-label">{{ section.settings.topics_label | escape }}</p>
+              <ul class="modern-article__tag-list list--unstyled">
+                {%- for tag in article.tags -%}
+                  <li><a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a></li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          {%- endif -%}
+
+          {%- if section.settings.show_share -%}
+            <div class="modern-article__sidebar-group modern-article__share">
+              {%- render 'social-share',
+                class: 'modern-article__share-links',
+                section_id: section.id,
+                show_facebook_share: section.settings.show_facebook_share,
+                show_linkedin_share: section.settings.show_linkedin_share,
+                show_pinterest_share: section.settings.show_pinterest_share,
+                show_twitter_share: false,
+                show_x_share: section.settings.show_x_share
+              -%}
+            </div>
+          {%- endif -%}
+        </div>
+      </aside>
+
+      <div class="modern-article__body">
+        {%- for block in section.blocks -%}
+          {%- case block.type -%}
+            {%- when '@app' -%}
+              <div class="modern-article__app" {{ block.shopify_attributes }}>
+                {% render block %}
+              </div>
+
+            {%- when 'content' -%}
+              <div class="modern-article__content rte" itemprop="articleBody" {{ block.shopify_attributes }}>
+                {{ article.content }}
+              </div>
+
+            {%- when 'divider' -%}
+              <hr class="modern-article__divider" {{ block.shopify_attributes }}>
+
+            {%- when 'products' -%}
+              <div class="modern-article__products" {{ block.shopify_attributes }}>
+                {% comment %}Product recommendations use the licensed theme snippet.{% endcomment %}
+              </div>
+          {%- endcase -%}
+        {%- endfor -%}
+      </div>
+    </div>
+
+    <footer class="modern-article__footer">
+      <a href="{{ blog.url }}" class="modern-article__footer-back">
+        <span aria-hidden="true">&larr;</span>
+        <span>
+          <small>{{ section.settings.back_to_label | escape }}</small>
+          {{ blog.title | escape }}
+        </span>
+      </a>
+
+      {%- if blog.previous_article or blog.next_article -%}
+        <nav class="modern-article__navigation" aria-label="{{ section.settings.article_navigation_label | escape }}">
+          {%- if blog.previous_article -%}
+            <a href="{{ blog.previous_article.url }}" class="modern-article__navigation-link modern-article__navigation-link--previous">
+              <small>{{ section.settings.previous_label | escape }}</small>
+              <span>{{ blog.previous_article.title | escape }}</span>
+            </a>
+          {%- endif -%}
+          {%- if blog.next_article -%}
+            <a href="{{ blog.next_article.url }}" class="modern-article__navigation-link modern-article__navigation-link--next">
+              <small>{{ section.settings.next_label | escape }}</small>
+              <span>{{ blog.next_article.title | escape }}</span>
+            </a>
+          {%- endif -%}
+        </nav>
+      {%- endif -%}
+    </footer>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="modern-article__comments">
+        {%- render 'article-comments', article: article -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+
+{% style %}
+  .modern-article--{{ section.id }} {
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-top: {{ section.settings.padding_top }}px;
+  }
+
+  .modern-article--{{ section.id }} .modern-article__hero {
+    height: {{ section.settings.image_height }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .modern-article--{{ section.id }} {
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.72 | round }}px;
+      padding-top: {{ section.settings.padding_top | times: 0.72 | round }}px;
+    }
+
+    .modern-article--{{ section.id }} .modern-article__hero {
+      height: {{ section.settings.image_height | times: 0.7 | round }}px;
+    }
+  }
+{% endstyle %}
+
+<style>
+  .modern-article {
+    background: var(--article-background);
+    color: var(--article-text);
+  }
+
+  .modern-article__container {
+    max-width: calc(1400px + (var(--space-viewport-sides) * 2));
+  }
+
+  .modern-article__back-link {
+    align-items: center;
+    color: hsla(var(--article-text-raw), 0.58);
+    display: inline-flex;
+    font-family: var(--font-accent-family);
+    font-size: 0.68rem;
+    gap: 0.55rem;
+    letter-spacing: 0.12em;
+    margin-bottom: clamp(2rem, 4vw, 4rem);
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .modern-article__back-link:hover {
+    color: var(--article-text);
+  }
+
+  .modern-article__header {
+    align-items: end;
+    display: grid;
+    gap: clamp(2rem, 7vw, 8rem);
+    grid-template-columns: minmax(0, 1.2fr) minmax(18rem, 0.8fr);
+    margin-bottom: clamp(3rem, 6vw, 6rem);
+  }
+
+  .modern-article__eyebrow,
+  .modern-article__sidebar-label {
+    color: hsla(var(--article-text-raw), 0.52);
+    font-family: var(--font-accent-family);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+  }
+
+  .modern-article__title {
+    font-family: var(--font-heading-family);
+    font-size: clamp(2.8rem, 6vw, 5.8rem);
+    font-style: var(--font-heading-style);
+    font-weight: 400;
+    letter-spacing: -0.048em;
+    line-height: 0.96;
+    margin: 0;
+    max-width: 14ch;
+  }
+
+  .modern-article__excerpt {
+    color: hsla(var(--article-text-raw), 0.7);
+    font-size: clamp(1rem, 1.35vw, 1.18rem);
+    line-height: 1.7;
+    max-width: 48ch;
+  }
+
+  .modern-article__excerpt > :first-child {
+    margin-top: 0;
+  }
+
+  .modern-article__excerpt > :last-child {
+    margin-bottom: 0;
+  }
+
+  .modern-article__header-meta {
+    color: hsla(var(--article-text-raw), 0.5);
+    display: flex;
+    flex-wrap: wrap;
+    font-family: var(--font-accent-family);
+    font-size: 0.66rem;
+    gap: 0.45rem 1rem;
+    letter-spacing: 0.1em;
+    margin-top: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .modern-article__header-meta span + span::before {
+    content: '/';
+    margin-right: 1rem;
+    opacity: 0.5;
+  }
+
+  .modern-article__hero {
+    background: var(--article-surface);
+    overflow: hidden;
+  }
+
+  .modern-article__hero-image {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .modern-article--no-image .modern-article__header {
+    border-bottom: 1px solid hsla(var(--article-text-raw), 0.14);
+    padding-bottom: clamp(3rem, 6vw, 6rem);
+  }
+
+  .modern-article__layout {
+    display: grid;
+    gap: clamp(3rem, 8vw, 8rem);
+    grid-template-columns: minmax(10rem, 0.32fr) minmax(0, 1fr);
+    margin: clamp(4rem, 8vw, 8rem) auto 0;
+    max-width: calc(var(--article-copy-width) + 20rem);
+  }
+
+  .modern-article__sidebar-inner {
+    position: sticky;
+    top: calc(var(--site-header-height) + 2rem);
+  }
+
+  .modern-article__sidebar-group {
+    border-top: 1px solid hsla(var(--article-text-raw), 0.14);
+    padding: 1.25rem 0;
+  }
+
+  .modern-article__sidebar-label {
+    margin-bottom: 0.75rem;
+  }
+
+  .modern-article__tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.9rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .modern-article__tag-list a {
+    color: hsla(var(--article-text-raw), 0.68);
+    font-size: 0.82rem;
+    text-decoration: none;
+  }
+
+  .modern-article__tag-list a:hover {
+    color: var(--article-text);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .modern-article__share social-share {
+    align-items: flex-start;
+    display: block;
+  }
+
+  .modern-article__share social-share > span {
+    color: hsla(var(--article-text-raw), 0.52);
+    display: block;
+    font-family: var(--font-accent-family);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    margin: 0 0 0.75rem;
+    text-transform: uppercase;
+  }
+
+  .modern-article__share social-share ul {
+    flex-wrap: wrap;
+    gap: 0.3rem;
+  }
+
+  .modern-article__share .button--icon {
+    height: 2.25rem;
+    width: 2.25rem;
+  }
+
+  .modern-article__body {
+    min-width: 0;
+    width: min(100%, var(--article-copy-width));
+  }
+
+  .modern-article__content {
+    color: hsla(var(--article-text-raw), 0.82);
+    font-size: clamp(1.02rem, 1.25vw, 1.14rem);
+    line-height: 1.78;
+  }
+
+  .modern-article__content > :first-child {
+    margin-top: 0;
+  }
+
+  .modern-article__content > :last-child {
+    margin-bottom: 0;
+  }
+
+  .modern-article__content p,
+  .modern-article__content ul,
+  .modern-article__content ol {
+    margin-bottom: 1.4em;
+    margin-top: 0;
+  }
+
+  .modern-article__content h2,
+  .modern-article__content h3,
+  .modern-article__content h4 {
+    color: var(--article-text);
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+  }
+
+  .modern-article__content h2 {
+    font-size: clamp(2rem, 3.5vw, 3.1rem);
+    line-height: 1.05;
+    margin: 2.25em 0 0.65em;
+  }
+
+  .modern-article__content h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+    line-height: 1.12;
+    margin: 2em 0 0.65em;
+  }
+
+  .modern-article__content h4 {
+    font-size: 1.2rem;
+    line-height: 1.3;
+    margin: 1.8em 0 0.6em;
+  }
+
+  .modern-article__content a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+  }
+
+  .modern-article__content blockquote {
+    border-left: 2px solid var(--article-text);
+    color: var(--article-text);
+    font-family: var(--font-heading-family);
+    font-size: clamp(1.5rem, 2.8vw, 2.3rem);
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+    margin: 2.2em 0;
+    padding: 0.2em 0 0.2em clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .modern-article__content blockquote p:last-child {
+    margin-bottom: 0;
+  }
+
+  .modern-article__content img,
+  .modern-article__content video,
+  .modern-article__content iframe {
+    height: auto;
+    max-width: 100%;
+  }
+
+  .modern-article__content img,
+  .modern-article__content figure,
+  .modern-article__content video {
+    margin-bottom: 2.5rem;
+    margin-top: 2.5rem;
+  }
+
+  .modern-article__content figure {
+    max-width: 100%;
+  }
+
+  .modern-article__content figcaption {
+    color: hsla(var(--article-text-raw), 0.5);
+    font-size: 0.78rem;
+    line-height: 1.5;
+    margin-top: 0.7rem;
+  }
+
+  .modern-article__content hr,
+  .modern-article__divider {
+    border: 0;
+    border-top: 1px solid hsla(var(--article-text-raw), 0.14);
+    margin: clamp(3rem, 6vw, 5rem) 0;
+  }
+
+  .modern-article__content table {
+    border-collapse: collapse;
+    display: block;
+    margin: 2rem 0;
+    max-width: 100%;
+    overflow-x: auto;
+    width: 100%;
+  }
+
+  .modern-article__content th,
+  .modern-article__content td {
+    border-bottom: 1px solid hsla(var(--article-text-raw), 0.14);
+    padding: 0.9rem 1rem;
+    text-align: left;
+  }
+
+  .modern-article__content th {
+    color: var(--article-text);
+    font-size: 0.76rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .modern-article__app,
+  .modern-article__products {
+    margin-top: clamp(3rem, 6vw, 5rem);
+  }
+
+  .modern-article__footer {
+    border-top: 1px solid hsla(var(--article-text-raw), 0.14);
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: minmax(12rem, 0.38fr) minmax(0, 0.62fr);
+    margin-top: clamp(5rem, 10vw, 10rem);
+    padding-top: 1.5rem;
+  }
+
+  .modern-article__footer a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .modern-article__footer-back {
+    align-items: flex-start;
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .modern-article__footer small,
+  .modern-article__navigation small {
+    color: hsla(var(--article-text-raw), 0.48);
+    display: block;
+    font-family: var(--font-accent-family);
+    font-size: 0.65rem;
+    letter-spacing: 0.11em;
+    margin-bottom: 0.35rem;
+    text-transform: uppercase;
+  }
+
+  .modern-article__navigation {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .modern-article__navigation-link {
+    font-family: var(--font-heading-family);
+    font-size: clamp(1.15rem, 2vw, 1.6rem);
+    line-height: 1.15;
+  }
+
+  .modern-article__navigation-link--next {
+    text-align: right;
+  }
+
+  .modern-article__navigation-link:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .modern-article__navigation-link--next:only-child {
+    justify-self: end;
+  }
+
+  .modern-article__comments {
+    margin: clamp(4rem, 8vw, 8rem) auto 0;
+    max-width: var(--article-copy-width);
+  }
+
+  .modern-article__comments .article__comments-container {
+    border-top: 1px solid hsla(var(--article-text-raw), 0.14);
+  }
+
+  @media screen and (max-width: 899px) {
+    .modern-article__header,
+    .modern-article__layout,
+    .modern-article__footer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modern-article__header {
+      gap: 1.5rem;
+    }
+
+    .modern-article__layout {
+      gap: 3rem;
+    }
+
+    .modern-article__body {
+      order: 1;
+    }
+
+    .modern-article__sidebar {
+      order: 2;
+    }
+
+    .modern-article__sidebar-inner {
+      display: grid;
+      gap: 1.5rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      position: static;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .modern-article__title {
+      font-size: clamp(2.6rem, 14vw, 4.2rem);
+    }
+
+    .modern-article__sidebar-inner,
+    .modern-article__navigation {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modern-article__navigation-link--next {
+      text-align: left;
+    }
+
+    .modern-article__navigation-link--next:only-child {
+      justify-self: start;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Modern article",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 10,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Article header"
+    },
+    {
+      "type": "text",
+      "id": "back_label",
+      "label": "Top back link",
+      "default": "Back to journal"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "Show article excerpt",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_date",
+      "label": "Show published date",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Show author",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_reading_time",
+      "label": "Show reading time",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "minute_label",
+      "label": "Reading time suffix",
+      "default": "min read"
+    },
+    {
+      "type": "range",
+      "id": "image_height",
+      "label": "Featured image height",
+      "min": 240,
+      "max": 720,
+      "step": 20,
+      "unit": "px",
+      "default": 500
+    },
+    {
+      "type": "header",
+      "content": "Article body"
+    },
+    {
+      "type": "range",
+      "id": "copy_width",
+      "label": "Reading column width",
+      "min": 600,
+      "max": 900,
+      "step": 20,
+      "unit": "px",
+      "default": 760
+    },
+    {
+      "type": "checkbox",
+      "id": "show_tags",
+      "label": "Show article topics",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "topics_label",
+      "label": "Topics label",
+      "default": "Topics"
+    },
+    {
+      "type": "header",
+      "content": "Sharing"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show sharing links",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_facebook_share",
+      "label": "Facebook",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_x_share",
+      "label": "X",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_linkedin_share",
+      "label": "LinkedIn",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pinterest_share",
+      "label": "Pinterest",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Article navigation"
+    },
+    {
+      "type": "text",
+      "id": "back_to_label",
+      "label": "Back to blog label",
+      "default": "Back to"
+    },
+    {
+      "type": "text",
+      "id": "previous_label",
+      "label": "Previous article label",
+      "default": "Previous article"
+    },
+    {
+      "type": "text",
+      "id": "next_label",
+      "label": "Next article label",
+      "default": "Next article"
+    },
+    {
+      "type": "text",
+      "id": "article_navigation_label",
+      "label": "Navigation accessibility label",
+      "default": "More articles"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Page background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Image background",
+      "default": "#f2f2ef"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Page text",
+      "default": "#17191f"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 24,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 56
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 24,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "content",
+      "name": "Article content",
+      "limit": 1
+    },
+    {
+      "type": "divider",
+      "name": "Divider"
+    },
+    {
+      "type": "products",
+      "name": "Referenced products",
+      "limit": 1,
+      "settings": [
+        {
+          "type": "checkbox",
+          "id": "add_top_margin",
+          "label": "Add top margin",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "top_border",
+          "label": "Show top border",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "bottom_border",
+          "label": "Show bottom border",
+          "default": false
+        },
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Referenced products"
+        },
+        {
+          "type": "select",
+          "id": "heading_size",
+          "label": "Heading size",
+          "options": [
+            {
+              "value": "large",
+              "label": "Large"
+            },
+            {
+              "value": "medium",
+              "label": "Medium"
+            },
+            {
+              "value": "small",
+              "label": "Small"
+            }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_slider_desktop",
+          "label": "Desktop slider",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_slider_mobile",
+          "label": "Mobile slider",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "show_price",
+          "label": "Show price",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_vendor",
+          "label": "Show vendor",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "show_product_subtitle",
+          "label": "Show product subtitle",
+          "default": false
+        },
+        {
+          "type": "checkbox",
+          "id": "center_text",
+          "label": "Center text",
+          "default": false
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern article",
+      "blocks": [
+        {
+          "type": "content"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
