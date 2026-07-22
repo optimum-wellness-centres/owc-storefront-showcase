@@ -85,7 +85,7 @@
             {%- if section.settings.statement_eyebrow != blank -%}
               <p class="modern-about__statement-eyebrow">{{ section.settings.statement_eyebrow | escape }}</p>
             {%- endif -%}
-            <p>{{ section.settings.statement | escape }}</p>
+            <div class="modern-about__statement-copy rte">{{ section.settings.statement }}</div>
           </div>
         {%- endif -%}
       </div>
@@ -354,7 +354,7 @@
     min-height: clamp(22rem, 35vw, 32rem);
   }
 
-  .modern-about__feature--statement-only .modern-about__statement > p:last-child {
+  .modern-about__feature--statement-only .modern-about__statement-copy {
     max-width: 18ch;
   }
 
@@ -386,12 +386,20 @@
     opacity: 0.58;
   }
 
-  .modern-about__statement > p:last-child {
+  .modern-about__statement-copy {
     font-family: var(--font-heading-family);
     font-size: clamp(2rem, 4vw, 3.8rem);
     letter-spacing: -0.04em;
     line-height: 1.02;
     margin: auto 0 0;
+  }
+
+  .modern-about__statement-copy > :first-child {
+    margin-top: 0;
+  }
+
+  .modern-about__statement-copy > :last-child {
+    margin-bottom: 0;
   }
 
   .modern-about__principles {
@@ -637,13 +645,13 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Wellness support, made easier to navigate."
+      "default": "Empowering your wellness journey."
     },
     {
       "type": "richtext",
       "id": "intro",
       "label": "Introduction",
-      "default": "<p>Optimum Mind & Movement Collective brings together products for sleep, recovery, nutrition, and movement—organized around what you need, not industry jargon.</p>"
+      "default": "<p>At Optimum Mind & Movement Collective, we are passionate about helping you achieve optimal well-being through products that support sleep, mental health, pain management, and overall wellness.</p>"
     },
     {
       "type": "image_picker",
@@ -668,19 +676,19 @@
       "type": "text",
       "id": "story_eyebrow",
       "label": "Eyebrow",
-      "default": "Why we are here"
+      "default": "What drives us"
     },
     {
       "type": "text",
       "id": "story_heading",
       "label": "Heading",
-      "default": "Built around real needs."
+      "default": "Our mission."
     },
     {
       "type": "richtext",
       "id": "story_text",
       "label": "Story",
-      "default": "<p>Finding the right support can feel more complicated than it should. Optimum was created to make the process more straightforward, with clear categories and practical products for how you want to feel and move.</p><p>Our goal is to help you compare options confidently and find products that fit into your routine.</p>"
+      "default": "<p>Our mission is to empower individuals to live their healthiest, happiest lives by providing high-quality products that promote restful sleep, mental well-being, pain relief, and overall wellness.</p><p>We are committed to offering solutions that support a balanced lifestyle, helping our customers find peace, comfort, and vitality every day.</p>"
     },
     {
       "type": "image_picker",
@@ -707,13 +715,13 @@
       "type": "text",
       "id": "statement_eyebrow",
       "label": "Statement eyebrow",
-      "default": "Our approach"
+      "default": "Our vision"
     },
     {
-      "type": "textarea",
+      "type": "richtext",
       "id": "statement",
       "label": "Statement",
-      "default": "Start with the outcome. Find what fits."
+      "default": "<p>To be a trusted source for holistic wellness, inspiring individuals to take charge of their health and well-being.</p>"
     },
     {
       "type": "header",
@@ -729,13 +737,13 @@
       "type": "text",
       "id": "principles_heading",
       "label": "Heading",
-      "default": "A more useful way to shop."
+      "default": "Our values."
     },
     {
       "type": "richtext",
       "id": "principles_text",
       "label": "Introduction",
-      "default": "<p>We keep the experience focused on clarity, practical support, and the different ways people care for their health.</p>"
+      "default": "<p>We aim to ensure our daily interactions and decisions reflect these commitments.</p>"
     },
     {
       "type": "header",
@@ -762,19 +770,19 @@
       "type": "text",
       "id": "cta_eyebrow",
       "label": "Eyebrow",
-      "default": "Find your starting point"
+      "default": "Continue exploring"
     },
     {
       "type": "text",
       "id": "cta_heading",
       "label": "Heading",
-      "default": "Explore products by how you want to feel."
+      "default": "Find support for your next step."
     },
     {
       "type": "text",
       "id": "primary_label",
       "label": "Primary button label",
-      "default": "Shop all products"
+      "default": "Browse products"
     },
     {
       "type": "url",
@@ -785,7 +793,7 @@
       "type": "text",
       "id": "secondary_label",
       "label": "Secondary link label",
-      "default": "Contact us"
+      "default": "View FAQs"
     },
     {
       "type": "url",
@@ -878,13 +886,13 @@
           "type": "text",
           "id": "heading",
           "label": "Heading",
-          "default": "Clarity first"
+          "default": "Respect and compassion"
         },
         {
           "type": "richtext",
           "id": "text",
           "label": "Text",
-          "default": "<p>Clear categories and straightforward information help you move from browsing to deciding.</p>"
+          "default": "<p>We approach every customer and interaction with respect and compassion.</p>"
         }
       ]
     }
