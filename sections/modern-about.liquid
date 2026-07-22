@@ -365,13 +365,12 @@
     display: grid;
     grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
     margin-top: clamp(4.5rem, 9vw, 9rem);
-    min-height: clamp(28rem, 48vw, 44rem);
+    min-height: clamp(22rem, 35vw, 32rem);
   }
 
   .modern-about__feature--statement-only,
   .modern-about__feature--image-only {
     grid-template-columns: minmax(0, 1fr);
-    min-height: clamp(22rem, 35vw, 32rem);
   }
 
   .modern-about__feature--statement-only .modern-about__statement {
@@ -392,8 +391,13 @@
 
   .modern-about__feature-media {
     background: var(--about-surface);
-    min-height: 28rem;
     overflow: hidden;
+    position: relative;
+  }
+
+  .modern-about__feature-image {
+    inset: 0;
+    position: absolute;
   }
 
   .modern-about__statement {
@@ -609,6 +613,10 @@
       grid-template-columns: minmax(0, 1fr);
     }
 
+    .modern-about__feature-media {
+      height: 22rem;
+    }
+
     .modern-about__feature--right .modern-about__feature-media,
     .modern-about__feature--right .modern-about__statement {
       order: initial;
@@ -651,10 +659,6 @@
       border-left: 0;
       padding-left: 0;
       padding-right: 0;
-    }
-
-    .modern-about__feature-media {
-      min-height: 22rem;
     }
 
     .modern-about__cta-actions,
