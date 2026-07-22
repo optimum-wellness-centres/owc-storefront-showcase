@@ -222,6 +222,13 @@
     aspect-ratio: {{ section.settings.image_ratio }};
   }
 
+  @media screen and (min-width: 900px) {
+    .modern-blog--{{ section.id }} .modern-blog__featured:not(.modern-blog__featured--no-image) {
+      height: min({{ section.settings.featured_height }}px, 70vh);
+      min-height: 0;
+    }
+  }
+
   @media screen and (max-width: 749px) {
     .modern-blog--{{ section.id }} {
       padding-bottom: {{ section.settings.padding_bottom | times: 0.72 | round }}px;
@@ -352,6 +359,7 @@
     grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
     margin-bottom: clamp(4rem, 8vw, 8rem);
     min-height: clamp(28rem, 48vw, 42rem);
+    overflow: hidden;
   }
 
   .modern-blog__featured--no-image {
@@ -366,6 +374,11 @@
     overflow: hidden;
   }
 
+  .modern-blog__featured-media {
+    min-height: 0;
+    position: relative;
+  }
+
   .modern-blog__featured-image,
   .modern-blog__card-image {
     display: block;
@@ -373,6 +386,11 @@
     object-fit: cover;
     transition: transform 0.45s ease;
     width: 100%;
+  }
+
+  .modern-blog__featured-image {
+    inset: 0;
+    position: absolute;
   }
 
   .modern-blog__featured:hover .modern-blog__featured-image,
@@ -674,6 +692,16 @@
       "id": "show_featured_article",
       "label": "Feature newest article",
       "default": true
+    },
+    {
+      "type": "range",
+      "id": "featured_height",
+      "label": "Featured desktop height",
+      "min": 360,
+      "max": 680,
+      "step": 20,
+      "unit": "px",
+      "default": 520
     },
     {
       "type": "text",
