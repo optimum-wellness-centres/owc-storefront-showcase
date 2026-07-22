@@ -1,6 +1,8 @@
 {%- liquid
   assign principle_blocks = section.blocks | where: 'type', 'principle'
   assign detail_blocks = section.blocks | where: 'type', 'detail'
+  assign cta_image_position = section.settings.cta_background_image.presentation.focal_point | default: 'center'
+  assign cta_image_style = 'object-position: ' | append: cta_image_position | append: ';'
 -%}
 
 <section
@@ -131,8 +133,22 @@
     {%- endif -%}
 
     {%- if section.settings.cta_heading != blank -%}
-      <div class="modern-about__cta">
-        <div>
+      <div class="modern-about__cta{% if section.settings.cta_background_image != blank %} modern-about__cta--has-image{% endif %}">
+        {%- if section.settings.cta_background_image != blank -%}
+          <div class="modern-about__cta-media" aria-hidden="true">
+            {{ section.settings.cta_background_image | image_url: width: 2200 | image_tag:
+              alt: '',
+              loading: 'lazy',
+              sizes: '(min-width: 1500px) 1400px, 100vw',
+              widths: '750, 1100, 1500, 1800, 2200',
+              class: 'modern-about__cta-image',
+              style: cta_image_style
+            }}
+            <span class="modern-about__cta-overlay"></span>
+          </div>
+        {%- endif -%}
+
+        <div class="modern-about__cta-copy">
           {%- if section.settings.cta_eyebrow != blank -%}
             <p class="modern-about__cta-eyebrow">{{ section.settings.cta_eyebrow | escape }}</p>
           {%- endif -%}
@@ -164,7 +180,16 @@
   }
 
   .modern-about--{{ section.id }} .modern-about__hero-media {
-    min-height: {{ section.settings.hero_height }}px;
+    height: {{ section.settings.hero_height }}px;
+  }
+
+  .modern-about--{{ section.id }} .modern-about__cta--has-image {
+    min-height: {{ section.settings.cta_image_height }}px;
+  }
+
+  .modern-about--{{ section.id }} .modern-about__cta-overlay {
+    background: {{ section.settings.cta_overlay_color }};
+    opacity: {{ section.settings.cta_overlay_opacity | divided_by: 100.0 }};
   }
 
   @media screen and (max-width: 749px) {
@@ -174,7 +199,7 @@
     }
 
     .modern-about--{{ section.id }} .modern-about__hero-media {
-      min-height: {{ section.settings.hero_height | times: 0.62 | round }}px;
+      height: {{ section.settings.hero_height | times: 0.72 | round }}px;
     }
   }
 {% endstyle %}
@@ -258,7 +283,6 @@
   }
 
   .modern-about__hero-media {
-    aspect-ratio: 16 / 7;
     background: var(--about-surface);
     overflow: hidden;
   }
@@ -483,7 +507,32 @@
     gap: 3rem;
     grid-template-columns: minmax(0, 1fr) auto;
     margin-top: clamp(5rem, 10vw, 10rem);
+    overflow: hidden;
     padding: clamp(2.2rem, 5vw, 5rem);
+    position: relative;
+  }
+
+  .modern-about__cta-media {
+    inset: 0;
+    position: absolute;
+  }
+
+  .modern-about__cta-image {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .modern-about__cta-overlay {
+    inset: 0;
+    position: absolute;
+  }
+
+  .modern-about__cta-copy,
+  .modern-about__cta-actions {
+    position: relative;
+    z-index: 1;
   }
 
   .modern-about__cta h2 {
@@ -593,10 +642,6 @@
       font-size: clamp(2.6rem, 14vw, 4.2rem);
     }
 
-    .modern-about__hero-media {
-      aspect-ratio: 4 / 5;
-    }
-
     .modern-about__details {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -662,11 +707,11 @@
       "type": "range",
       "id": "hero_height",
       "label": "Hero image height",
-      "min": 320,
+      "min": 160,
       "max": 760,
       "step": 20,
       "unit": "px",
-      "default": 560
+      "default": 280
     },
     {
       "type": "header",
@@ -777,6 +822,37 @@
       "id": "cta_heading",
       "label": "Heading",
       "default": "Find support for your next step."
+    },
+    {
+      "type": "image_picker",
+      "id": "cta_background_image",
+      "label": "Background image"
+    },
+    {
+      "type": "range",
+      "id": "cta_image_height",
+      "label": "Image area height",
+      "min": 240,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 360
+    },
+    {
+      "type": "color",
+      "id": "cta_overlay_color",
+      "label": "Image overlay",
+      "default": "#17191f"
+    },
+    {
+      "type": "range",
+      "id": "cta_overlay_opacity",
+      "label": "Image overlay opacity",
+      "min": 0,
+      "max": 90,
+      "step": 5,
+      "unit": "%",
+      "default": 35
     },
     {
       "type": "text",
