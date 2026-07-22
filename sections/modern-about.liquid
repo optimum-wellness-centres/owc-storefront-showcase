@@ -1,0 +1,917 @@
+{%- liquid
+  assign principle_blocks = section.blocks | where: 'type', 'principle'
+  assign detail_blocks = section.blocks | where: 'type', 'detail'
+-%}
+
+<section
+  class="modern-about modern-about--{{ section.id }}{% if section.settings.hero_image == blank %} modern-about--no-hero-image{% endif %}"
+  style="
+    --about-background: {{ section.settings.background_color }};
+    --about-surface: {{ section.settings.surface_color }};
+    --about-accent: {{ section.settings.accent_color }};
+    --about-accent-text: {{ section.settings.accent_text_color }};
+    --about-text: {{ section.settings.text_color }};
+    --about-text-raw: {{ section.settings.text_color.hue }}, {{ section.settings.text_color.saturation }}%, {{ section.settings.text_color.lightness }}%;
+  "
+>
+  <div class="modern-about__container container--page">
+    <header class="modern-about__hero">
+      <div class="modern-about__hero-heading">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="modern-about__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        <h1 class="modern-about__title">{{ section.settings.heading | escape }}</h1>
+      </div>
+
+      {%- if section.settings.intro != blank -%}
+        <div class="modern-about__intro rte">{{ section.settings.intro }}</div>
+      {%- endif -%}
+    </header>
+
+    {%- if section.settings.hero_image != blank -%}
+      <div class="modern-about__hero-media">
+        {{ section.settings.hero_image | image_url: width: 2400 | image_tag:
+          alt: section.settings.hero_image.alt,
+          loading: 'eager',
+          sizes: '(min-width: 1500px) 1400px, 100vw',
+          widths: '750, 1100, 1500, 1800, 2200, 2400',
+          class: 'modern-about__hero-image'
+        }}
+      </div>
+    {%- endif -%}
+
+    <div class="modern-about__story">
+      <div class="modern-about__story-heading">
+        {%- if section.settings.story_eyebrow != blank -%}
+          <p class="modern-about__eyebrow">{{ section.settings.story_eyebrow | escape }}</p>
+        {%- endif -%}
+        <h2>{{ section.settings.story_heading | escape }}</h2>
+      </div>
+
+      <div class="modern-about__story-content">
+        {%- if section.settings.story_text != blank -%}
+          <div class="modern-about__story-text rte">{{ section.settings.story_text }}</div>
+        {%- endif -%}
+
+        {%- if detail_blocks.size > 0 -%}
+          <dl class="modern-about__details">
+            {%- for block in detail_blocks -%}
+              <div class="modern-about__detail" {{ block.shopify_attributes }}>
+                <dt>{{ block.settings.label | escape }}</dt>
+                <dd>{{ block.settings.value | escape }}</dd>
+              </div>
+            {%- endfor -%}
+          </dl>
+        {%- endif -%}
+      </div>
+    </div>
+
+    {%- if section.settings.story_image != blank or section.settings.statement != blank -%}
+      <div class="modern-about__feature modern-about__feature--{{ section.settings.story_image_position }}{% if section.settings.story_image == blank %} modern-about__feature--statement-only{% endif %}{% if section.settings.statement == blank %} modern-about__feature--image-only{% endif %}">
+        {%- if section.settings.story_image != blank -%}
+          <div class="modern-about__feature-media">
+            {{ section.settings.story_image | image_url: width: 1800 | image_tag:
+              alt: section.settings.story_image.alt,
+              loading: 'lazy',
+              sizes: '(min-width: 900px) 58vw, 100vw',
+              widths: '600, 900, 1200, 1500, 1800',
+              class: 'modern-about__feature-image'
+            }}
+          </div>
+        {%- endif -%}
+
+        {%- if section.settings.statement != blank -%}
+          <div class="modern-about__statement">
+            {%- if section.settings.statement_eyebrow != blank -%}
+              <p class="modern-about__statement-eyebrow">{{ section.settings.statement_eyebrow | escape }}</p>
+            {%- endif -%}
+            <div class="modern-about__statement-copy rte">{{ section.settings.statement }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if principle_blocks.size > 0 -%}
+      <div class="modern-about__principles">
+        <div class="modern-about__section-heading">
+          <div>
+            {%- if section.settings.principles_eyebrow != blank -%}
+              <p class="modern-about__eyebrow">{{ section.settings.principles_eyebrow | escape }}</p>
+            {%- endif -%}
+            <h2>{{ section.settings.principles_heading | escape }}</h2>
+          </div>
+          {%- if section.settings.principles_text != blank -%}
+            <div class="modern-about__section-intro rte">{{ section.settings.principles_text }}</div>
+          {%- endif -%}
+        </div>
+
+        <div class="modern-about__principle-grid">
+          {%- for block in principle_blocks -%}
+            <article class="modern-about__principle" {{ block.shopify_attributes }}>
+              <p class="modern-about__principle-number">{{ forloop.index | prepend: '0' }}</p>
+              <div>
+                <h3>{{ block.settings.heading | escape }}</h3>
+                {%- if block.settings.text != blank -%}
+                  <div class="rte">{{ block.settings.text }}</div>
+                {%- endif -%}
+              </div>
+            </article>
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_page_content and page.content != blank -%}
+      <div class="modern-about__page-content">
+        {%- if section.settings.page_content_heading != blank -%}
+          <h2>{{ section.settings.page_content_heading | escape }}</h2>
+        {%- endif -%}
+        <div class="rte">{{ page.content }}</div>
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.cta_heading != blank -%}
+      <div class="modern-about__cta">
+        <div>
+          {%- if section.settings.cta_eyebrow != blank -%}
+            <p class="modern-about__cta-eyebrow">{{ section.settings.cta_eyebrow | escape }}</p>
+          {%- endif -%}
+          <h2>{{ section.settings.cta_heading | escape }}</h2>
+        </div>
+
+        <div class="modern-about__cta-actions">
+          {%- if section.settings.primary_label != blank and section.settings.primary_link != blank -%}
+            <a class="modern-about__button modern-about__button--light" href="{{ section.settings.primary_link }}">
+              {{ section.settings.primary_label | escape }}
+            </a>
+          {%- endif -%}
+          {%- if section.settings.secondary_label != blank and section.settings.secondary_link != blank -%}
+            <a class="modern-about__button modern-about__button--text" href="{{ section.settings.secondary_link }}">
+              {{ section.settings.secondary_label | escape }}
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% style %}
+  .modern-about--{{ section.id }} {
+    padding-bottom: {{ section.settings.padding_bottom }}px;
+    padding-top: {{ section.settings.padding_top }}px;
+  }
+
+  .modern-about--{{ section.id }} .modern-about__hero-media {
+    min-height: {{ section.settings.hero_height }}px;
+  }
+
+  @media screen and (max-width: 749px) {
+    .modern-about--{{ section.id }} {
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.72 | round }}px;
+      padding-top: {{ section.settings.padding_top | times: 0.72 | round }}px;
+    }
+
+    .modern-about--{{ section.id }} .modern-about__hero-media {
+      min-height: {{ section.settings.hero_height | times: 0.62 | round }}px;
+    }
+  }
+{% endstyle %}
+
+<style>
+  .modern-about {
+    background: var(--about-background);
+    color: var(--about-text);
+    overflow: hidden;
+  }
+
+  .modern-about__container {
+    max-width: calc(1400px + (var(--space-viewport-sides) * 2));
+  }
+
+  .modern-about__hero,
+  .modern-about__section-heading {
+    align-items: end;
+    display: grid;
+    gap: clamp(2rem, 7vw, 8rem);
+    grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
+  }
+
+  .modern-about__hero {
+    margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .modern-about__eyebrow,
+  .modern-about__statement-eyebrow,
+  .modern-about__cta-eyebrow {
+    font-family: var(--font-accent-family);
+    font-size: 0.7rem;
+    font-weight: var(--font-accent-weight);
+    letter-spacing: 0.17em;
+    margin: 0 0 1rem;
+    text-transform: uppercase;
+  }
+
+  .modern-about__eyebrow {
+    color: hsla(var(--about-text-raw), 0.56);
+  }
+
+  .modern-about__title,
+  .modern-about__story-heading h2,
+  .modern-about__section-heading h2,
+  .modern-about__page-content h2,
+  .modern-about__cta h2 {
+    font-family: var(--font-heading-family);
+    font-style: var(--font-heading-style);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    margin: 0;
+  }
+
+  .modern-about__title {
+    font-size: clamp(2.8rem, 6vw, 5.8rem);
+    line-height: 0.94;
+    max-width: 12ch;
+  }
+
+  .modern-about__intro,
+  .modern-about__section-intro {
+    color: hsla(var(--about-text-raw), 0.68);
+    font-size: clamp(1rem, 1.3vw, 1.15rem);
+    line-height: 1.7;
+    max-width: 48ch;
+  }
+
+  .modern-about__intro > :first-child,
+  .modern-about__story-text > :first-child,
+  .modern-about__section-intro > :first-child,
+  .modern-about__page-content .rte > :first-child {
+    margin-top: 0;
+  }
+
+  .modern-about__intro > :last-child,
+  .modern-about__story-text > :last-child,
+  .modern-about__section-intro > :last-child,
+  .modern-about__page-content .rte > :last-child {
+    margin-bottom: 0;
+  }
+
+  .modern-about__hero-media {
+    aspect-ratio: 16 / 7;
+    background: var(--about-surface);
+    overflow: hidden;
+  }
+
+  .modern-about__hero-image,
+  .modern-about__feature-image {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  .modern-about__story {
+    border-bottom: 1px solid hsla(var(--about-text-raw), 0.14);
+    display: grid;
+    gap: clamp(2.5rem, 8vw, 9rem);
+    grid-template-columns: minmax(14rem, 0.62fr) minmax(0, 1.38fr);
+    padding: clamp(4.5rem, 9vw, 9rem) 0;
+  }
+
+  .modern-about--no-hero-image .modern-about__story {
+    border-top: 1px solid hsla(var(--about-text-raw), 0.14);
+  }
+
+  .modern-about__story-heading h2,
+  .modern-about__section-heading h2,
+  .modern-about__page-content h2 {
+    font-size: clamp(2rem, 4vw, 3.7rem);
+    line-height: 1;
+  }
+
+  .modern-about__story-text {
+    color: hsla(var(--about-text-raw), 0.76);
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    line-height: 1.62;
+    max-width: 62ch;
+  }
+
+  .modern-about__details {
+    border-top: 1px solid hsla(var(--about-text-raw), 0.14);
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: clamp(2.5rem, 5vw, 4.5rem) 0 0;
+  }
+
+  .modern-about__detail {
+    border-bottom: 1px solid hsla(var(--about-text-raw), 0.14);
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(6rem, 0.45fr) minmax(0, 0.55fr);
+    padding: 1rem 0;
+  }
+
+  .modern-about__detail:nth-child(odd) {
+    padding-right: 1.5rem;
+  }
+
+  .modern-about__detail:nth-child(even) {
+    border-left: 1px solid hsla(var(--about-text-raw), 0.14);
+    padding-left: 1.5rem;
+  }
+
+  .modern-about__detail dt,
+  .modern-about__detail dd {
+    margin: 0;
+  }
+
+  .modern-about__detail dt {
+    color: hsla(var(--about-text-raw), 0.5);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .modern-about__detail dd {
+    font-size: 0.92rem;
+  }
+
+  .modern-about__feature {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(18rem, 0.65fr);
+    margin-top: clamp(4.5rem, 9vw, 9rem);
+    min-height: clamp(28rem, 48vw, 44rem);
+  }
+
+  .modern-about__feature--statement-only,
+  .modern-about__feature--image-only {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: clamp(22rem, 35vw, 32rem);
+  }
+
+  .modern-about__feature--statement-only .modern-about__statement {
+    min-height: clamp(22rem, 35vw, 32rem);
+  }
+
+  .modern-about__feature--statement-only .modern-about__statement-copy {
+    max-width: 18ch;
+  }
+
+  .modern-about__feature--right .modern-about__feature-media {
+    order: 2;
+  }
+
+  .modern-about__feature--right .modern-about__statement {
+    order: 1;
+  }
+
+  .modern-about__feature-media {
+    background: var(--about-surface);
+    min-height: 28rem;
+    overflow: hidden;
+  }
+
+  .modern-about__statement {
+    background: var(--about-accent);
+    color: var(--about-accent-text);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: clamp(2rem, 4.5vw, 4.5rem);
+  }
+
+  .modern-about__statement-eyebrow,
+  .modern-about__cta-eyebrow {
+    opacity: 0.58;
+  }
+
+  .modern-about__statement-copy {
+    font-family: var(--font-heading-family);
+    font-size: clamp(2rem, 4vw, 3.8rem);
+    letter-spacing: -0.04em;
+    line-height: 1.02;
+    margin: auto 0 0;
+  }
+
+  .modern-about__statement-copy > :first-child {
+    margin-top: 0;
+  }
+
+  .modern-about__statement-copy > :last-child {
+    margin-bottom: 0;
+  }
+
+  .modern-about__principles {
+    padding-top: clamp(5rem, 10vw, 10rem);
+  }
+
+  .modern-about__section-heading {
+    margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .modern-about__principle-grid {
+    border-top: 1px solid hsla(var(--about-text-raw), 0.14);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .modern-about__principle {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(3rem, 7vw, 7rem);
+    min-height: 24rem;
+    padding: clamp(1.5rem, 3vw, 3rem);
+  }
+
+  .modern-about__principle + .modern-about__principle {
+    border-left: 1px solid hsla(var(--about-text-raw), 0.14);
+  }
+
+  .modern-about__principle-number {
+    color: hsla(var(--about-text-raw), 0.45);
+    font-family: var(--font-accent-family);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    margin: 0;
+  }
+
+  .modern-about__principle h3 {
+    font-family: var(--font-heading-family);
+    font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+    font-weight: 400;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
+    margin: 0;
+  }
+
+  .modern-about__principle .rte {
+    color: hsla(var(--about-text-raw), 0.64);
+    line-height: 1.65;
+    margin-top: 1.15rem;
+  }
+
+  .modern-about__principle .rte > :first-child {
+    margin-top: 0;
+  }
+
+  .modern-about__principle .rte > :last-child {
+    margin-bottom: 0;
+  }
+
+  .modern-about__page-content {
+    border-top: 1px solid hsla(var(--about-text-raw), 0.14);
+    display: grid;
+    gap: clamp(2rem, 8vw, 8rem);
+    grid-template-columns: minmax(14rem, 0.62fr) minmax(0, 1.38fr);
+    margin-top: clamp(5rem, 10vw, 10rem);
+    padding-top: clamp(3.5rem, 7vw, 7rem);
+  }
+
+  .modern-about__page-content .rte {
+    color: hsla(var(--about-text-raw), 0.72);
+    font-size: 1.05rem;
+    line-height: 1.75;
+    max-width: 68ch;
+  }
+
+  .modern-about__cta {
+    align-items: end;
+    background: var(--about-accent);
+    color: var(--about-accent-text);
+    display: grid;
+    gap: 3rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    margin-top: clamp(5rem, 10vw, 10rem);
+    padding: clamp(2.2rem, 5vw, 5rem);
+  }
+
+  .modern-about__cta h2 {
+    font-size: clamp(2.2rem, 4.5vw, 4.2rem);
+    line-height: 0.98;
+    max-width: 13ch;
+  }
+
+  .modern-about__cta-actions {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+  }
+
+  .modern-about__button {
+    align-items: center;
+    border-radius: 3px;
+    display: inline-flex;
+    font-size: 0.82rem;
+    font-weight: 500;
+    justify-content: center;
+    letter-spacing: 0.04em;
+    min-height: 3.1rem;
+    padding: 0.8rem 1.4rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  .modern-about__button--light {
+    background: var(--about-accent-text);
+    color: var(--about-accent);
+  }
+
+  .modern-about__button--light:hover {
+    background: #ffffff;
+    color: #000000;
+  }
+
+  .modern-about__button--text {
+    color: inherit;
+    gap: 0.65rem;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .modern-about__button--text span {
+    transition: transform 0.2s ease;
+  }
+
+  .modern-about__button--text:hover span {
+    transform: translateX(4px);
+  }
+
+  @media screen and (max-width: 899px) {
+    .modern-about__hero,
+    .modern-about__story,
+    .modern-about__section-heading,
+    .modern-about__page-content,
+    .modern-about__cta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modern-about__hero,
+    .modern-about__section-heading {
+      gap: 1.5rem;
+    }
+
+    .modern-about__story {
+      gap: 2rem;
+    }
+
+    .modern-about__feature {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modern-about__feature--right .modern-about__feature-media,
+    .modern-about__feature--right .modern-about__statement {
+      order: initial;
+    }
+
+    .modern-about__statement {
+      min-height: 22rem;
+    }
+
+    .modern-about__principle-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modern-about__principle {
+      gap: 2.5rem;
+      min-height: 0;
+    }
+
+    .modern-about__principle + .modern-about__principle {
+      border-left: 0;
+      border-top: 1px solid hsla(var(--about-text-raw), 0.14);
+    }
+
+    .modern-about__cta {
+      align-items: start;
+    }
+  }
+
+  @media screen and (max-width: 599px) {
+    .modern-about__title {
+      font-size: clamp(2.6rem, 14vw, 4.2rem);
+    }
+
+    .modern-about__hero-media {
+      aspect-ratio: 4 / 5;
+    }
+
+    .modern-about__details {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .modern-about__detail:nth-child(odd),
+    .modern-about__detail:nth-child(even) {
+      border-left: 0;
+      padding-left: 0;
+      padding-right: 0;
+    }
+
+    .modern-about__feature-media {
+      min-height: 22rem;
+    }
+
+    .modern-about__cta-actions,
+    .modern-about__button {
+      width: 100%;
+    }
+
+    .modern-about__button--text {
+      justify-content: flex-start;
+      width: auto;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Modern about",
+  "tag": "section",
+  "class": "section",
+  "max_blocks": 12,
+  "settings": [
+    {
+      "type": "header",
+      "content": "Introduction"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "About Optimum"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Empowering your wellness journey."
+    },
+    {
+      "type": "richtext",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "<p>At Optimum Mind & Movement Collective, we are passionate about helping you achieve optimal well-being through products that support sleep, mental health, pain management, and overall wellness.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero image"
+    },
+    {
+      "type": "range",
+      "id": "hero_height",
+      "label": "Hero image height",
+      "min": 320,
+      "max": 760,
+      "step": 20,
+      "unit": "px",
+      "default": 560
+    },
+    {
+      "type": "header",
+      "content": "Story"
+    },
+    {
+      "type": "text",
+      "id": "story_eyebrow",
+      "label": "Eyebrow",
+      "default": "What drives us"
+    },
+    {
+      "type": "text",
+      "id": "story_heading",
+      "label": "Heading",
+      "default": "Our mission."
+    },
+    {
+      "type": "richtext",
+      "id": "story_text",
+      "label": "Story",
+      "default": "<p>Our mission is to empower individuals to live their healthiest, happiest lives by providing high-quality products that promote restful sleep, mental well-being, pain relief, and overall wellness.</p><p>We are committed to offering solutions that support a balanced lifestyle, helping our customers find peace, comfort, and vitality every day.</p>"
+    },
+    {
+      "type": "image_picker",
+      "id": "story_image",
+      "label": "Story image"
+    },
+    {
+      "type": "select",
+      "id": "story_image_position",
+      "label": "Story image position",
+      "options": [
+        {
+          "value": "left",
+          "label": "Left"
+        },
+        {
+          "value": "right",
+          "label": "Right"
+        }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "text",
+      "id": "statement_eyebrow",
+      "label": "Statement eyebrow",
+      "default": "Our vision"
+    },
+    {
+      "type": "richtext",
+      "id": "statement",
+      "label": "Statement",
+      "default": "<p>To be a trusted source for holistic wellness, inspiring individuals to take charge of their health and well-being.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Principles"
+    },
+    {
+      "type": "text",
+      "id": "principles_eyebrow",
+      "label": "Eyebrow",
+      "default": "What guides us"
+    },
+    {
+      "type": "text",
+      "id": "principles_heading",
+      "label": "Heading",
+      "default": "Our values."
+    },
+    {
+      "type": "richtext",
+      "id": "principles_text",
+      "label": "Introduction",
+      "default": "<p>We aim to ensure our daily interactions and decisions reflect these commitments.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Existing page content"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_page_content",
+      "label": "Show page content",
+      "info": "Displays content entered in Shopify's page editor.",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "page_content_heading",
+      "label": "Page content heading",
+      "default": "More about Optimum"
+    },
+    {
+      "type": "header",
+      "content": "Call to action"
+    },
+    {
+      "type": "text",
+      "id": "cta_eyebrow",
+      "label": "Eyebrow",
+      "default": "Continue exploring"
+    },
+    {
+      "type": "text",
+      "id": "cta_heading",
+      "label": "Heading",
+      "default": "Find support for your next step."
+    },
+    {
+      "type": "text",
+      "id": "primary_label",
+      "label": "Primary button label",
+      "default": "Browse products"
+    },
+    {
+      "type": "url",
+      "id": "primary_link",
+      "label": "Primary button link"
+    },
+    {
+      "type": "text",
+      "id": "secondary_label",
+      "label": "Secondary link label",
+      "default": "View FAQs"
+    },
+    {
+      "type": "url",
+      "id": "secondary_link",
+      "label": "Secondary link"
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Page background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "surface_color",
+      "label": "Image placeholder",
+      "default": "#f2f2ef"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Feature background",
+      "default": "#17191f"
+    },
+    {
+      "type": "color",
+      "id": "accent_text_color",
+      "label": "Feature text",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Page text",
+      "default": "#17191f"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 24,
+      "max": 140,
+      "step": 4,
+      "unit": "px",
+      "default": 72
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 24,
+      "max": 160,
+      "step": 4,
+      "unit": "px",
+      "default": 96
+    }
+  ],
+  "blocks": [
+    {
+      "type": "detail",
+      "name": "Brand detail",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Focus"
+        },
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "Mind and movement"
+        }
+      ]
+    },
+    {
+      "type": "principle",
+      "name": "Principle",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading",
+          "default": "Respect and compassion"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "<p>We approach every customer and interaction with respect and compassion.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Modern about",
+      "blocks": [
+        {
+          "type": "principle"
+        },
+        {
+          "type": "principle"
+        },
+        {
+          "type": "principle"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
