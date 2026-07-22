@@ -378,10 +378,6 @@
     min-height: clamp(22rem, 35vw, 32rem);
   }
 
-  .modern-about__feature--statement-only .modern-about__statement-copy {
-    max-width: 18ch;
-  }
-
   .modern-about__feature-media {
     bottom: 0;
     height: 100%;
@@ -421,12 +417,10 @@
 
   .modern-about__feature--has-image.modern-about__feature--right .modern-about__statement {
     background: linear-gradient(90deg, var(--about-accent) 0%, var(--about-accent) 42%, transparent 78%);
-    padding-right: clamp(16rem, 42vw, 40rem);
   }
 
   .modern-about__feature--has-image.modern-about__feature--left .modern-about__statement {
     background: linear-gradient(270deg, var(--about-accent) 0%, var(--about-accent) 42%, transparent 78%);
-    padding-left: clamp(16rem, 42vw, 40rem);
   }
 
   .modern-about__statement-eyebrow,
@@ -440,6 +434,7 @@
     letter-spacing: -0.04em;
     line-height: 1.02;
     margin: auto 0 0;
+    max-width: 18ch;
   }
 
   .modern-about__statement-copy > :first-child {
@@ -631,12 +626,10 @@
 
     .modern-about__feature--has-image.modern-about__feature--right .modern-about__statement {
       background: linear-gradient(90deg, var(--about-accent) 0%, var(--about-accent) 48%, transparent 88%);
-      padding-right: clamp(7rem, 34vw, 14rem);
     }
 
     .modern-about__feature--has-image.modern-about__feature--left .modern-about__statement {
       background: linear-gradient(270deg, var(--about-accent) 0%, var(--about-accent) 48%, transparent 88%);
-      padding-left: clamp(7rem, 34vw, 14rem);
     }
 
     .modern-about__statement {
