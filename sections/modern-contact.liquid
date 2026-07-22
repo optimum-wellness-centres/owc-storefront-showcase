@@ -15,6 +15,7 @@
     --contact-card: {{ section.settings.card_color }};
     --contact-field: {{ section.settings.field_color }};
     --contact-text: {{ section.settings.text_color }};
+    --contact-text-raw: {{ section.settings.text_color.hue }}, {{ section.settings.text_color.saturation }}%, {{ section.settings.text_color.lightness }}%;
   "
 >
   <div class="modern-contact__container container--page">
@@ -294,7 +295,7 @@
 
   .modern-contact__eyebrow,
   .modern-contact__form-eyebrow {
-    color: hsla(var(--color-foreground-raw), 0.56);
+    color: hsla(var(--contact-text-raw), 0.56);
   }
 
   .modern-contact__title {
@@ -309,7 +310,7 @@
   }
 
   .modern-contact__intro {
-    color: hsla(var(--color-foreground-raw), 0.68);
+    color: hsla(var(--contact-text-raw), 0.68);
     font-size: clamp(1rem, 1.3vw, 1.15rem);
     line-height: 1.7;
     max-width: 48ch;
@@ -448,7 +449,7 @@
 
   .modern-contact__form-card {
     background: var(--contact-card);
-    border: 1px solid hsla(var(--color-foreground-raw), 0.08);
+    border: 1px solid hsla(var(--contact-text-raw), 0.08);
     padding: clamp(1.75rem, 4vw, 4rem);
   }
 
@@ -457,7 +458,7 @@
   }
 
   .modern-contact__form-intro {
-    color: hsla(var(--color-foreground-raw), 0.62);
+    color: hsla(var(--contact-text-raw), 0.62);
     line-height: 1.65;
     margin-top: 1rem;
     max-width: 50ch;
@@ -515,7 +516,7 @@
   .modern-contact__field select:focus,
   .modern-contact__field textarea:focus {
     background: #ffffff;
-    border-color: hsla(var(--color-foreground-raw), 0.55);
+    border-color: hsla(var(--contact-text-raw), 0.55);
     outline: none;
   }
 
@@ -561,7 +562,7 @@
   }
 
   .modern-contact__submit-row p {
-    color: hsla(var(--color-foreground-raw), 0.52);
+    color: hsla(var(--contact-text-raw), 0.52);
     font-size: 0.8rem;
     line-height: 1.45;
     margin: 0;
@@ -601,7 +602,7 @@
   .modern-contact__resource {
     align-items: center;
     background: var(--contact-card);
-    border: 1px solid hsla(var(--color-foreground-raw), 0.08);
+    border: 1px solid hsla(var(--contact-text-raw), 0.08);
     border-radius: 14px;
     color: inherit;
     display: flex;
@@ -617,7 +618,7 @@
   }
 
   a.modern-contact__resource:hover {
-    border-color: hsla(var(--color-foreground-raw), 0.24);
+    border-color: hsla(var(--contact-text-raw), 0.24);
     transform: translateY(-2px);
   }
 
@@ -628,7 +629,7 @@
   }
 
   .modern-contact__resource-text {
-    color: hsla(var(--color-foreground-raw), 0.58);
+    color: hsla(var(--contact-text-raw), 0.58);
     font-size: 0.84rem;
     line-height: 1.45;
     margin: 0.35rem 0 0;
@@ -644,7 +645,7 @@
   }
 
   .modern-contact__faq {
-    border-top: 1px solid hsla(var(--color-foreground-raw), 0.12);
+    border-top: 1px solid hsla(var(--contact-text-raw), 0.12);
     display: grid;
     gap: clamp(2rem, 8vw, 8rem);
     grid-template-columns: minmax(14rem, 0.55fr) minmax(0, 1.45fr);
@@ -663,17 +664,17 @@
   }
 
   .modern-contact__faq-intro .rte {
-    color: hsla(var(--color-foreground-raw), 0.62);
+    color: hsla(var(--contact-text-raw), 0.62);
     line-height: 1.65;
     margin-top: 1rem;
   }
 
   .modern-contact__faq-item {
-    border-bottom: 1px solid hsla(var(--color-foreground-raw), 0.14);
+    border-bottom: 1px solid hsla(var(--contact-text-raw), 0.14);
   }
 
   .modern-contact__faq-item:first-child {
-    border-top: 1px solid hsla(var(--color-foreground-raw), 0.14);
+    border-top: 1px solid hsla(var(--contact-text-raw), 0.14);
   }
 
   .modern-contact__faq-item summary {
@@ -720,7 +721,7 @@
   }
 
   .modern-contact__faq-answer {
-    color: hsla(var(--color-foreground-raw), 0.66);
+    color: hsla(var(--contact-text-raw), 0.66);
     line-height: 1.7;
     max-width: 64ch;
     padding: 0 3rem 1.5rem 0;
