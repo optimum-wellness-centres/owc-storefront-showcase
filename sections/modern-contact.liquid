@@ -7,7 +7,7 @@
 -%}
 
 <section
-  class="modern-contact modern-contact--{{ section.id }}"
+  class="modern-contact modern-contact--{{ section.id }}{% unless section.settings.show_support_panel %} modern-contact--form-only{% endunless %}"
   style="
     --contact-background: {{ section.settings.background_color }};
     --contact-panel: {{ section.settings.panel_color }};
@@ -282,6 +282,12 @@
     gap: clamp(2rem, 7vw, 8rem);
     grid-template-columns: minmax(0, 1.15fr) minmax(18rem, 0.85fr);
     margin-bottom: clamp(2.5rem, 5vw, 5rem);
+  }
+
+  .modern-contact--form-only .modern-contact__header {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 960px;
   }
 
   .modern-contact__eyebrow,
@@ -840,19 +846,19 @@
       "type": "text",
       "id": "eyebrow",
       "label": "Eyebrow",
-      "default": "Customer care"
+      "default": "Customer support"
     },
     {
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "How can we help?"
+      "default": "Contact us"
     },
     {
       "type": "richtext",
       "id": "intro",
       "label": "Introduction",
-      "default": "<p>Questions about an order, a product, or finding the right fit? Send us a note and our team will point you in the right direction.</p>"
+      "default": "<p>Questions about an order, product information, shipping, or returns? Send us a message and our customer care team will respond.</p>"
     },
     {
       "type": "header",
@@ -872,20 +878,19 @@
     {
       "type": "text",
       "id": "panel_eyebrow",
-      "label": "Panel eyebrow",
-      "default": "Helpful from the start"
+      "label": "Panel eyebrow"
     },
     {
       "type": "text",
       "id": "panel_heading",
       "label": "Panel heading",
-      "default": "A real team, ready to help."
+      "default": "Contact information"
     },
     {
       "type": "richtext",
       "id": "panel_text",
       "label": "Panel text",
-      "default": "<p>Share as much detail as you can. For order questions, including your order number helps us respond faster.</p>"
+      "default": "<p>For order-related questions, include your order number so our team can assist you efficiently.</p>"
     },
     {
       "type": "header",
@@ -895,19 +900,19 @@
       "type": "text",
       "id": "form_eyebrow",
       "label": "Form eyebrow",
-      "default": "Send a message"
+      "default": "Contact form"
     },
     {
       "type": "text",
       "id": "form_heading",
       "label": "Form heading",
-      "default": "Tell us what you need."
+      "default": "Send us a message"
     },
     {
       "type": "richtext",
       "id": "form_text",
       "label": "Form introduction",
-      "default": "<p>Complete the form below and we’ll get back to you as soon as possible.</p>"
+      "default": "<p>Complete the form below and we’ll respond as soon as possible.</p>"
     },
     {
       "type": "text",
@@ -1020,7 +1025,7 @@
       "type": "text",
       "id": "faq_heading",
       "label": "FAQ heading",
-      "default": "A few quick answers."
+      "default": "Common questions"
     },
     {
       "type": "richtext",
@@ -1036,7 +1041,7 @@
       "type": "color",
       "id": "background_color",
       "label": "Page background",
-      "default": "#f7f7f4"
+      "default": "#ffffff"
     },
     {
       "type": "color",
@@ -1048,19 +1053,19 @@
       "type": "color",
       "id": "field_color",
       "label": "Form fields",
-      "default": "#f3f3f0"
+      "default": "#f6f6f4"
     },
     {
       "type": "color",
       "id": "panel_color",
       "label": "Support panel",
-      "default": "#17191f"
+      "default": "#f1f1ee"
     },
     {
       "type": "color",
       "id": "panel_text_color",
       "label": "Support panel text",
-      "default": "#ffffff"
+      "default": "#17191f"
     },
     {
       "type": "color",
