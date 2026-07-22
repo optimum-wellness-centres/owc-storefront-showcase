@@ -222,11 +222,12 @@
     aspect-ratio: {{ section.settings.image_ratio }};
   }
 
-  @media screen and (min-width: 900px) {
-    .modern-blog--{{ section.id }} .modern-blog__featured:not(.modern-blog__featured--no-image) {
-      height: min({{ section.settings.featured_height }}px, 70vh);
-      min-height: 0;
-    }
+  .modern-blog--{{ section.id }} .modern-blog__featured {
+    max-width: {{ section.settings.featured_max_width }}px;
+  }
+
+  .modern-blog--{{ section.id }} .modern-blog__featured-image {
+    max-height: {{ section.settings.featured_height }}px;
   }
 
   @media screen and (max-width: 749px) {
@@ -356,10 +357,9 @@
   .modern-blog__featured {
     background: var(--blog-surface);
     display: grid;
-    grid-template-columns: minmax(0, 1.35fr) minmax(20rem, 0.65fr);
-    margin-bottom: clamp(4rem, 8vw, 8rem);
-    min-height: clamp(28rem, 48vw, 42rem);
-    overflow: hidden;
+    grid-template-columns: minmax(0, 0.9fr) minmax(22rem, 1.1fr);
+    margin: 0 auto clamp(4rem, 8vw, 8rem);
+    min-height: 0;
   }
 
   .modern-blog__featured--no-image {
@@ -375,11 +375,12 @@
   }
 
   .modern-blog__featured-media {
+    align-items: center;
+    display: flex;
+    justify-content: center;
     min-height: 0;
-    position: relative;
   }
 
-  .modern-blog__featured-image,
   .modern-blog__card-image {
     display: block;
     height: 100%;
@@ -389,8 +390,13 @@
   }
 
   .modern-blog__featured-image {
-    inset: 0;
-    position: absolute;
+    display: block;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    position: static;
+    transition: transform 0.45s ease;
+    width: auto;
   }
 
   .modern-blog__featured:hover .modern-blog__featured-image,
@@ -593,12 +599,8 @@
       min-height: 0;
     }
 
-    .modern-blog__featured-media {
-      aspect-ratio: 4 / 3;
-    }
-
     .modern-blog__featured-content {
-      min-height: 24rem;
+      min-height: 0;
     }
   }
 
@@ -696,12 +698,22 @@
     {
       "type": "range",
       "id": "featured_height",
-      "label": "Featured desktop height",
-      "min": 360,
+      "label": "Featured image max height",
+      "min": 320,
       "max": 680,
       "step": 20,
       "unit": "px",
-      "default": 520
+      "default": 480
+    },
+    {
+      "type": "range",
+      "id": "featured_max_width",
+      "label": "Featured box max width",
+      "min": 900,
+      "max": 1400,
+      "step": 20,
+      "unit": "px",
+      "default": 1120
     },
     {
       "type": "text",
