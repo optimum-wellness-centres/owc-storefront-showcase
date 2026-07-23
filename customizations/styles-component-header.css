@@ -26,6 +26,7 @@
     max-height: none;
     min-height: 0;
     overflow-y: auto;
+    overscroll-behavior: contain;
     background-color: var(--color-site-header-bg);
     border: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
     border-top: 0;

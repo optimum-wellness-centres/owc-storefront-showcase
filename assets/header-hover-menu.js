@@ -3,8 +3,11 @@
    2. Adds hover opening for fine-pointer devices. Click/tap behavior remains
       owned by AnimatedDetails in global.js. */
 (() => {
+  const header = document.getElementById('site-header');
+  const getOpenPanel = () =>
+    header?.querySelector('.site-header__inline-menu-item animated-details.is-open .dropdown-panel');
+
   const measurePanel = () => {
-    const header = document.getElementById('site-header');
     if (!header) return;
 
     const viewport = window.visualViewport;
@@ -32,17 +35,32 @@
     measureFrame = window.requestAnimationFrame(measurePanel);
   };
 
+  const scheduleMeasurementWhenClosed = () => {
+    if (!getOpenPanel()) scheduleMeasurement();
+  };
+
   measurePanel();
   window.addEventListener('load', scheduleMeasurement);
   window.addEventListener('resize', scheduleMeasurement);
-  window.addEventListener('scroll', scheduleMeasurement, { passive: true });
+  window.addEventListener('scroll', scheduleMeasurementWhenClosed, { passive: true });
   window.visualViewport?.addEventListener('resize', scheduleMeasurement);
-  window.visualViewport?.addEventListener('scroll', scheduleMeasurement);
+  window.visualViewport?.addEventListener('scroll', scheduleMeasurementWhenClosed);
 
-  const header = document.getElementById('site-header');
   if (header && window.ResizeObserver) {
     new ResizeObserver(scheduleMeasurement).observe(header);
   }
+
+  header?.addEventListener(
+    'wheel',
+    (event) => {
+      const openPanel = getOpenPanel();
+      if (!openPanel || event.ctrlKey || event.deltaY === 0) return;
+
+      openPanel.scrollTop += event.deltaY;
+      event.preventDefault();
+    },
+    { passive: false }
+  );
 
   document.addEventListener('focusin', (event) => {
     if (event.target.closest('#site-header')) scheduleMeasurement();
