@@ -1,29 +1,35 @@
 /* Collection catalog treatment */
+.body--template-collection .collection-product-grid {
+  background: var(--collection-grid-background, #fbfbfb);
+  display: flow-root;
+}
+
 .body--template-collection #ProductGridContainer {
   margin-top: clamp(1.75rem, 3vw, 2.75rem);
 }
 
 .body--template-collection .results-grid .product-card--collection .image-container--product {
   background: var(--collection-card-background, #ffffff);
-  border: 1px solid hsla(var(--color-foreground-raw), 0.045);
-  border-radius: var(--collection-card-radius, 12px);
-  box-shadow: 0 14px 34px -30px rgba(20, 22, 28, 0.42);
+  border-color: var(--collection-card-border, #e8e8e4);
+  border-radius: var(--collection-card-radius, 6px);
+  box-shadow: none;
 }
 
 .body--template-collection .results-grid .product-card--collection .image-container--product img {
-  padding: 5.5%;
+  object-position: center;
+  padding: var(--product-card-image-inset, var(--collection-card-image-inset, 4%));
   transform: none;
 }
 
 .body--template-collection .results-grid .product-card--collection .product-card__info {
-  margin-top: 0.95rem;
+  margin-top: 0.9rem;
 }
 
 .body--template-collection .results-grid .product-card--collection .product-card__title {
-  font-size: clamp(0.96rem, 1.1vw, 1.08rem);
+  font-size: clamp(0.95rem, 1vw, 1rem);
   font-weight: 500;
   letter-spacing: -0.018em;
-  line-height: 1.22;
+  line-height: 1.25;
 }
 
 .body--template-collection .results-grid .product-card--collection .product-card__info-below-badge > .rte {
@@ -33,12 +39,24 @@
 
 .body--template-collection .results-grid .product-card--collection .product-price {
   color: hsla(var(--color-foreground-raw), 0.62);
-  font-size: 0.88rem;
+  font-size: 0.875rem;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .body--template-collection .results-grid .product-card--collection:hover .image-container--product {
+    border-color: var(--collection-card-hover-border, #d8d8d3);
+  }
+
   .body--template-collection .results-grid .product-card--collection:hover .image-container--product img {
-    transform: none;
+    transform: scale(1.015);
+  }
+}
+
+@media screen and (min-width: 1200px) {
+  .body--template-collection .results-grid {
+    margin-left: auto;
+    margin-right: auto;
+    width: var(--collection-grid-width, 90%);
   }
 }
 
@@ -48,7 +66,7 @@
   }
 
   .body--template-collection .results-grid .product-card--collection .image-container--product img {
-    padding: 5%;
+    padding: var(--product-card-image-inset, var(--collection-card-image-inset, 4%));
   }
 
   .body--template-collection .results-grid .product-card--collection .product-card__info {

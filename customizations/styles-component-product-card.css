@@ -1,14 +1,11 @@
-/* ─── Modern card treatment (Healf-style tiles) ─────────────────────────
-   Theme-wide default for every product card: the image sits inside a
-   rounded tile with a hairline ring, shown in full (contain) rather than
-   cropped (cover) — mixed product photography reads uniform. Subtle zoom
-   + ring darken on hover. */
+/* Flat editorial media tile used by product cards theme-wide. */
 .product-card .image-container--product {
   background: #ffffff;
-  border: 1px solid hsla(var(--color-foreground-raw), 0.08);
-  border-radius: 16px;
+  border: 1px solid #e8e8e4;
+  border-radius: 6px;
+  box-shadow: none;
   overflow: hidden;
-  transition: border-color 0.3s ease;
+  transition: border-color 180ms ease;
 }
 
 .product-card .image-container--product img {
@@ -16,17 +13,17 @@
   /* img is absolutely positioned at 100%/100%; border-box padding insets
      the product within the tile without overflowing it */
   box-sizing: border-box;
-  padding: 7%;
-  transition: transform 0.45s ease;
+  padding: var(--product-card-image-inset, 5%);
+  transition: transform 220ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .product-card:hover .image-container--product {
-    border-color: hsla(var(--color-foreground-raw), 0.18);
+    border-color: #d8d8d3;
   }
 
   .product-card:hover .image-container--product img {
-    transform: scale(1.045);
+    transform: scale(1.015);
   }
 }
 

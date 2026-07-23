@@ -1,5 +1,5 @@
 /*
- * Desktop only: Healf-style nav panels.
+ * Desktop only: full-height editorial nav panels.
  * The panel's positioned ancestor is .site-header itself (made relative
  * below), so the geometry is pure edge-anchoring with no pixel offsets:
  *  - top: 100%  -> begins exactly where the white header band ends
