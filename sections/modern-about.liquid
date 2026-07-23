@@ -1,12 +1,18 @@
 {%- liquid
   assign principle_blocks = section.blocks | where: 'type', 'principle'
   assign detail_blocks = section.blocks | where: 'type', 'detail'
+  assign active_hero_image = section.settings.hero_image | default: section.settings.mobile_hero_image
+  assign active_story_image = section.settings.story_image | default: section.settings.mobile_story_image
+  assign hero_image_position = active_hero_image.presentation.focal_point | default: 'center'
+  assign mobile_hero_position = section.settings.mobile_hero_image.presentation.focal_point | default: hero_image_position
+  assign story_image_focal_point = active_story_image.presentation.focal_point | default: 'center'
+  assign mobile_story_position = section.settings.mobile_story_image.presentation.focal_point | default: story_image_focal_point
   assign cta_image_position = section.settings.cta_background_image.presentation.focal_point | default: 'center'
   assign cta_image_style = 'object-position: ' | append: cta_image_position | append: ';'
 -%}
 
 <section
-  class="modern-about modern-about--{{ section.id }}{% if section.settings.hero_image == blank %} modern-about--no-hero-image{% endif %}"
+  class="modern-about modern-about--{{ section.id }}{% if active_hero_image == blank %} modern-about--no-hero-image{% endif %}"
   style="
     --about-background: {{ section.settings.background_color }};
     --about-surface: {{ section.settings.surface_color }};
@@ -14,6 +20,10 @@
     --about-accent-text: {{ section.settings.accent_text_color }};
     --about-text: {{ section.settings.text_color }};
     --about-text-raw: {{ section.settings.text_color.hue }}, {{ section.settings.text_color.saturation }}%, {{ section.settings.text_color.lightness }}%;
+    --about-hero-position: {{ hero_image_position }};
+    --about-mobile-hero-position: {{ mobile_hero_position }};
+    --about-story-position: {{ story_image_focal_point }};
+    --about-mobile-story-position: {{ mobile_story_position }};
   "
 >
   <div class="modern-about__container container--page">
@@ -30,15 +40,29 @@
       {%- endif -%}
     </header>
 
-    {%- if section.settings.hero_image != blank -%}
+    {%- if active_hero_image != blank -%}
       <div class="modern-about__hero-media">
-        {{ section.settings.hero_image | image_url: width: 2400 | image_tag:
-          alt: section.settings.hero_image.alt,
-          loading: 'eager',
-          sizes: '(min-width: 1500px) 1400px, 100vw',
-          widths: '750, 1100, 1500, 1800, 2200, 2400',
-          class: 'modern-about__hero-image'
-        }}
+        <picture class="modern-about__hero-picture">
+          {%- if section.settings.mobile_hero_image != blank -%}
+            <source
+              media="(max-width: 749px)"
+              sizes="100vw"
+              srcset="
+                {{ section.settings.mobile_hero_image | image_url: width: 375 }} 375w,
+                {{ section.settings.mobile_hero_image | image_url: width: 550 }} 550w,
+                {{ section.settings.mobile_hero_image | image_url: width: 750 }} 750w,
+                {{ section.settings.mobile_hero_image | image_url: width: 1000 }} 1000w
+              "
+            >
+          {%- endif -%}
+          {{ active_hero_image | image_url: width: 2400 | image_tag:
+            alt: active_hero_image.alt,
+            loading: 'eager',
+            sizes: '(min-width: 1500px) 1400px, 100vw',
+            widths: '750, 1100, 1500, 1800, 2200, 2400',
+            class: 'modern-about__hero-image'
+          }}
+        </picture>
       </div>
     {%- endif -%}
 
@@ -68,17 +92,31 @@
       </div>
     </div>
 
-    {%- if section.settings.story_image != blank or section.settings.statement != blank -%}
-      <div class="modern-about__feature modern-about__feature--{{ section.settings.story_image_position }}{% if section.settings.story_image != blank %} modern-about__feature--has-image{% else %} modern-about__feature--statement-only{% endif %}{% if section.settings.statement == blank %} modern-about__feature--image-only{% endif %}">
-        {%- if section.settings.story_image != blank -%}
+    {%- if active_story_image != blank or section.settings.statement != blank -%}
+      <div class="modern-about__feature modern-about__feature--{{ section.settings.story_image_position }}{% if active_story_image != blank %} modern-about__feature--has-image{% else %} modern-about__feature--statement-only{% endif %}{% if section.settings.statement == blank %} modern-about__feature--image-only{% endif %}">
+        {%- if active_story_image != blank -%}
           <div class="modern-about__feature-media">
-            {{ section.settings.story_image | image_url: width: 1800 | image_tag:
-              alt: section.settings.story_image.alt,
-              loading: 'lazy',
-              sizes: '(min-width: 900px) 58vw, 100vw',
-              widths: '600, 900, 1200, 1500, 1800',
-              class: 'modern-about__feature-image'
-            }}
+            <picture class="modern-about__feature-picture">
+              {%- if section.settings.mobile_story_image != blank -%}
+                <source
+                  media="(max-width: 749px)"
+                  sizes="100vw"
+                  srcset="
+                    {{ section.settings.mobile_story_image | image_url: width: 375 }} 375w,
+                    {{ section.settings.mobile_story_image | image_url: width: 550 }} 550w,
+                    {{ section.settings.mobile_story_image | image_url: width: 750 }} 750w,
+                    {{ section.settings.mobile_story_image | image_url: width: 1000 }} 1000w
+                  "
+                >
+              {%- endif -%}
+              {{ active_story_image | image_url: width: 1800 | image_tag:
+                alt: active_story_image.alt,
+                loading: 'lazy',
+                sizes: '(min-width: 900px) 58vw, 100vw',
+                widths: '600, 900, 1200, 1500, 1800',
+                class: 'modern-about__feature-image'
+              }}
+            </picture>
           </div>
         {%- endif -%}
 
@@ -287,12 +325,22 @@
     overflow: hidden;
   }
 
+  .modern-about__hero-picture {
+    display: block;
+    height: 100%;
+    width: 100%;
+  }
+
   .modern-about__hero-image,
   .modern-about__feature-image {
     display: block;
     height: 100%;
     object-fit: cover;
     width: 100%;
+  }
+
+  .modern-about__hero-image {
+    object-position: var(--about-hero-position);
   }
 
   .modern-about__story {
@@ -399,8 +447,15 @@
     height: 100%;
     max-width: none;
     object-fit: contain;
+    object-position: var(--about-story-position);
     position: static;
     width: auto;
+  }
+
+  .modern-about__feature-picture {
+    display: block;
+    height: 100%;
+    width: max-content;
   }
 
   .modern-about__statement {
@@ -681,6 +736,16 @@
       width: auto;
     }
   }
+
+  @media screen and (max-width: 749px) {
+    .modern-about__hero-image {
+      object-position: var(--about-mobile-hero-position);
+    }
+
+    .modern-about__feature-image {
+      object-position: var(--about-mobile-story-position);
+    }
+  }
 </style>
 
 {% schema %}
@@ -718,6 +783,11 @@
       "label": "Hero image"
     },
     {
+      "type": "image_picker",
+      "id": "mobile_hero_image",
+      "label": "Mobile hero image"
+    },
+    {
       "type": "range",
       "id": "hero_height",
       "label": "Hero image height",
@@ -753,6 +823,11 @@
       "type": "image_picker",
       "id": "story_image",
       "label": "Story image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile_story_image",
+      "label": "Mobile story image"
     },
     {
       "type": "select",
