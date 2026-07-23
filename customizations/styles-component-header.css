@@ -20,9 +20,11 @@
        shifted up, flashing an overlap over the nav band mid-transition. */
     transform: translateY(0);
     width: min(560px, 58vw);
-    /* Measured by header-hover-menu.js so the panel reaches the viewport
-       bottom even when announcement/header heights change. */
-    height: var(--nav-panel-height, calc(100vh - var(--site-header-height)));
+    /* Measured from the header's live bottom edge to the visible viewport
+       bottom. The dynamic-viewport fallback covers the first paint. */
+    height: var(--nav-panel-height, calc(100dvh - var(--site-header-height)));
+    max-height: none;
+    min-height: 0;
     overflow-y: auto;
     background-color: var(--color-site-header-bg);
     border: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
