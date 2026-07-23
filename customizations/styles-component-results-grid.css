@@ -53,10 +53,18 @@
 }
 
 @media screen and (min-width: 1200px) {
-  .body--template-collection .results-grid {
+  .body--template-collection .collection-header,
+  .body--template-collection .main-collection__intro-shell,
+  .body--template-collection .main-collection__filters,
+  .body--template-collection .main-collection__product-count,
+  .body--template-collection #ProductGridContainer {
     margin-left: auto;
     margin-right: auto;
-    width: var(--collection-grid-width, 90%);
+    width: var(--collection-content-width, 90%);
+  }
+
+  .body--template-collection .results-grid {
+    width: 100%;
   }
 }
 
