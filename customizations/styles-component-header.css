@@ -96,12 +96,10 @@
   }
 
   .dropdown-panel__group {
-    border-bottom: 1px solid hsla(var(--color-foreground-raw), 0.12);
     padding: 1.35rem 0 1.45rem;
   }
 
   .dropdown-panel__group:last-child {
-    border-bottom: 0;
     padding-bottom: 0;
   }
 
