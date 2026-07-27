@@ -199,6 +199,13 @@
     text-decoration: none;
   }
 
+  .dropdown-panel__feature:hover,
+  .dropdown-panel__feature:focus-visible,
+  .dropdown-panel__feature:hover .dropdown-panel__feature-title,
+  .dropdown-panel__feature:focus-visible .dropdown-panel__feature-title {
+    color: #ffffff;
+  }
+
   .dropdown-panel__feature::before {
     border: 1px solid rgba(255, 255, 255, 0.18);
     content: "";
