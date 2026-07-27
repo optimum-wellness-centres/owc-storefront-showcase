@@ -56,7 +56,8 @@
       const openPanel = getOpenPanel();
       if (!openPanel || event.ctrlKey || event.deltaY === 0) return;
 
-      openPanel.scrollTop += event.deltaY;
+      const scrollContainer = openPanel.querySelector('[data-dropdown-scroll]') || openPanel;
+      scrollContainer.scrollTop += event.deltaY;
       event.preventDefault();
     },
     { passive: false }
