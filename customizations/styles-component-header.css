@@ -17,7 +17,7 @@
     top: 100%;
     left: 0;
     transform: translateY(0);
-    width: min(var(--dropdown-panel-width, 1040px), 92vw);
+    width: min(var(--dropdown-panel-width, 1040px), max(760px, 60vw));
     height: var(--nav-panel-height, calc(100dvh - var(--site-header-height)));
     max-height: none;
     min-height: 0;
