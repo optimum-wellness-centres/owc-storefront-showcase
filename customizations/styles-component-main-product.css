@@ -157,6 +157,11 @@
 .main-product__description-panel {
   border-bottom: 1px solid var(--product-divider-color);
   border-top: 1px solid var(--product-divider-color);
+  margin-top: 1.25rem;
+}
+
+product-details-disclosure {
+  display: block;
 }
 
 .main-product__description-disclosure summary {
@@ -168,7 +173,15 @@
   letter-spacing: 0.12em;
   list-style: none;
   padding: 1.25rem 0;
+  text-decoration: none;
+  text-decoration-color: transparent;
   text-transform: uppercase;
+}
+
+.main-product__description-disclosure summary:hover,
+.main-product__description-disclosure summary:focus-visible {
+  text-decoration: none;
+  text-decoration-color: transparent;
 }
 
 .main-product__description-disclosure summary::-webkit-details-marker {
@@ -194,11 +207,16 @@
 }
 
 .main-product__description-toggle {
-  border-bottom: 1px solid currentColor;
   display: inline-block;
   font-size: 0.66rem;
   margin-top: 0.9rem;
   padding-bottom: 0.15rem;
+  text-decoration: none;
+  text-underline-offset: 0.24rem;
+}
+
+.main-product__description-toggle:hover {
+  text-decoration: underline;
 }
 
 .main-product__description-toggle-open {
@@ -249,6 +267,10 @@
   color: hsla(var(--color-foreground-raw), 0.74);
   line-height: 1.7;
   padding: 0 0 1.5rem;
+}
+
+.main-product__description-disclosure[open] .main-product__description-content {
+  cursor: pointer;
 }
 
 .main-product__description-content > :first-child {
