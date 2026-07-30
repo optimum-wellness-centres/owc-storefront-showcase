@@ -92,16 +92,6 @@
   padding: 0.42rem 0.72rem;
 }
 
-.main-product__intro {
-  color: hsla(var(--color-foreground-raw), 0.76);
-  line-height: 1.65;
-  max-width: 46ch;
-}
-
-.main-product__intro p {
-  margin: 0;
-}
-
 .main-product .featured-product__price .product-price {
   font-size: 1.35rem;
   font-weight: 500;
@@ -170,21 +160,58 @@
 }
 
 .main-product__description-disclosure summary {
-  align-items: center;
   cursor: pointer;
-  display: flex;
+  display: block;
   font-family: var(--font-accent-family);
   font-size: 0.72rem;
   font-weight: var(--font-accent-weight);
-  justify-content: space-between;
   letter-spacing: 0.12em;
   list-style: none;
-  padding: 1.1rem 0;
+  padding: 1.25rem 0;
   text-transform: uppercase;
 }
 
 .main-product__description-disclosure summary::-webkit-details-marker {
   display: none;
+}
+
+.main-product__description-heading {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.main-product__description-preview {
+  color: hsla(var(--color-foreground-raw), 0.74);
+  display: block;
+  font-family: var(--font-body-family);
+  font-weight: var(--font-body-weight);
+  letter-spacing: normal;
+  line-height: 1.65;
+  margin-top: 0.85rem;
+  max-width: 48ch;
+  text-transform: none;
+}
+
+.main-product__description-toggle {
+  border-bottom: 1px solid currentColor;
+  display: inline-block;
+  font-size: 0.66rem;
+  margin-top: 0.9rem;
+  padding-bottom: 0.15rem;
+}
+
+.main-product__description-toggle-open {
+  display: none;
+}
+
+.main-product__description-disclosure[open] .main-product__description-preview,
+.main-product__description-disclosure[open] .main-product__description-toggle-closed {
+  display: none;
+}
+
+.main-product__description-disclosure[open] .main-product__description-toggle-open {
+  display: inline;
 }
 
 .main-product__description-icon {
@@ -221,7 +248,7 @@
 .main-product__description-content {
   color: hsla(var(--color-foreground-raw), 0.74);
   line-height: 1.7;
-  padding: 0.25rem 0 1.5rem;
+  padding: 0 0 1.5rem;
 }
 
 .main-product__description-content > :first-child {
