@@ -219,17 +219,9 @@ product-details-disclosure {
   text-decoration: underline;
 }
 
-.main-product__description-toggle-open {
-  display: none;
-}
-
 .main-product__description-disclosure[open] .main-product__description-preview,
-.main-product__description-disclosure[open] .main-product__description-toggle-closed {
+.main-product__description-disclosure[open] .main-product__description-toggle {
   display: none;
-}
-
-.main-product__description-disclosure[open] .main-product__description-toggle-open {
-  display: inline;
 }
 
 .main-product__description-icon {
@@ -271,6 +263,36 @@ product-details-disclosure {
 
 .main-product__description-disclosure[open] .main-product__description-content {
   cursor: pointer;
+}
+
+.main-product__description-collapse {
+  --button-background-color: transparent;
+  --button-foreground-color: var(--color-foreground);
+
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  color: var(--color-foreground);
+  display: block;
+  font-family: var(--font-accent-family);
+  font-size: 0.66rem;
+  font-weight: var(--font-accent-weight);
+  letter-spacing: 0.12em;
+  margin-top: 1.25rem;
+  min-height: unset;
+  padding: 0 0 0.15rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-underline-offset: 0.24rem;
+  width: max-content;
+}
+
+.main-product__description-collapse:hover {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  color: var(--color-foreground);
+  text-decoration: underline;
 }
 
 .main-product__description-content > :first-child {
