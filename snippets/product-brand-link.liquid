@@ -1,0 +1,32 @@
+{% comment %}
+  Renders a linked consumer-facing product brand from custom.brand.
+
+  Accepts:
+  - product: {Object} Product Liquid object
+  - class: {String} Optional CSS class
+{% endcomment %}
+
+{%- liquid
+  assign product_brand = product.metafields.custom.brand.value
+  assign product_brand_name = product_brand.name.value
+
+  if product_brand != blank and product_brand_name != blank
+    capture product_brand_gid
+      echo 'gid://shopify/Metaobject/'
+      echo product_brand.system.id
+    endcapture
+
+    assign product_brand_filter = product_brand_gid | url_encode
+    assign product_brand_url = routes.all_products_collection_url | append: '?filter.p.m.custom.brand=' | append: product_brand_filter
+  endif
+-%}
+
+{%- if product_brand_url != blank -%}
+  <a
+    class="product-brand-link {{ class }}"
+    href="{{ product_brand_url }}"
+    aria-label="View all {{ product_brand_name | escape }} products"
+  >
+    {{- product_brand_name | escape -}}
+  </a>
+{%- endif -%}
