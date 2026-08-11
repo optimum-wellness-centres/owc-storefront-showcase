@@ -190,7 +190,7 @@
 }
 
 .cat-carousel--inverted {
-  --cc-bg: #14161c;
+  --cc-bg: var(--color-site-footer-bg, #232631);
   --cc-border: rgba(245, 243, 239, 0.24);
   --cc-button-hover: rgba(245, 243, 239, 0.08);
   --cc-caption-text: rgba(245, 243, 239, 0.68);
