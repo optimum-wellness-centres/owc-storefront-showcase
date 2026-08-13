@@ -1,0 +1,10 @@
+.drawer-menu__main-list-item--separated {
+  border-top: 1px solid hsla(var(--color-foreground-raw), 0.12);
+  margin-top: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+.drawer-menu__main-list-item--separated .drawer-menu__toggle--main,
+.drawer-menu__main-list-item--separated .drawer-menu__link--main {
+  opacity: 0.72;
+}

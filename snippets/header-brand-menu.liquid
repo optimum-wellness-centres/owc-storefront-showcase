@@ -1,0 +1,18 @@
+{% comment %}
+    Renders the header's "Brands" panel: every live brand, alphabetized with
+    product counts, as a flowing wrapped list (not columns/groups).
+
+    Accepts:
+    - link: {Object} Top-level menu link (used only for shopify_attributes-free wrapper contract)
+
+    Usage:
+    {%- render 'header-brand-menu', link: link -%}
+{% endcomment %}
+
+<div class="site-header__brand-menu block--brand-menu motion-reduce" data-animated-details-target>
+  <div class="site-header__brand-menu-container container--page">
+    <ul class="list--unstyled brand-menu__list" tabindex="-1">
+      {%- render 'brand-menu-links', link_class: 'brand-menu__link' -%}
+    </ul>
+  </div>
+</div>

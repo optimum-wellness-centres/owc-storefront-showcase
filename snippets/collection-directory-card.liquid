@@ -1,0 +1,71 @@
+{% comment %}
+    Renders a single card for the collection-directory section.
+
+    Accepts:
+    - block: {Object} A 'directory_card' section block (required)
+    - card_index: {Integer} Position of this card, used to pick a deterministic placeholder image
+    - image_ratio_css: {String} CSS aspect-ratio value, e.g. '1 / 1'
+
+    Usage:
+    {%- render 'collection-directory-card', block: block, card_index: forloop.index, image_ratio_css: image_ratio_css -%}
+{% endcomment %}
+
+{%- liquid
+  assign collection = block.settings.collection
+  assign card_heading = block.settings.heading
+  if card_heading == blank
+    assign card_heading = collection.title
+  endif
+
+  assign card_description = block.settings.description
+  if card_description == blank and collection.description != blank
+    assign card_description = collection.description | strip_html | truncate: 140
+  endif
+
+  assign card_image = block.settings.image
+  if card_image == blank
+    assign card_image = collection.image
+  endif
+
+  assign placeholder_min = 1
+  assign placeholder_max = 6
+  assign placeholder_number = card_index | default: 1 | modulo: placeholder_max | plus: placeholder_min
+  assign placeholder_svg = 'collection-' | append: placeholder_number
+-%}
+
+<div class="collection-directory-card collection-directory-card--{{ block.settings.card_size | default: 'standard' }}" {{ block.shopify_attributes }}>
+  {%- if collection.all_products_count > 0 -%}
+    <a href="{{ collection.url }}" class="collection-directory-card__container collection-directory-card__container--link">
+  {%- else -%}
+    <div class="collection-directory-card__container">
+  {%- endif -%}
+    <div class="collection-directory-card__image-container fade-in-image" style="aspect-ratio: {{ image_ratio_css }};">
+      {%- if card_image -%}
+        {{ card_image | image_url: width: 1400 | image_tag:
+          loading: 'lazy',
+          sizes: '(min-width: 900px) 25vw, (min-width: 550px) 50vw, 100vw',
+          widths: '375, 550, 720, 990, 1400',
+          class: 'object-fit__image--cover'
+        }}
+      {%- else -%}
+        {{ placeholder_svg | placeholder_svg_tag: 'placeholder-svg object-fit__image--cover' }}
+      {%- endif -%}
+    </div>
+    <div class="collection-directory-card__content">
+      <h4 class="collection-directory-card__title type--heading">
+        {%- if card_heading != blank -%}
+          {{ card_heading | escape }}
+        {%- else -%}
+          {{ 'onboarding.collection_title' | t }}
+        {%- endif -%}
+      </h4>
+      {%- if card_description != blank -%}
+        <p class="collection-directory-card__description copy--small">{{ card_description }}</p>
+      {%- endif -%}
+    </div>
+  {%- if collection.all_products_count > 0 -%}
+    </a>
+  {%- else -%}
+    </div>
+  {%- endif -%}
+</div>
