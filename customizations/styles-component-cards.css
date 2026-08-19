@@ -26,9 +26,38 @@
   }
 }
 
+/* Inset variant — for collection cover images that are really just product
+   photos (e.g. no dedicated collection photography yet). Matches the white
+   tile + contained, padded image treatment used by product cards (see
+   .product-card .image-container--product) instead of cropping a product
+   photo edge-to-edge. */
+.collection-card--background-image .collection-card__image-container--inset {
+  background: #ffffff;
+  border: 1px solid #e8e8e4;
+  border-radius: 6px;
+}
+
+@supports (aspect-ratio: 1) {
+  .collection-card--background-image .collection-card__image-container--inset {
+    aspect-ratio: var(--product-image-aspect-ratio, 1);
+  }
+}
+
+.collection-card--background-image .collection-card__image-container--inset img {
+  border-radius: 6px;
+  padding: 5%;
+  transition: transform 220ms ease;
+}
+
 .collection-card--background-image img {
   border-radius: 0;
   transition: transform 0.5s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .collection-card--background-image .collection-card__container--link:hover .collection-card__image-container--inset img {
+    transform: scale(1.015);
+  }
 }
 
 .collection-card--background-image .collection-card__container--link:hover img {
@@ -47,7 +76,6 @@
 
 .collection-card--background-image .collection-card__title {
   color: #333;
-  font-size: 1.5rem;
   font-family: var(--font-heading-family);
   font-weight: 400;
   letter-spacing: 0.08em;
