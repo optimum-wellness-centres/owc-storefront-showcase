@@ -4,11 +4,12 @@
     Sourced from the product_brand metaobject (available on every page, unlike
     collection.filters which only computes on that collection's own page), so
     the list never drifts as brands are added/removed. Product counts aren't
-    knowable here without looping every product, so they're filled in
+    knowable here without looping every product, so they're computed
     client-side by assets/brand-menu.js, which fetches the shop-all-products
     collection's already-rendered facet counts in the background and matches
-    them to these links by metaobject id (data-brand-id). Brands confirmed to
-    have zero live products get hidden by that same script once counts land;
+    them to these links by metaobject id (data-brand-id). Counts aren't shown
+    as visible text (noisy in primary nav) but brands confirmed to have zero
+    live products still get hidden by that same script once counts land;
     until then, every brand is shown link-only (a soft empty results page,
     not a dead link, if a genuinely empty one is clicked before that happens).
 
@@ -27,12 +28,12 @@
   {%- assign brands = shop.metaobjects.product_brand.values | sort: 'name.value' -%}
   {%- for brand in brands -%}
     {%- assign brand_name = brand.name.value -%}
-    {%- if brand_name != blank and brand_name != excluded_brand -%}
+    {%- unless brand_name == blank or brand_name == excluded_brand -%}
       <li class="brand-menu__item" data-brand-id="{{ brand.system.id }}">
         <a href="{{ routes.all_products_collection_url }}?filter.p.m.custom.brand={{ 'gid://shopify/Metaobject/' | append: brand.system.id | url_encode }}" class="{{ link_class }}">
-          <span class="brand-menu__name">{{- brand_name | escape -}}</span><span class="brand-menu__count"></span>
+          {{- brand_name | escape -}}
         </a>
       </li>
-    {%- endif -%}
+    {%- endunless -%}
   {%- endfor -%}
 {%- endpaginate -%}

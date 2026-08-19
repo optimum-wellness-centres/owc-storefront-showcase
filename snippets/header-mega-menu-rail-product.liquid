@@ -1,0 +1,50 @@
+{% comment %}
+  Renders one product slot in a mega-menu's merchandising rail.
+
+  Deliberately minimal rather than snippets/product-card.liquid: this
+  narrow rail context has no quick-add, swatches, badges, or rating markup
+  to carry, and every element needs a stable data-rail-* hook so
+  assets/mega-menu-preview.js can swap image/title/price/brand/link on
+  hover without depending on a larger snippet's internal structure. It
+  reuses the same image treatment (contained, padded, white tile) as
+  product-card's inset style so the photography still reads consistently
+  with product cards elsewhere on the site.
+
+  Shows the consumer-facing brand (metafields.custom.brand, same source as
+  snippets/product-brand-link.liquid) rather than product.vendor, which is
+  a supplier/distributor field that often doesn't match the brand shown
+  anywhere else on the storefront.
+
+  Accepts:
+  - product: {Object} Product Liquid object (required)
+  - collection: {Object} Collection to scope the product URL to (optional)
+  - slot: {Integer} 1 or 2 - which rail slot this fills (required)
+
+  Usage:
+  {%- render 'header-mega-menu-rail-product', product: product, collection: default_collection, slot: forloop.index -%}
+{% endcomment %}
+
+{%- liquid
+  assign product_brand_name = product.metafields.custom.brand.value.name.value
+-%}
+
+<a href="{{ product.url | within: collection }}" class="dropdown-panel__rail-product" data-rail-slot="{{ slot }}">
+  <span class="dropdown-panel__rail-image">
+    {{ product.featured_image | image_url: width: 300 | image_tag:
+      loading: 'lazy',
+      sizes: '160px',
+      widths: '150, 220, 300',
+      class: 'object-fit__image--contain',
+      alt: product.featured_image.alt | default: product.title
+    }}
+  </span>
+  <span class="dropdown-panel__rail-copy">
+    {%- if product_brand_name != blank -%}
+      <span class="dropdown-panel__rail-brand" data-rail-brand>{{ product_brand_name | escape }}</span>
+    {%- endif -%}
+    <span class="dropdown-panel__rail-title" data-rail-title>{{ product.title | escape }}</span>
+    {%- if product.price -%}
+      <span class="dropdown-panel__rail-price" data-rail-price>{{ product.price | money }}</span>
+    {%- endif -%}
+  </span>
+</a>

@@ -1,0 +1,43 @@
+{% comment %}
+  Renders one mega-menu nav link. When enable_preview is true and the link
+  resolves to a Shopify collection with at least four products, embeds that
+  collection's first four products as data-preview-* attributes (plain text,
+  zero network cost) for assets/mega-menu-preview.js to swap the merchandising
+  rail into on hover - no images are requested until actually hovered.
+
+  Accepts:
+  - link: {Object} Link object, any nesting level (required)
+  - class: {String} CSS classes for the <a> (required)
+  - enable_preview: {Boolean} Whether to compute preview data attributes (optional)
+
+  Usage:
+  {%- render 'header-mega-menu-link', link: grandchildlink, class: link_classes, enable_preview: true -%}
+{% endcomment %}
+
+{%- liquid
+  assign preview_collection = blank
+  if enable_preview and link.type == 'collection_link' and link.object.products.size >= 4
+    assign preview_collection = link.object
+  endif
+-%}
+
+<li>
+  <a
+    href="{{ link.url }}"
+    class="{{ class }}"
+    {%- if link.current %} aria-current="page"{% endif %}
+    {%- if preview_collection != blank %}
+      data-mega-menu-preview-link
+      data-preview-eyebrow="Popular in {{ link.title | escape }}"
+      {%- for product in preview_collection.products limit: 4 -%}
+        data-preview-{{ forloop.index }}-image="{{ product.featured_image | image_url: width: 300 }}"
+        data-preview-{{ forloop.index }}-title="{{ product.title | escape }}"
+        data-preview-{{ forloop.index }}-price="{{ product.price | money }}"
+        data-preview-{{ forloop.index }}-url="{{ product.url | within: preview_collection }}"
+        data-preview-{{ forloop.index }}-brand="{{ product.metafields.custom.brand.value.name.value | escape }}"
+      {%- endfor -%}
+    {%- endif %}
+  >
+    {{ link.title | escape }}
+  </a>
+</li>

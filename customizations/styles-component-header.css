@@ -18,6 +18,247 @@
   opacity: 0.72;
 }
 
+/*
+ * Desktop only: editorial mega-menu panels, content-height (not forced to
+ * fill the viewport) with a safety max-height + scroll for short windows.
+ * The panel's positioned ancestor is .site-header itself (made relative
+ * below): top: 100% begins exactly where the white header band ends,
+ * left: 0 / width: 100% is a full-bleed band, and the actual content
+ * (.dropdown-panel__body) is a centered, max-width inner container -
+ * same pattern already proven for the search dropdown, so ultrawide
+ * viewports get generous margins instead of one arbitrary width per menu.
+ */
+@media screen and (min-width: 900px) {
+  .site-header {
+    position: relative;
+  }
+
+  .site-header__inline-menu .site-header__dropdown-menu.dropdown-panel {
+    display: block;
+    top: 100%;
+    left: 0;
+    transform: translateY(0);
+    width: 100%;
+    height: auto;
+    max-height: var(--nav-panel-height, 80vh);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background-color: var(--dropdown-panel-background, #f8f8f6);
+    border: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
+    border-top: 0;
+    box-shadow: 0 18px 40px -18px var(--color-box-shadow);
+    padding: 0;
+    scrollbar-color: hsla(var(--color-foreground-raw), 0.36) transparent;
+    scrollbar-width: thin;
+  }
+
+  .section--site-header.sticky.scrolling-up .site-header__inline-menu .site-header__dropdown-menu.dropdown-panel {
+    box-shadow:
+      inset 0 12px 16px -14px rgba(0, 0, 0, 0.22),
+      0 18px 40px -18px var(--color-box-shadow);
+  }
+
+  .body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent:hover .site-header__dropdown-menu.dropdown-panel,
+  .body--template-index .section--site-header:not(.scrolling-up) .site-header--transparent:focus-within .site-header__dropdown-menu.dropdown-panel {
+    box-shadow:
+      inset 0 12px 16px -14px rgba(0, 0, 0, 0.14),
+      0 18px 40px -18px var(--color-box-shadow);
+  }
+
+  .dropdown-panel__body {
+    display: grid;
+    gap: clamp(2rem, 4vw, 4rem);
+    grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
+    margin-inline: auto;
+    max-width: var(--content-max-width, 1400px);
+    padding: clamp(1.9rem, 2.6vw, 2.75rem) var(--space-viewport-sides);
+  }
+
+  .dropdown-panel--no-rail .dropdown-panel__body {
+    grid-template-columns: minmax(0, 1fr);
+    margin-inline: 0;
+    max-width: 22rem;
+  }
+
+  .dropdown-panel__nav-columns {
+    display: grid;
+    gap: 0 clamp(1.5rem, 3vw, 3rem);
+    grid-template-columns: repeat(var(--nav-column-count, 1), minmax(0, 1fr));
+  }
+
+  .dropdown-panel__group-title {
+    color: hsla(var(--color-foreground-raw), 0.52);
+    font-family: var(--font-accent-family);
+    font-size: 0.67rem;
+    font-weight: var(--font-accent-weight);
+    letter-spacing: 0.16em;
+    line-height: 1.2;
+    margin: 0 0 0.7rem;
+    text-transform: uppercase;
+  }
+
+  .dropdown-panel .site-header__dropdown-menu-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .dropdown-panel__nav-links a {
+    display: block;
+    font-size: clamp(0.95rem, 1.1vw, 1.05rem);
+    line-height: 1.25;
+    padding: 0.55rem 0;
+    transition: color 180ms ease;
+  }
+
+  .dropdown-panel .site-header__dropdown-menu-link:hover,
+  .dropdown-panel .site-header__dropdown-menu-link:focus-visible {
+    color: hsla(var(--color-foreground-raw), 0.64);
+  }
+
+  /* Merchandising rail: two restrained product slots, fixed image size so
+     swapping the pair on hover (assets/mega-menu-preview.js) never shifts
+     the layout. */
+  .dropdown-panel__rail {
+    min-width: 0;
+  }
+
+  .dropdown-panel__rail-products {
+    display: grid;
+    gap: 1.5rem 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0.9rem;
+  }
+
+  .dropdown-panel__rail-product {
+    color: inherit;
+    display: block;
+    text-decoration: none;
+  }
+
+  .dropdown-panel__rail-image {
+    background: #ffffff;
+    border: 1px solid #e8e8e4;
+    border-radius: 6px;
+    display: block;
+    margin: 0 0 0.6rem;
+    overflow: hidden;
+    position: relative;
+    aspect-ratio: 1;
+  }
+
+  .dropdown-panel__rail-image img {
+    box-sizing: border-box;
+    display: block;
+    height: 100%;
+    left: 0;
+    object-fit: contain;
+    padding: 8%;
+    position: absolute;
+    top: 0;
+    transition: transform 220ms ease;
+    width: 100%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .dropdown-panel__rail-product:hover .dropdown-panel__rail-image img {
+      transform: scale(1.03);
+    }
+  }
+
+  .dropdown-panel__rail-copy {
+    display: block;
+  }
+
+  .dropdown-panel__rail-brand {
+    color: hsla(var(--color-foreground-raw), 0.5);
+    display: block;
+    font-family: var(--font-accent-family);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.25rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .dropdown-panel__rail-title {
+    display: -webkit-box;
+    font-size: 0.88rem;
+    line-height: 1.3;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .dropdown-panel__rail-product:hover .dropdown-panel__rail-title,
+  .dropdown-panel__rail-product:focus-visible .dropdown-panel__rail-title {
+    color: hsla(var(--color-foreground-raw), 0.64);
+  }
+
+  .dropdown-panel__rail-price {
+    color: hsla(var(--color-foreground-raw), 0.62);
+    display: block;
+    font-size: 0.82rem;
+    margin-top: 0.2rem;
+  }
+
+  /* Brands panel specifics */
+  .dropdown-panel--brands .dropdown-panel__group-title {
+    margin-bottom: 1.4rem;
+  }
+
+  .dropdown-panel--brands .dropdown-panel__shop-all-link {
+    display: block;
+    margin-top: 1.6rem;
+  }
+
+  /* Alphabetized directory columns (top-to-bottom, then wrap) instead of a
+     ragged flex-wrap flow - reads as an organized list, not a tag cloud. */
+  .dropdown-panel .brand-menu__list {
+    columns: 4;
+    column-gap: 2rem;
+  }
+
+  .dropdown-panel .brand-menu__item {
+    break-inside: avoid;
+    padding: 0.3rem 0;
+  }
+
+  .dropdown-panel__shop-all-link {
+    color: inherit;
+    display: inline-block;
+    font-family: var(--font-accent-family);
+    font-size: 0.68rem;
+    font-weight: var(--font-accent-weight);
+    letter-spacing: 0.12em;
+    text-decoration: none;
+    text-transform: uppercase;
+  }
+
+  .dropdown-panel__shop-all-link:hover,
+  .dropdown-panel__shop-all-link:focus-visible {
+    opacity: 0.64;
+  }
+}
+
+@media screen and (min-width: 900px) and (max-width: 1099px) {
+  .dropdown-panel__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dropdown-panel__rail {
+    border-top: 1px solid hsla(var(--color-foreground-raw), 0.12);
+    margin-top: 2rem;
+    padding-top: 2rem;
+  }
+
+  .dropdown-panel__rail-products {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 40rem;
+  }
+}
+
 /* Optimum logo — black by default; over the transparent header (homepage,
    not scrolled/hovered) it swaps to the editor-set "transparent logo"
    image. Same display-toggling contract as the native heading-logo. */
