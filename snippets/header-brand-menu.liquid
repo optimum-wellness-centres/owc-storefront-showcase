@@ -1,18 +1,51 @@
 {% comment %}
-    Renders the header's "Brands" panel: every live brand, alphabetized with
-    product counts, as a flowing wrapped list (not columns/groups).
+    Renders the header's "Brands" panel, sharing the same .dropdown-panel
+    visual system as snippets/header-mega-menu.liquid: a single "All brands"
+    list (alphabetized, no product counts - noisy in primary nav), an
+    explicit "Shop all brands" link, and a static merchandising rail (brand
+    spotlight products don't have a cheap per-brand mapping without a fetch
+    per brand, so this uses one merchant-configured collection rather than a
+    live per-brand swap).
 
     Accepts:
-    - link: {Object} Top-level menu link (used only for shopify_attributes-free wrapper contract)
+    - link: {Object} Top-level menu link (required)
+    - brand_menu: {Block} brand_menu block - spotlight_collection (required)
 
     Usage:
-    {%- render 'header-brand-menu', link: link -%}
+    {%- render 'header-brand-menu', link: link, brand_menu: brand_menu_block -%}
 {% endcomment %}
 
-<div class="site-header__brand-menu block--brand-menu motion-reduce" data-animated-details-target>
-  <div class="site-header__brand-menu-container container--page">
-    <ul class="list--unstyled brand-menu__list" tabindex="-1">
-      {%- render 'brand-menu-links', link_class: 'brand-menu__link' -%}
-    </ul>
+{%- liquid
+  assign spotlight_collection = brand_menu.settings.spotlight_collection
+  assign has_rail = false
+  if spotlight_collection != blank and spotlight_collection.products.size > 0
+    assign has_rail = true
+  endif
+-%}
+
+<div class="site-header__dropdown-menu dropdown-panel motion-reduce dropdown-panel--brands{% unless has_rail %} dropdown-panel--no-rail{% endunless %}" data-animated-details-target>
+  <div class="dropdown-panel__body">
+    <div class="dropdown-panel__navigation" data-dropdown-scroll>
+      <section class="dropdown-panel__nav-group">
+        <p class="dropdown-panel__group-title">All Brands</p>
+        <ul class="list--unstyled brand-menu__list" tabindex="-1">
+          {%- render 'brand-menu-links', link_class: 'brand-menu__link' -%}
+        </ul>
+        <a href="{{ routes.all_products_collection_url }}" class="dropdown-panel__shop-all-link">
+          Shop All Brands
+        </a>
+      </section>
+    </div>
+
+    {%- if has_rail -%}
+      <div class="dropdown-panel__rail" data-mega-menu-rail>
+        <p class="dropdown-panel__group-title">Brand Spotlight</p>
+        <div class="dropdown-panel__rail-products">
+          {%- for product in spotlight_collection.products limit: 4 -%}
+            {%- render 'header-mega-menu-rail-product', product: product, collection: spotlight_collection, slot: forloop.index -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
   </div>
 </div>
