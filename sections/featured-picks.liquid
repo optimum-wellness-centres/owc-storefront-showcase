@@ -1,0 +1,330 @@
+{% comment %}
+  A small, curated product feed driven by a single merchant-selected
+  collection (e.g. "trending", "new arrivals", a hand-picked "our picks"
+  collection) - not a manual block list, so keeping it current is just a
+  matter of managing that one collection. Reuses snippets/product-card.liquid
+  for the actual product content (image, price, swatches, quick add, badges)
+  so behavior stays identical to every other product grid on the site; only
+  the surrounding card shell and section header are bespoke.
+{% endcomment %}
+
+{%- liquid
+  assign products_to_show = section.settings.collection.products_count | at_most: section.settings.product_count
+  assign columns_desktop_integer = section.settings.columns_desktop | plus: 0
+  assign enable_quick_add = section.settings.enable_quick_add
+
+  unless settings.product_quick_add_enabled
+    assign enable_quick_add = false
+  endunless
+
+  case section.settings.image_ratio
+    when 'square'
+      assign product_image_ratio = 1
+      assign product_image_fallback = '100%'
+    when 'portrait'
+      assign product_image_ratio = 0.83
+      assign product_image_fallback = '120.48%'
+  endcase
+
+  case columns_desktop_integer
+    when 2
+      assign image_sizes = '(min-width: 900px) 45vw, 50vw'
+    when 3
+      assign image_sizes = '(min-width: 900px) 30vw, 50vw'
+    else
+      assign image_sizes = '(min-width: 900px) 22vw, 50vw'
+  endcase
+-%}
+
+<section
+  class="featured-picks color--bg-{{ section.settings.color_scheme }}"
+  style="
+    --featured-picks-content-width: {{ section.settings.content_width }}px;
+    --featured-picks-padding-top: {{ section.settings.padding_top }}px;
+    --featured-picks-padding-bottom: {{ section.settings.padding_bottom }}px;
+    {% if product_image_ratio %}--product-image-aspect-ratio: {{ product_image_ratio }};{% endif %}
+    {% if product_image_fallback %}--product-image-aspect-ratio-fallback-padding-top: {{ product_image_fallback }};{% endif %}
+  "
+>
+  <div class="featured-picks__inner">
+    {%- if section.settings.eyebrow != blank or section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="featured-picks__header">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="featured-picks__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+        {%- if section.settings.heading != blank -%}
+          <h2 class="featured-picks__heading">{{ section.settings.heading | escape }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="featured-picks__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.collection != blank -%}
+      {%- liquid
+        assign section_link = section.settings.cta_url
+        if section_link == blank
+          assign section_link = section.settings.collection.url
+        endif
+      -%}
+
+      {%- if section.settings.cta_label != blank and section_link != blank -%}
+        <div class="featured-picks__cta-wrap">
+          <a href="{{ section_link }}" class="featured-picks__cta">
+            {{ section.settings.cta_label | escape }}
+          </a>
+        </div>
+      {%- endif -%}
+
+      <slider-component class="featured-picks__slider" data-slide-spacing-left="40">
+        <ul
+          id="Slider-{{ section.id }}"
+          class="featured-picks__grid cards cards--with-products cards--{{ section.settings.columns_mobile }}-across-mobile cards--{{ section.settings.columns_desktop }}-across cards--slider-desktop cards--slider-mobile"
+          aria-label="{{ section.settings.heading | default: 'Featured products' | escape }}"
+        >
+          {%- for product in section.settings.collection.products limit: products_to_show -%}
+            <li id="Slide-{{ section.id }}-{{ forloop.index }}" class="cards__card-container featured-picks-card">
+              {%- render 'product-card',
+                enable_quick_add: enable_quick_add,
+                first_section: section.settings.first_section,
+                image_sizes: image_sizes,
+                location: 'featured-picks',
+                name_font_size: section.settings.product_title_size,
+                product_card_product: product,
+                section_id: section.id,
+                show_price: true,
+                show_product_subtitle: section.settings.show_product_subtitle,
+                show_swatches: section.settings.show_swatches,
+                show_vendor: section.settings.show_vendor
+              -%}
+            </li>
+          {%- endfor -%}
+          <li id="Slide-{{ section.id }}-spacer" class="cards__card-container cards__card-container--spacer"></li>
+        </ul>
+
+        <div class="cards__slider-buttons no-js-hidden">
+          <button
+            type="button"
+            class="button--slider button--next"
+            name="next"
+            aria-label="{{ 'slider.next_slide' | t }}"
+            aria-controls="Slider-{{ section.id }}"
+          >
+            {%- render 'icons', icon: 'caret' -%}
+          </button>
+          <button
+            type="button"
+            class="button--slider button--prev"
+            name="previous"
+            aria-label="{{ 'slider.previous_slide' | t }}"
+            aria-controls="Slider-{{ section.id }}"
+          >
+            {%- render 'icons', icon: 'caret' -%}
+          </button>
+        </div>
+      </slider-component>
+    {%- endif -%}
+  </div>
+</section>
+
+{{ 'featured-picks.css' | asset_url | stylesheet_tag }}
+
+{% schema %}
+{
+  "name": "Featured",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "first_section",
+      "label": "Load product images eagerly",
+      "info": "Enable only when this is the first visible section.",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Product source"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "min": 3,
+      "max": 12,
+      "step": 1,
+      "label": "Maximum products",
+      "default": 8
+    },
+    {
+      "type": "header",
+      "content": "Header"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Featured"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What we’re recommending"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>A rotating selection of standout products chosen by our team, from trusted favourites to new discoveries worth knowing about.</p>"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Link label",
+      "info": "Leave blank to hide."
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Link",
+      "info": "Leave blank to use the selected collection URL."
+    },
+    {
+      "type": "header",
+      "content": "Layout"
+    },
+    {
+      "type": "range",
+      "id": "content_width",
+      "min": 960,
+      "max": 1400,
+      "step": 40,
+      "unit": "px",
+      "label": "Content width",
+      "default": 1400
+    },
+    {
+      "type": "select",
+      "id": "columns_desktop",
+      "label": "Desktop columns",
+      "options": [
+        { "value": "2", "label": "2" },
+        { "value": "3", "label": "3" },
+        { "value": "4", "label": "4" }
+      ],
+      "default": "4"
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Mobile columns",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Product image ratio",
+      "options": [
+        { "value": "theme", "label": "Theme default" },
+        { "value": "square", "label": "Square" },
+        { "value": "portrait", "label": "Portrait" }
+      ],
+      "default": "portrait"
+    },
+    {
+      "type": "header",
+      "content": "Product cards"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_quick_add",
+      "label": "Enable quick add",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show brand",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_subtitle",
+      "label": "Show product subtitle",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_swatches",
+      "label": "Show variant swatches",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "product_title_size",
+      "label": "Product title size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "medium"
+    },
+    {
+      "type": "header",
+      "content": "Color and spacing"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "default", "label": "Default" },
+        { "value": "inverse", "label": "Inverse" },
+        { "value": "primary", "label": "Accent 1" },
+        { "value": "secondary", "label": "Accent 2" },
+        { "value": "tertiary", "label": "Accent 3" },
+        { "value": "quaternary", "label": "Accent 4" },
+        { "value": "quinary", "label": "Accent 5" },
+        { "value": "senary", "label": "Accent 6" }
+      ],
+      "default": "quinary"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 52
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 120,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 52
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured"
+    }
+  ]
+}
+{% endschema %}
