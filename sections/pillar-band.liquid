@@ -37,7 +37,7 @@
             <span class="pillar-band__desc">{{ block.settings.description }}</span>
           {%- endif -%}
           {%- if block.settings.link_label != blank -%}
-            <span class="pillar-band__link">{{ block.settings.link_label }}<span class="pillar-band__link-arrow" aria-hidden="true"> &rarr;</span></span>
+            <span class="pillar-band__link">{{ block.settings.link_label }}</span>
           {%- endif -%}
         </a>
       {%- endfor -%}
@@ -153,22 +153,23 @@
 }
 
 .pillar-band__link {
-  margin-top: 1.2rem;
+  background-color: transparent;
+  border: var(--border-size--thin, 1px) solid #14161c;
+  border-radius: var(--border-radius-pill);
+  color: #14161c;
+  display: inline-block;
   font-size: 0.76rem;
   font-weight: 600;
   letter-spacing: 0.1em;
+  margin-top: 1.2rem;
+  padding: 0.65rem 1.3rem;
   text-transform: uppercase;
-  color: #14161c;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.pillar-band__link-arrow {
-  display: inline-block;
-  transform: translateX(0);
-  transition: transform 0.25s ease;
-}
-
-.pillar-band__pillar:hover .pillar-band__link-arrow {
-  transform: translateX(4px);
+.pillar-band__pillar:hover .pillar-band__link {
+  background-color: rgba(20, 22, 28, 0.06);
+  border-color: rgba(20, 22, 28, 0.6);
 }
 
 @media screen and (max-width: 899px) {

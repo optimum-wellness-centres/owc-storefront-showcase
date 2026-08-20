@@ -3,26 +3,41 @@
   if section.settings.layout == 'content-first'
     assign image_first = false
   endif
+
 -%}
 
 {%- if section.settings.display_style == 'card' -%}
 {%- comment -%}
-  Card style: a single rounded image tile — title overlaid top-left, pill
-  CTA bottom-right, whole card clickable. Size via the card width/height
-  settings. The split style below carries the stats/ingredients detail.
+  Banner style: a single full-width image with the primary content overlaid
+  in the image's negative space. The split style below carries the detailed
+  stats and ingredients treatment.
 {%- endcomment -%}
 <section class="relief-feature relief-feature--{{ section.id }} relief-card-section">
     <a
       {% if section.settings.button_url != blank %}href="{{ section.settings.button_url }}"{% endif %}
       class="relief-card"
     >
-      {%- if section.settings.product_image != blank -%}
+      {%- if section.settings.banner_file_name != blank -%}
         <img
-          src="{{ section.settings.product_image | image_url: width: 2000 }}"
+          src="{{ section.settings.banner_file_name | file_url }}"
+          sizes="100vw"
+          alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
+          loading="lazy"
+          width="4200"
+          height="1680"
+          class="relief-card__image"
+        >
+      {%- elsif section.settings.product_image != blank -%}
+        <img
+          src="{{ section.settings.product_image | image_url: width: 4200 }}"
           srcset="{{ section.settings.product_image | image_url: width: 1000 }} 1000w,
-                  {{ section.settings.product_image | image_url: width: 1400 }} 1400w,
-                  {{ section.settings.product_image | image_url: width: 2000 }} 2000w"
-          sizes="(min-width: 900px) 55vw, 100vw"
+                  {{ section.settings.product_image | image_url: width: 1600 }} 1600w,
+                  {{ section.settings.product_image | image_url: width: 2048 }} 2048w,
+                  {{ section.settings.product_image | image_url: width: 2560 }} 2560w,
+                  {{ section.settings.product_image | image_url: width: 3200 }} 3200w,
+                  {{ section.settings.product_image | image_url: width: 3840 }} 3840w,
+                  {{ section.settings.product_image | image_url: width: 4200 }} 4200w"
+          sizes="100vw"
           alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
           loading="lazy"
           width="{{ section.settings.product_image.width }}"
@@ -33,10 +48,44 @@
       {%- if section.settings.card_overlay_opacity > 0 -%}
         <span class="relief-card__overlay" style="opacity: {{ section.settings.card_overlay_opacity | times: 0.01 }};"></span>
       {%- endif -%}
-      <span class="relief-card__title">{{ section.settings.heading }}</span>
-      {%- if section.settings.button_label != blank -%}
-        <span class="relief-card__cta">{{ section.settings.button_label }}</span>
-      {%- endif -%}
+      <span class="relief-card__content">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="relief-card__eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <span class="relief-card__title">{{ section.settings.heading }}</span>
+        {%- if section.settings.description != blank -%}
+          <span class="relief-card__description">{{ section.settings.description }}</span>
+        {%- endif -%}
+        <span class="relief-card__stats">
+          {%- if section.settings.stat_1_value != blank -%}
+            <span class="relief-card__stat">
+              <span class="relief-card__stat-value">{{ section.settings.stat_1_value }}</span>
+              <span class="relief-card__stat-label">{{ section.settings.stat_1_label }}</span>
+            </span>
+          {%- endif -%}
+          {%- if section.settings.stat_2_value != blank -%}
+            <span class="relief-card__stat">
+              <span class="relief-card__stat-value">{{ section.settings.stat_2_value }}</span>
+              <span class="relief-card__stat-label">{{ section.settings.stat_2_label }}</span>
+            </span>
+          {%- endif -%}
+          {%- if section.settings.stat_3_value != blank -%}
+            <span class="relief-card__stat">
+              <span class="relief-card__stat-value">{{ section.settings.stat_3_value }}</span>
+              <span class="relief-card__stat-label">{{ section.settings.stat_3_label }}</span>
+            </span>
+          {%- endif -%}
+        </span>
+        {%- if section.settings.ingredients != blank -%}
+          <span class="relief-card__ingredients">
+            <span class="relief-card__ingredients-label">Additional Ingredients</span>
+            <span class="relief-card__ingredients-list">{{ section.settings.ingredients }}</span>
+          </span>
+        {%- endif -%}
+        {%- if section.settings.button_label != blank -%}
+          <span class="relief-card__cta">{{ section.settings.button_label }}</span>
+        {%- endif -%}
+      </span>
     </a>
 
 </section>
@@ -44,26 +93,29 @@
 {% style %}
   @media screen and (min-width: 900px) {
     .relief-feature--{{ section.id }} .relief-card {
-      max-width: calc(var(--content-max-width, 1400px) * {{ section.settings.card_width | default: 100 }} / 100);
-      /* Height as a % of width — 50% = the wide 2:1 card, 100% = square */
-      aspect-ratio: 100 / {{ section.settings.card_height | default: 50 }};
+      max-width: calc(var(--viewport-width, 100vw) * {{ section.settings.card_width | default: 100 }} / 100);
+      /* Preserve the selected banner's native proportions without cropping. */
+      aspect-ratio: {{ section.settings.product_image.aspect_ratio | default: 2.5 }};
     }
   }
 {% endstyle %}
 
 <style>
 .relief-card-section {
-  padding: 1.5rem 0;
+  padding: 0;
 }
 
 .relief-card {
   position: relative;
   display: block;
   margin: 0 auto;
-  border-radius: 20px;
+  border-radius: 0;
+  max-width: none;
   overflow: hidden;
   background: #efece6;
   text-decoration: none;
+  width: 100%;
+  z-index: 1;
   /* max-width and aspect-ratio come from the section's size settings */
 }
 
@@ -71,12 +123,8 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
-  transition: transform 0.6s ease;
-}
-
-.relief-card:hover .relief-card__image {
-  transform: scale(1.03);
 }
 
 .relief-card__overlay {
@@ -86,56 +134,163 @@
   pointer-events: none;
 }
 
-.relief-card__title {
+.relief-card__content {
   position: absolute;
-  top: 2.2rem;
-  left: 2.6rem;
+  right: clamp(4rem, 12vw, 15rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: min(40%, 34rem);
+}
+
+.relief-card__eyebrow {
+  color: #5c5c5c;
+  display: block;
+  font-family: var(--font-accent-family);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+}
+
+.relief-card__title {
+  color: #111111;
+  display: block;
   font-family: var(--font-heading-family);
   font-style: var(--font-heading-style);
   font-weight: var(--font-heading-weight);
-  font-size: clamp(1.7rem, 2.6vw, 2.4rem);
-  letter-spacing: -0.015em;
-  line-height: 1.1;
-  color: #ffffff;
+  font-size: clamp(2.2rem, 4vw, 4.25rem);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.relief-card__description {
+  color: #505050;
+  display: block;
+  font-size: clamp(0.95rem, 1.25vw, 1.1rem);
+  line-height: 1.65;
+  margin-top: 1.25rem;
+}
+
+.relief-card__stats {
+  border-left: 1px solid rgba(17, 17, 17, 0.16);
+  border-top: 1px solid rgba(17, 17, 17, 0.16);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin-top: 1.75rem;
+}
+
+.relief-card__stat {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+  border-right: 1px solid rgba(17, 17, 17, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 0.8rem;
+}
+
+.relief-card__stat-value {
+  color: #111111;
+  font-size: clamp(1.35rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.relief-card__stat-label {
+  color: #686868;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.relief-card__ingredients {
+  border-bottom: 1px solid rgba(17, 17, 17, 0.16);
+  border-top: 1px solid rgba(17, 17, 17, 0.16);
+  display: block;
+  margin-top: 1.5rem;
+  padding: 0.9rem 0;
+}
+
+.relief-card__ingredients-label {
+  color: #787878;
+  display: block;
+  font-size: 0.65rem;
+  letter-spacing: 0.13em;
+  margin-bottom: 0.3rem;
+  text-transform: uppercase;
+}
+
+.relief-card__ingredients-list {
+  color: #444444;
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.5;
 }
 
 .relief-card__cta {
-  position: absolute;
-  right: 2rem;
-  bottom: 2rem;
-  background: #ffffff;
-  color: #14161c;
+  background: #000000;
+  color: #ffffff;
+  display: inline-block;
   border-radius: 999px;
+  margin-top: 1.5rem;
   padding: 0.7rem 1.7rem;
   font-size: 0.92rem;
   font-weight: 400;
-  transition: transform 0.25s ease;
+  transition: background 0.2s ease, transform 0.25s ease;
 }
 
 .relief-card:hover .relief-card__cta {
+  background: #1a1a1a;
   transform: translateY(-2px);
 }
 
 @media screen and (max-width: 899px) {
   .relief-card-section {
-    padding: 1rem 0;
+    padding: 0;
   }
 
   .relief-card {
-    margin: 0 1rem;
+    margin: 0;
     aspect-ratio: 4 / 5;
-    border-radius: 14px;
+    border-radius: 0;
+  }
+
+  .relief-card__image {
+    object-position: 30% center;
+  }
+
+  .relief-card__content {
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 12px;
+    bottom: 1.25rem;
+    left: 1.25rem;
+    padding: 1.25rem;
+    right: 1.25rem;
+    top: auto;
+    transform: none;
+    width: auto;
+  }
+
+  .relief-card__eyebrow {
+    margin-bottom: 0.65rem;
   }
 
   .relief-card__title {
-    top: 1.4rem;
-    left: 1.5rem;
-    font-size: 1.5rem;
+    font-size: 2rem;
+  }
+
+  .relief-card__description {
+    display: none;
+  }
+
+  .relief-card__stats,
+  .relief-card__ingredients {
+    display: none;
   }
 
   .relief-card__cta {
-    right: 1.2rem;
-    bottom: 1.2rem;
+    margin-top: 1rem;
   }
 
 }
@@ -148,16 +303,23 @@
     <div class="relief-feature__image-panel{% if section.settings.image_fill %} relief-feature__image-panel--fill{% endif %}">
       <div class="relief-feature__image-frame">
         {%- if section.settings.product_image != blank -%}
+          {%- comment -%}
+            The image fills a rounded editorial frame. Generous source widths
+            keep wide images sharp when object-fit cover scales from height.
+          {%- endcomment -%}
           <img
-            src="{{ section.settings.product_image | image_url: width: 900 }}"
-            srcset="{{ section.settings.product_image | image_url: width: 500 }} 500w,
-                    {{ section.settings.product_image | image_url: width: 900 }} 900w,
+            src="{{ section.settings.product_image | image_url: width: 1400 }}"
+            srcset="{{ section.settings.product_image | image_url: width: 900 }} 900w,
                     {{ section.settings.product_image | image_url: width: 1400 }} 1400w,
                     {{ section.settings.product_image | image_url: width: 1800 }} 1800w,
-                    {{ section.settings.product_image | image_url: width: 2600 }} 2600w"
-            sizes="(min-width: 900px) 50vw, 100vw"
+                    {{ section.settings.product_image | image_url: width: 2200 }} 2200w,
+                    {{ section.settings.product_image | image_url: width: 2600 }} 2600w,
+                    {{ section.settings.product_image | image_url: width: 3200 }} 3200w"
+            sizes="{% if section.settings.image_fill %}(min-width: 900px) 1400px, 100vw{% else %}(min-width: 900px) 50vw, 100vw{% endif %}"
             alt="{{ section.settings.product_image.alt | default: section.settings.heading | escape }}"
             loading="lazy"
+            width="{{ section.settings.product_image.width }}"
+            height="{{ section.settings.product_image.height }}"
             class="relief-feature__image"
           >
         {%- else -%}
@@ -249,10 +411,50 @@
   overflow: hidden;
 }
 
+/* Same soft grey/white gradient treatment as the collection banner
+   (sections/main-collection-banner.liquid, .collection-header-shell) -
+   applied once across the whole section (not duplicated per-panel: the
+   image panel and content panel are different shapes, and each scaling
+   its own independent copy of the same gradient made the two halves - and
+   this section vs. the collection banner - all read differently). The
+   image panel is made transparent below so this one backdrop shows
+   through both halves continuously. */
+.relief-feature {
+  background-image:
+    radial-gradient(55% 135% at 18% 34%, hsla(0, 0%, 100%, 0.48) 0%, hsla(0, 0%, 100%, 0) 68%),
+    radial-gradient(42% 105% at 75% 95%, hsla(0, 0%, 100%, 0.36) 0%, hsla(0, 0%, 100%, 0) 70%),
+    radial-gradient(48% 120% at 105% 0%, hsla(0, 0%, 57%, 0.12) 0%, hsla(0, 0%, 57%, 0) 72%),
+    url("{{ 'grey-white-grain-gradient.webp' | asset_url }}");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+}
+
+/* A separate, uniform digital-grain layer keeps the base gradient smooth. */
+.relief-feature::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cfilter id='grain' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78 0.92' numOctaves='2' seed='19' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 140px 140px;
+  content: "";
+  inset: 0;
+  mix-blend-mode: multiply;
+  opacity: 0.08;
+  pointer-events: none;
+  position: absolute;
+  z-index: 0;
+}
+
+.relief-feature .relief-feature__image-panel {
+  background-color: transparent;
+}
+
 .relief-feature__grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
   min-height: 580px;
+  position: relative;
+  z-index: 1;
 }
 
 .relief-feature__grid--reversed .relief-feature__image-panel {
@@ -270,12 +472,8 @@
   padding: 5rem 4rem;
 }
 
-/* Not truly edge-to-edge: a generous inset + large radius floats the photo
-   as a rounded card inside the panel instead of a flush half.
-   Left inset larger than right to nudge the card toward the content panel. */
+/* Float the editorial photo inside the image half. */
 .relief-feature__image-panel--fill {
-  /* Outer inset rides the shared content line so the card's edge aligns
-     with the capped sections above/below */
   padding: 4rem 3rem 4rem var(--content-inset, 5rem);
   align-items: stretch;
   justify-content: stretch;
@@ -293,11 +491,10 @@
   display: block;
 }
 
-/* The frame is the fixed rounded card; the photo zooms INSIDE it on hover
-   (overflow hidden clips the scaled image), so the card itself never grows. */
+/* The frame stays fixed while the photo zooms inside it. */
 .relief-feature__image-panel--fill .relief-feature__image-frame {
-  width: 100%;
   border-radius: 24px;
+  width: 100%;
   overflow: hidden;
 }
 
@@ -324,7 +521,6 @@
   display: flex;
   align-items: center;
   padding: 5rem var(--content-inset, 5.5rem) 5rem 5.5rem;
-  background: #fff;
 }
 
 .relief-feature__grid--reversed .relief-feature__content-panel {
@@ -341,7 +537,7 @@
   font-size: 0.72rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #6c6c6c;
+  color: #5c5c5c;
   margin: 0 0 1rem;
   font-weight: 600;
   display: block;
@@ -406,7 +602,7 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  color: #999;
+  color: #737373;
 }
 
 /* Ingredients */
@@ -421,7 +617,7 @@
   font-size: 0.68rem;
   text-transform: uppercase;
   letter-spacing: 0.13em;
-  color: #bbb;
+  color: #8a8a8a;
   margin: 0 0 0.35rem;
 }
 
@@ -435,7 +631,7 @@
 /* CTA */
 .relief-feature__cta {
   display: inline-block;
-  background: #232631;
+  background: #000000;
   color: #fff;
   text-align: center;
   padding: 0.7rem 2.1rem;
@@ -448,7 +644,7 @@
 }
 
 .relief-feature__cta:hover {
-  background: #000000;
+  background: #1a1a1a;
   color: #ffffff;
 }
 
@@ -523,7 +719,7 @@
       "label": "Display style",
       "options": [
         { "value": "split", "label": "Split (image + content panel)" },
-        { "value": "card", "label": "Image card (title + button overlaid)" }
+        { "value": "card", "label": "Image banner (content overlaid)" }
       ],
       "default": "split"
     },
@@ -541,8 +737,8 @@
     {
       "type": "range",
       "id": "card_width",
-      "label": "Card width",
-      "info": "Card style only — percentage of the page content line.",
+      "label": "Banner width",
+      "info": "Banner style only — percentage of the viewport width.",
       "min": 50,
       "max": 100,
       "step": 5,
@@ -559,6 +755,12 @@
       "step": 5,
       "unit": "%",
       "default": 50
+    },
+    {
+      "type": "text",
+      "id": "banner_file_name",
+      "label": "Original banner file name",
+      "info": "Banner style only. Enter the exact Shopify Files name to serve the original upload without resized CDN variants."
     },
     {
       "type": "select",

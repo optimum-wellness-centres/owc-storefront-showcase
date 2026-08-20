@@ -1,0 +1,116 @@
+.featured-picks {
+  padding-top: var(--featured-picks-padding-top);
+  padding-bottom: var(--featured-picks-padding-bottom);
+}
+
+.featured-picks__inner {
+  margin-inline: auto;
+  max-width: calc(var(--featured-picks-content-width) + (var(--space-viewport-sides) * 2));
+  padding-inline: var(--space-viewport-sides);
+}
+
+.featured-picks__header {
+  margin: 0 auto 1.85rem;
+  max-width: 44rem;
+  text-align: center;
+}
+
+.featured-picks__eyebrow {
+  font-family: var(--font-accent-family);
+  font-size: 0.72rem;
+  font-weight: var(--font-accent-weight);
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  opacity: 0.58;
+  text-transform: uppercase;
+}
+
+.featured-picks__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  letter-spacing: -0.02em;
+  line-height: 1.08;
+  margin: 0;
+}
+
+.featured-picks__text {
+  margin: 0.9rem auto 0;
+  max-width: 38rem;
+  opacity: 0.68;
+}
+
+/*
+ * The shared .cards--slider-desktop/.cards--slider-mobile rules (see
+ * assets/styles-component-cards.css) size the scroll track to
+ * var(--viewport-width, 100vw), but that alone only stretches the track
+ * to the right - nested inside this section's centered, padded
+ * .featured-picks__inner, the track's left edge stays wherever that
+ * padding put it, so the extra width only ever appears on the right.
+ * Net effect: the scrollable area is exactly as much too narrow on the
+ * right as the left inset is wide, so the last card can never fully
+ * reach the visible edge no matter how far you scroll. Breaking the
+ * slider out to true full-bleed (both edges reset to the real viewport)
+ * fixes that.
+ */
+.featured-picks__slider {
+  margin-inline: calc(50% - 50vw);
+  width: 100vw;
+}
+
+/* No card shell here - the product-card's own image border (see
+   .product-card .image-container--product in
+   styles-component-product-card.css) is the only framing device, title
+   and price sit directly on the section background like every other
+   product grid on the site. */
+
+/* Smaller, denser tiles than the shared 4-across slider default so more
+   of the carousel is visible at a glance. */
+@media screen and (min-width: 900px) {
+  .featured-picks .cards__card-container.featured-picks-card {
+    width: 296px;
+  }
+}
+
+.featured-picks .cards--with-products .cards__card-container.featured-picks-card {
+  padding-bottom: 0.75rem;
+  padding-top: 0.75rem;
+}
+
+.featured-picks .product-card__info {
+  margin-top: 1rem;
+}
+
+.featured-picks__cta-wrap {
+  margin: 0 auto 2rem;
+  text-align: center;
+}
+
+.featured-picks__cta {
+  align-items: center;
+  background-color: transparent;
+  border: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.2);
+  border-radius: var(--border-radius-pill);
+  color: var(--color-foreground);
+  display: inline-flex;
+  font-family: var(--font-accent-family);
+  font-size: 0.85rem;
+  font-weight: var(--font-accent-weight);
+  padding: 0.85rem 1.6rem;
+  text-decoration: none;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.featured-picks__cta:hover {
+  background-color: hsla(var(--color-foreground-raw), 0.04);
+  border-color: hsla(var(--color-foreground-raw), 0.35);
+}
+
+@media screen and (max-width: 899px) {
+  .featured-picks {
+    padding-top: calc(var(--featured-picks-padding-top) * 0.75);
+    padding-bottom: calc(var(--featured-picks-padding-bottom) * 0.75);
+  }
+}
