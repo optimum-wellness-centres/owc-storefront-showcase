@@ -126,8 +126,15 @@
   transform: scale(1.035);
 }
 
+/* Explicit color, not "inherit": the card (<a>) itself is matched by the
+   sitewide `a:hover` rule (styles-base.css), which sets its color to
+   --color-link and transitions it back on mouseout. --color-link isn't
+   tuned for this section's inverted (dark) scheme, so an inheriting child
+   would visibly dip through that transition on every hover exit. Setting
+   the label's own color directly makes it immune to the card's color
+   changes entirely, hover or not. */
 .cat-carousel__label {
-  color: inherit;
+  color: var(--cc-text, #14161c);
   display: inline-block;
   font-family: var(--font-heading-family);
   font-size: 1.02rem;
@@ -136,20 +143,6 @@
   letter-spacing: -0.01em;
   line-height: 1.25;
   margin: 0.9rem 0 0;
-}
-
-.cat-carousel__label::after {
-  content: ' \2192';
-  display: inline-block;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.cat-carousel__card:hover .cat-carousel__label::after,
-.cat-carousel__card:focus-visible .cat-carousel__label::after {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .cat-carousel__footer {
