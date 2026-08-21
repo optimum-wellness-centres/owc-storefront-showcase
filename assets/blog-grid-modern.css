@@ -86,11 +86,6 @@
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.5s ease;
-}
-
-.blog-grid-modern__card:hover .blog-grid-modern__image {
-  transform: scale(1.04);
 }
 
 .blog-grid-modern__meta {
@@ -110,21 +105,8 @@
   line-height: 1.25;
   letter-spacing: -0.01em;
   margin: 0 0 0.6rem;
-  color: inherit;
+  color: var(--bgm-text, #111111);
   display: inline-block;
-}
-
-.blog-grid-modern__title::after {
-  content: ' \2192';
-  display: inline-block;
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.25s ease, transform 0.25s ease;
-}
-
-.blog-grid-modern__card:hover .blog-grid-modern__title::after {
-  opacity: 1;
-  transform: translateX(0);
 }
 
 .blog-grid-modern__excerpt {
