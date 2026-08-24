@@ -1,0 +1,162 @@
+.product-recommendations {
+  display: block;
+}
+
+.product-recommendations__surface {
+  --product-image-aspect-ratio: 1;
+  --product-image-aspect-ratio-fallback-padding-top: 100%;
+
+  background: #f7f7f5;
+  border-bottom: 1px solid hsla(var(--color-foreground-raw), 0.08);
+  border-top: 1px solid hsla(var(--color-foreground-raw), 0.08);
+  padding-block: var(--recommendations-padding-top) var(--recommendations-padding-bottom);
+}
+
+.product-recommendations__inner {
+  margin-inline: auto;
+  max-width: var(--page-width);
+  padding-inline: var(--space-viewport-sides);
+}
+
+.product-recommendations__header {
+  align-items: end;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: minmax(0, 1fr) minmax(18rem, 29rem);
+  margin-bottom: clamp(2rem, 3vw, 3rem);
+}
+
+.product-recommendations__eyebrow {
+  color: hsla(var(--color-foreground-raw), 0.58);
+  font-family: var(--font-accent-family);
+  font-size: 0.68rem;
+  font-weight: var(--font-accent-weight);
+  letter-spacing: 0.16em;
+  line-height: 1.2;
+  margin: 0 0 0.8rem;
+  text-transform: uppercase;
+}
+
+.product-recommendations__heading {
+  font-family: var(--font-heading-family);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.025em;
+  line-height: 1.06;
+  margin: 0;
+}
+
+.product-recommendations__subheading {
+  color: hsla(var(--color-foreground-raw), 0.62);
+  font-size: 0.96rem;
+  line-height: 1.6;
+  margin: 0;
+}
+
+.product-recommendations__grid {
+  display: grid;
+  gap: clamp(1rem, 1.6vw, 1.75rem);
+  grid-template-columns: repeat(var(--recommendations-columns), minmax(0, 1fr));
+  margin: 0;
+  padding: 0;
+}
+
+.product-recommendations__item {
+  min-width: 0;
+}
+
+.product-recommendations .product-card {
+  transition: transform 220ms ease;
+}
+
+.product-recommendations .product-card .image-container--product {
+  aspect-ratio: 1;
+  background: #ffffff;
+  border-color: hsla(var(--color-foreground-raw), 0.11);
+  border-radius: 10px;
+  padding-top: 0;
+}
+
+.product-recommendations .product-card__info {
+  margin-top: 1rem;
+}
+
+.product-recommendations .product-card__brand {
+  margin-bottom: 0.4rem;
+}
+
+.product-recommendations .product-card__title {
+  font-size: clamp(1rem, 1.15vw, 1.12rem);
+  letter-spacing: -0.015em;
+}
+
+.product-recommendations .product-card__button {
+  --button-background-color: #111111;
+  --button-background-color-raw: 0, 0%, 7%;
+  --button-foreground-color: #ffffff;
+  --button-foreground-color-raw: 0, 0%, 100%;
+
+  border-color: #111111;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-recommendations .product-card:hover {
+    transform: translateY(-3px);
+  }
+
+  .product-recommendations .product-card:hover .image-container--product {
+    border-color: hsla(var(--color-foreground-raw), 0.22);
+  }
+}
+
+@media screen and (max-width: 899px) {
+  .product-recommendations__header {
+    align-items: start;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+    margin-bottom: 2rem;
+    max-width: 34rem;
+  }
+
+  .product-recommendations__subheading {
+    font-size: 0.9rem;
+  }
+
+  .product-recommendations__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 599px) {
+  .product-recommendations__surface {
+    padding-block: calc(var(--recommendations-padding-top) * 0.8) calc(var(--recommendations-padding-bottom) * 0.8);
+  }
+
+  .product-recommendations__grid {
+    gap: 1rem;
+    grid-auto-columns: minmax(15rem, 78vw);
+    grid-auto-flow: column;
+    grid-template-columns: none;
+    margin-right: calc(var(--space-viewport-sides) * -1);
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    padding-right: var(--space-viewport-sides);
+    scroll-padding-left: var(--space-viewport-sides);
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .product-recommendations__grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .product-recommendations__item {
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-recommendations .product-card {
+    transition: none;
+  }
+}
