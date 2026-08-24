@@ -1,0 +1,154 @@
+{% comment %}
+  Compact collection navigation sourced from existing Shopify menu branches.
+
+  Each configured top-level item's collection links are flattened into one
+  horizontal strip. Broad pillar collections and nested category collections
+  are both included; repeated URLs are rendered only once.
+
+  Accepts:
+  - all_products_collection: {Collection}
+  - all_products_label: {String}
+  - current_collection: {Collection}
+  - label: {String}
+  - menu: {Linklist}
+  - root_labels: {String} Comma-separated top-level menu titles
+{% endcomment %}
+
+{%- liquid
+  assign configured_roots = root_labels | split: ','
+  assign rendered_urls = '|'
+
+  if all_products_collection != blank
+    assign rendered_urls = rendered_urls | append: all_products_collection.url | append: '|'
+  endif
+-%}
+
+{%- capture category_links -%}
+  {%- if all_products_collection != blank -%}
+    {%- assign all_products_active = false -%}
+    {%- if all_products_collection.handle == current_collection.handle -%}
+      {%- assign all_products_active = true -%}
+    {%- endif -%}
+    <li class="collection-category-strip__item">
+      <a
+        class="collection-category-strip__link{% if all_products_active %} is-active{% endif %}"
+        href="{{ all_products_collection.url }}"
+        {% if all_products_active %}aria-current="page"{% endif %}
+      >
+        {{ all_products_label | default: all_products_collection.title | escape }}
+      </a>
+    </li>
+  {%- endif -%}
+
+  {%- for configured_root in configured_roots -%}
+    {%- assign configured_root_handle = configured_root | strip | handleize -%}
+
+    {%- for root_link in menu.links -%}
+      {%- assign root_link_handle = root_link.title | handleize -%}
+      {%- if root_link_handle == configured_root_handle -%}
+        {%- assign root_token = '|' | append: root_link.url | append: '|' -%}
+        {%- unless root_link.url == blank or root_link.url == '#' or rendered_urls contains root_token -%}
+          {%- assign root_active = false -%}
+          {%- if root_link.type == 'collection_link' and root_link.object.handle == current_collection.handle -%}
+            {%- assign root_active = true -%}
+          {%- elsif root_link.current -%}
+            {%- assign root_active = true -%}
+          {%- endif -%}
+          <li class="collection-category-strip__item">
+            <a
+              class="collection-category-strip__link{% if root_active %} is-active{% endif %}"
+              href="{{ root_link.url }}"
+              {% if root_active %}aria-current="page"{% endif %}
+            >
+              {{ root_link.title | escape }}
+            </a>
+          </li>
+          {%- assign rendered_urls = rendered_urls | append: root_link.url | append: '|' -%}
+        {%- endunless -%}
+
+        {%- for child_link in root_link.links -%}
+          {%- assign child_token = '|' | append: child_link.url | append: '|' -%}
+          {%- unless child_link.url == blank or child_link.url == '#' or rendered_urls contains child_token -%}
+            {%- assign child_active = false -%}
+            {%- if child_link.type == 'collection_link' and child_link.object.handle == current_collection.handle -%}
+              {%- assign child_active = true -%}
+            {%- elsif child_link.current -%}
+              {%- assign child_active = true -%}
+            {%- endif -%}
+            <li class="collection-category-strip__item">
+              <a
+                class="collection-category-strip__link{% if child_active %} is-active{% endif %}"
+                href="{{ child_link.url }}"
+                {% if child_active %}aria-current="page"{% endif %}
+              >
+                {{ child_link.title | escape }}
+              </a>
+            </li>
+            {%- assign rendered_urls = rendered_urls | append: child_link.url | append: '|' -%}
+          {%- endunless -%}
+
+          {%- for category_link in child_link.links -%}
+            {%- assign category_token = '|' | append: category_link.url | append: '|' -%}
+            {%- unless category_link.url == blank or category_link.url == '#' or rendered_urls contains category_token -%}
+              {%- assign category_active = false -%}
+              {%- if category_link.type == 'collection_link' and category_link.object.handle == current_collection.handle -%}
+                {%- assign category_active = true -%}
+              {%- elsif category_link.current -%}
+                {%- assign category_active = true -%}
+              {%- endif -%}
+              <li class="collection-category-strip__item">
+                <a
+                  class="collection-category-strip__link{% if category_active %} is-active{% endif %}"
+                  href="{{ category_link.url }}"
+                  {% if category_active %}aria-current="page"{% endif %}
+                >
+                  {{ category_link.title | escape }}
+                </a>
+              </li>
+              {%- assign rendered_urls = rendered_urls | append: category_link.url | append: '|' -%}
+            {%- endunless -%}
+          {%- endfor -%}
+        {%- endfor -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if category_links != blank -%}
+  {{ 'collection-category-strip.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'collection-category-strip.js' | asset_url }}" defer="defer"></script>
+
+  <collection-category-strip class="collection-category-strip">
+    <div class="collection-category-strip__header">
+      {%- if label != blank -%}
+        <p class="collection-category-strip__label">{{ label | escape }}</p>
+      {%- endif -%}
+
+      <div class="collection-category-strip__controls" data-category-controls hidden>
+        <button
+          class="collection-category-strip__button collection-category-strip__button--previous"
+          type="button"
+          aria-label="Previous categories"
+          data-category-previous
+        >
+          {%- render 'icons', icon: 'arrow', size: '1rem' -%}
+        </button>
+        <button
+          class="collection-category-strip__button"
+          type="button"
+          aria-label="Next categories"
+          data-category-next
+        >
+          {%- render 'icons', icon: 'arrow', size: '1rem' -%}
+        </button>
+      </div>
+    </div>
+
+    <div class="collection-category-strip__viewport" data-category-track tabindex="0">
+      <ul class="collection-category-strip__list list--unstyled" role="list">
+        {{ category_links }}
+      </ul>
+    </div>
+  </collection-category-strip>
+{%- endif -%}
