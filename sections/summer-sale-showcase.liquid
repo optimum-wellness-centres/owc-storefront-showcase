@@ -1,0 +1,242 @@
+{%- liquid
+  assign sale_collection = section.settings.collection
+  assign products_to_show = section.settings.product_count
+  assign section_link = section.settings.cta_url
+
+  if section_link == blank and sale_collection != blank
+    assign section_link = sale_collection.url
+  endif
+
+  assign rendered_product_count = products_to_show
+  if sale_collection != blank
+    assign rendered_product_count = sale_collection.products_count | at_most: products_to_show
+  endif
+  if rendered_product_count < 1
+    assign rendered_product_count = products_to_show
+  endif
+-%}
+
+{{ 'summer-sale-showcase.css' | asset_url | stylesheet_tag }}
+
+<section
+  class="summer-sale-showcase"
+  style="
+    --summer-sale-background: {{ section.settings.background_color }};
+    --summer-sale-accent: {{ section.settings.accent_color }};
+    --summer-sale-card-background: {{ section.settings.card_background }};
+    --summer-sale-foreground: {{ section.settings.text_color }};
+    --summer-sale-padding-top: {{ section.settings.padding_top }}px;
+    --summer-sale-padding-bottom: {{ section.settings.padding_bottom }}px;
+    --summer-sale-product-count: {{ rendered_product_count }};
+  "
+  {% if section.settings.heading != blank %}aria-labelledby="SummerSaleHeading-{{ section.id }}"{% endif %}
+>
+  <div class="summer-sale-showcase__inner">
+    <div class="summer-sale-showcase__panel">
+      <div class="summer-sale-showcase__copy">
+        {%- if section.settings.eyebrow != blank -%}
+          <p class="summer-sale-showcase__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.heading != blank -%}
+          <h2 id="SummerSaleHeading-{{ section.id }}" class="summer-sale-showcase__heading">
+            {{ section.settings.heading | escape }}
+          </h2>
+        {%- endif -%}
+
+        {%- if section.settings.offer_text != blank -%}
+          <p class="summer-sale-showcase__offer">{{ section.settings.offer_text | escape }}</p>
+        {%- endif -%}
+
+        {%- if section.settings.text != blank -%}
+          <div class="summer-sale-showcase__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- if section.settings.cta_label != blank and section_link != blank -%}
+          <a class="button summer-sale-showcase__cta" href="{{ section_link }}">
+            {{ section.settings.cta_label | escape }}
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        {%- endif -%}
+      </div>
+
+      <div class="summer-sale-showcase__products-wrap">
+        <ul class="summer-sale-showcase__products list--unstyled" role="list">
+          {%- if sale_collection != blank and sale_collection.products_count > 0 -%}
+            {%- for product in sale_collection.products limit: products_to_show -%}
+              {%- assign product_image_alt = product.featured_image.alt | default: product.title -%}
+              <li class="summer-sale-showcase__product-item">
+                <a class="summer-sale-showcase__product" href="{{ product.url }}">
+                  <span class="summer-sale-showcase__discount">{{ section.settings.badge_text | escape }}</span>
+                  <span class="summer-sale-showcase__image-wrap">
+                    {%- if product.featured_image != blank -%}
+                      {{ product.featured_image | image_url: width: 720 | image_tag:
+                        alt: product_image_alt,
+                        class: 'summer-sale-showcase__image',
+                        loading: 'lazy',
+                        sizes: '(min-width: 1200px) 15vw, (min-width: 900px) 18vw, 44vw',
+                        widths: '240, 360, 480, 600, 720'
+                      }}
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'summer-sale-showcase__image placeholder-svg' }}
+                    {%- endif -%}
+                  </span>
+                  {%- if section.settings.show_product_titles -%}
+                    <span class="summer-sale-showcase__product-title">{{ product.title | escape }}</span>
+                  {%- endif -%}
+                </a>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for placeholder_index in (1..4) -%}
+              <li class="summer-sale-showcase__product-item">
+                <div class="summer-sale-showcase__product">
+                  <span class="summer-sale-showcase__discount">{{ section.settings.badge_text | escape }}</span>
+                  <span class="summer-sale-showcase__image-wrap">
+                    {{ 'product-' | append: placeholder_index | placeholder_svg_tag: 'summer-sale-showcase__image placeholder-svg' }}
+                  </span>
+                  {%- if section.settings.show_product_titles -%}
+                    <span class="summer-sale-showcase__product-title">Summer sale product</span>
+                  {%- endif -%}
+                </div>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Summer sale showcase",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Sale collection"
+    },
+    {
+      "type": "range",
+      "id": "product_count",
+      "min": 3,
+      "max": 5,
+      "step": 1,
+      "label": "Products to showcase",
+      "default": 4
+    },
+    {
+      "type": "checkbox",
+      "id": "show_product_titles",
+      "label": "Show product titles",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Content"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Limited time"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Summer Sale"
+    },
+    {
+      "type": "text",
+      "id": "offer_text",
+      "label": "Offer",
+      "default": "25% off selected favourites"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Save on a seasonal edit of wellness, recovery, and everyday essentials while quantities last.</p>"
+    },
+    {
+      "type": "text",
+      "id": "badge_text",
+      "label": "Product badge",
+      "default": "-25%"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "Shop the Summer Sale"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button link",
+      "info": "Leave blank to use the selected collection."
+    },
+    {
+      "type": "header",
+      "content": "Colors"
+    },
+    {
+      "type": "color",
+      "id": "background_color",
+      "label": "Background",
+      "default": "#f2efe7"
+    },
+    {
+      "type": "color",
+      "id": "accent_color",
+      "label": "Accent",
+      "default": "#f0c85a"
+    },
+    {
+      "type": "color",
+      "id": "card_background",
+      "label": "Product card background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text",
+      "default": "#171717"
+    },
+    {
+      "type": "header",
+      "content": "Spacing"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Top padding",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "Bottom padding",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Summer sale showcase"
+    }
+  ]
+}
+{% endschema %}
