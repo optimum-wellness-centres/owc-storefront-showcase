@@ -1,0 +1,278 @@
+.summer-sale-showcase {
+  color: var(--summer-sale-foreground);
+  padding-bottom: var(--summer-sale-padding-bottom);
+  padding-top: var(--summer-sale-padding-top);
+}
+
+.summer-sale-showcase__inner {
+  margin-inline: auto;
+  max-width: calc(1440px + (var(--space-viewport-sides) * 2));
+  padding-inline: var(--space-viewport-sides);
+}
+
+.summer-sale-showcase__panel {
+  background: var(--summer-sale-background);
+  border: 1px solid rgba(23, 23, 23, 0.1);
+  border-radius: 18px;
+  display: grid;
+  grid-template-columns: minmax(18rem, 0.78fr) minmax(0, 1.5fr);
+  min-height: 31rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.summer-sale-showcase__panel::before {
+  background: var(--summer-sale-accent);
+  border-radius: 50%;
+  content: '';
+  height: clamp(17rem, 29vw, 30rem);
+  opacity: 0.72;
+  position: absolute;
+  right: clamp(7rem, 14vw, 15rem);
+  top: 50%;
+  transform: translateY(-50%);
+  width: clamp(17rem, 29vw, 30rem);
+}
+
+.summer-sale-showcase__copy {
+  align-items: flex-start;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(2.25rem, 5vw, 5rem);
+  position: relative;
+  z-index: 2;
+}
+
+.summer-sale-showcase__eyebrow {
+  font-family: var(--font-accent-family);
+  font-size: 0.7rem;
+  font-weight: var(--font-accent-weight);
+  letter-spacing: 0.16em;
+  margin: 0 0 1rem;
+  text-transform: uppercase;
+}
+
+.summer-sale-showcase__heading {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2.75rem, 5.5vw, 5.5rem);
+  font-style: var(--font-heading-style);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  margin: 0;
+  max-width: 7ch;
+}
+
+.summer-sale-showcase__offer {
+  font-family: var(--font-accent-family);
+  font-size: clamp(1.25rem, 2.1vw, 1.85rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
+  margin: 1.25rem 0 0;
+}
+
+.summer-sale-showcase__text {
+  font-size: 0.98rem;
+  line-height: 1.55;
+  margin-top: 1.25rem;
+  max-width: 31rem;
+  opacity: 0.7;
+}
+
+.summer-sale-showcase__text > * {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+.summer-sale-showcase__cta {
+  background: #171717;
+  border-color: #171717;
+  color: #ffffff;
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+}
+
+.summer-sale-showcase__cta:hover {
+  background: #171717;
+  border-color: #171717;
+  color: #ffffff;
+}
+
+.summer-sale-showcase__products-wrap {
+  align-items: center;
+  display: flex;
+  min-width: 0;
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 3.5vw, 3.5rem) clamp(2rem, 4vw, 4rem) 0;
+  position: relative;
+  z-index: 1;
+}
+
+.summer-sale-showcase__products {
+  display: grid;
+  gap: clamp(0.65rem, 1.2vw, 1rem);
+  grid-template-columns: repeat(var(--summer-sale-product-count), minmax(0, 1fr));
+  margin: 0;
+  width: 100%;
+}
+
+.summer-sale-showcase__product-item:nth-child(odd) {
+  transform: translateY(-1.1rem);
+}
+
+.summer-sale-showcase__product-item:nth-child(even) {
+  transform: translateY(1.1rem);
+}
+
+.summer-sale-showcase__product {
+  background: var(--summer-sale-card-background);
+  border: 1px solid rgba(23, 23, 23, 0.12);
+  border-radius: 13px;
+  color: var(--summer-sale-foreground);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  padding: 0.7rem;
+  position: relative;
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.summer-sale-showcase__product:hover {
+  border-color: rgba(23, 23, 23, 0.32);
+  box-shadow: 0 12px 32px rgba(23, 23, 23, 0.09);
+  color: var(--summer-sale-foreground);
+  text-decoration: none;
+}
+
+.summer-sale-showcase__discount {
+  align-items: center;
+  background: #171717;
+  border-radius: 999px;
+  color: #ffffff;
+  display: inline-flex;
+  font-family: var(--font-accent-family);
+  font-size: 0.65rem;
+  font-weight: 600;
+  height: 2.15rem;
+  justify-content: center;
+  letter-spacing: 0.04em;
+  position: absolute;
+  right: 0.7rem;
+  top: 0.7rem;
+  width: 2.15rem;
+  z-index: 1;
+}
+
+.summer-sale-showcase__image-wrap {
+  aspect-ratio: 1 / 1.2;
+  display: block;
+  overflow: hidden;
+}
+
+.summer-sale-showcase__image,
+.summer-sale-showcase__image.placeholder-svg {
+  height: 100%;
+  object-fit: contain;
+  transition: transform 240ms ease;
+  width: 100%;
+}
+
+.summer-sale-showcase__product:hover .summer-sale-showcase__image {
+  transform: scale(1.025);
+}
+
+.summer-sale-showcase__product-title {
+  display: -webkit-box;
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.25;
+  margin-top: 0.65rem;
+  min-height: 2.5em;
+  overflow: hidden;
+  padding: 0 0.2rem 0.15rem;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+@media screen and (max-width: 1099px) {
+  .summer-sale-showcase__panel {
+    grid-template-columns: minmax(17rem, 0.85fr) minmax(0, 1.15fr);
+  }
+
+  .summer-sale-showcase__products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .summer-sale-showcase__product-item:nth-child(n) {
+    transform: none;
+  }
+
+  .summer-sale-showcase__product-item:nth-child(n + 5) {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .summer-sale-showcase {
+    padding-bottom: calc(var(--summer-sale-padding-bottom) * 0.75);
+    padding-top: calc(var(--summer-sale-padding-top) * 0.75);
+  }
+
+  .summer-sale-showcase__panel {
+    display: block;
+    min-height: 0;
+  }
+
+  .summer-sale-showcase__panel::before {
+    height: 18rem;
+    right: -5rem;
+    top: 5rem;
+    transform: none;
+    width: 18rem;
+  }
+
+  .summer-sale-showcase__copy {
+    padding: 2.5rem 1.5rem 2rem;
+  }
+
+  .summer-sale-showcase__heading {
+    font-size: clamp(2.8rem, 14vw, 4.25rem);
+  }
+
+  .summer-sale-showcase__products-wrap {
+    display: block;
+    overflow: hidden;
+    padding: 0 0 1.5rem;
+  }
+
+  .summer-sale-showcase__products {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding: 0 1.5rem 0.5rem;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    width: auto;
+  }
+
+  .summer-sale-showcase__products::-webkit-scrollbar {
+    display: none;
+  }
+
+  .summer-sale-showcase__product-item {
+    display: block !important;
+    flex: 0 0 min(68vw, 15rem);
+    scroll-snap-align: start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .summer-sale-showcase__cta,
+  .summer-sale-showcase__product,
+  .summer-sale-showcase__image {
+    transition: none;
+  }
+}
