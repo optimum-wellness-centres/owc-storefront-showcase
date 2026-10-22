@@ -41,15 +41,12 @@
     width: 100%;
     height: auto;
     max-height: var(--nav-panel-height, 80vh);
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    overflow: hidden;
     background-color: var(--dropdown-panel-background, #f8f8f6);
     border: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
     border-top: 0;
     box-shadow: 0 18px 40px -18px var(--color-box-shadow);
     padding: 0;
-    scrollbar-color: hsla(var(--color-foreground-raw), 0.36) transparent;
-    scrollbar-width: thin;
   }
 
   .section--site-header.sticky.scrolling-up .site-header__inline-menu .site-header__dropdown-menu.dropdown-panel {
@@ -65,13 +62,50 @@
       0 18px 40px -18px var(--color-box-shadow);
   }
 
+  .dropdown-panel {
+    --dropdown-panel-pad: clamp(1.9rem, 2.6vw, 2.75rem);
+  }
+
   .dropdown-panel__body {
     display: grid;
     gap: clamp(2rem, 4vw, 4rem);
     grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
     margin-inline: auto;
     max-width: var(--content-max-width, 1400px);
-    padding: clamp(1.9rem, 2.6vw, 2.75rem) var(--space-viewport-sides);
+    padding: var(--dropdown-panel-pad) var(--space-viewport-sides);
+  }
+
+  /* The panel itself doesn't scroll: the link columns (left) and the product
+     rail (right) each scroll independently once they outgrow the panel's
+     height cap (--nav-panel-height, set in assets/header-hover-menu.js). */
+  .dropdown-panel__navigation,
+  .dropdown-panel__rail {
+    align-self: start;
+    max-height: calc(var(--nav-panel-height, 80vh) - 2 * var(--dropdown-panel-pad));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
+    /* Fades at the top/bottom edge hint that there's more to scroll; the
+       edges are toggled by assets/header-hover-menu.js. */
+    --fade-top: 0px;
+    --fade-bottom: 0px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+  }
+
+  .dropdown-panel__navigation::-webkit-scrollbar,
+  .dropdown-panel__rail::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dropdown-panel__navigation[data-fade-top],
+  .dropdown-panel__rail[data-fade-top] {
+    --fade-top: 2.5rem;
+  }
+
+  .dropdown-panel__navigation[data-fade-bottom],
+  .dropdown-panel__rail[data-fade-bottom] {
+    --fade-bottom: 3.5rem;
   }
 
   .dropdown-panel--no-rail .dropdown-panel__body {
