@@ -97,7 +97,7 @@
                     {{ 'product-' | append: placeholder_index | placeholder_svg_tag: 'summer-sale-showcase__image placeholder-svg' }}
                   </span>
                   {%- if section.settings.show_product_titles -%}
-                    <span class="summer-sale-showcase__product-title">Summer sale product</span>
+                    <span class="summer-sale-showcase__product-title">Sale product</span>
                   {%- endif -%}
                 </div>
               </li>
@@ -111,7 +111,7 @@
 
 {% schema %}
 {
-  "name": "Summer sale showcase",
+  "name": "Fall sale showcase",
   "tag": "section",
   "class": "section",
   "settings": [
@@ -149,7 +149,7 @@
       "type": "text",
       "id": "heading",
       "label": "Heading",
-      "default": "Summer Sale"
+      "default": "Fall Sale"
     },
     {
       "type": "text",
@@ -173,7 +173,7 @@
       "type": "text",
       "id": "cta_label",
       "label": "Button label",
-      "default": "Shop the Summer Sale"
+      "default": "Shop the Fall Sale"
     },
     {
       "type": "url",
@@ -236,7 +236,7 @@
   ],
   "presets": [
     {
-      "name": "Summer sale showcase"
+      "name": "Fall sale showcase"
     }
   ]
 }
