@@ -1,5 +1,5 @@
 {%- liquid
-  assign featured = section.settings.product
+  assign shelf = section.settings.collection
   assign benefits = section.blocks | where: 'type', 'benefit'
   assign steps = section.blocks | where: 'type', 'step'
 -%}
@@ -65,22 +65,24 @@
     </section>
   {%- endif -%}
 
-  {%- if featured != blank -%}
-    <section class="collab-landing__section collab-landing__product-wrap">
-      <div class="collab-landing__inner collab-landing__product">
-        <a class="collab-landing__product-media" href="{{ featured.url }}">
-          {%- if featured.featured_image -%}
-            {{ featured.featured_image | image_url: width: 900 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 30vw, 80vw', widths: '400, 600, 900', alt: featured.title }}
-          {%- endif -%}
-        </a>
-        <div class="collab-landing__product-copy">
-          <p class="collab-landing__eyebrow">{{ section.settings.product_eyebrow | escape }}</p>
-          <h2 class="collab-landing__subheading">{{ featured.title | escape }}</h2>
-          {%- if section.settings.product_text != blank -%}
-            <p class="collab-landing__product-text">{{ section.settings.product_text | escape }}</p>
-          {%- endif -%}
-          <a class="collab-landing__text-link" href="{{ featured.url }}">See the product <span aria-hidden="true">&rarr;</span></a>
-        </div>
+  {%- if shelf != blank and shelf.products_count > 0 -%}
+    <section class="collab-landing__section collab-landing__shelf" aria-labelledby="CollabShelf-{{ section.id }}">
+      <div class="collab-landing__inner">
+        <p class="collab-landing__eyebrow">{{ section.settings.product_eyebrow | escape }}</p>
+        <h2 id="CollabShelf-{{ section.id }}" class="collab-landing__subheading">{{ section.settings.product_heading | escape }}</h2>
+        <ul class="collab-landing__products">
+          {%- for product in shelf.products limit: 3 -%}
+            <li class="collab-landing__product-card">
+              <a href="{{ product.url }}">
+                {%- if product.featured_image -%}
+                  {{ product.featured_image | image_url: width: 800 | image_tag: loading: 'lazy', sizes: '(min-width: 900px) 30vw, 90vw', widths: '400, 600, 800', alt: product.title }}
+                {%- endif -%}
+                <h3>{{ product.title | escape }}</h3>
+                <p>{{ product.price | money }}</p>
+              </a>
+            </li>
+          {%- endfor -%}
+        </ul>
       </div>
     </section>
   {%- endif -%}
@@ -134,7 +136,7 @@
       "type": "richtext",
       "id": "text",
       "label": "Intro",
-      "default": "<p>We're a Canadian wellness brand backed by an established network of healthcare clinics. We're looking for fitness, wellness, and lifestyle creators to introduce our products to new audiences, especially our flagship Optimum Relief pain relief cream.</p>"
+      "default": "<p>We're a Canadian wellness brand backed by an established network of healthcare clinics. We're looking for fitness, wellness, and lifestyle creators to introduce our products to new audiences, primarily our flagship Optimum Relief pain relief cream.</p>"
     },
     { "type": "image_picker", "id": "image", "label": "Hero image" },
     { "type": "text", "id": "apply_label", "label": "Apply button label", "default": "Apply now" },
@@ -153,15 +155,10 @@
     },
     { "type": "header", "content": "Benefits" },
     { "type": "text", "id": "benefits_heading", "label": "Heading", "default": "What you can expect" },
-    { "type": "header", "content": "Featured product" },
-    { "type": "product", "id": "product", "label": "Product" },
-    { "type": "text", "id": "product_eyebrow", "label": "Eyebrow", "default": "Our flagship" },
-    {
-      "type": "textarea",
-      "id": "product_text",
-      "label": "Description",
-      "default": "The product most partners introduce first, with accurate, approved product information provided."
-    },
+    { "type": "header", "content": "Products" },
+    { "type": "collection", "id": "collection", "label": "Collection", "info": "Shows the first 3 products." },
+    { "type": "text", "id": "product_eyebrow", "label": "Eyebrow", "default": "What you'll share" },
+    { "type": "text", "id": "product_heading", "label": "Heading", "default": "Built around Optimum Relief" },
     { "type": "header", "content": "How it works" },
     { "type": "text", "id": "steps_heading", "label": "Heading", "default": "How it works" },
     { "type": "header", "content": "Closing call to action" },

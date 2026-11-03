@@ -153,35 +153,50 @@
   opacity: 0.78;
 }
 
-.collab-landing__product {
-  align-items: center;
+.collab-landing__products {
+  display: grid;
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  list-style: none;
+  margin: clamp(1.75rem, 3vw, 3rem) 0 0;
+  padding: 0;
+}
+
+.collab-landing__product-card a {
   background: var(--collab-card);
   border: 1px solid rgba(23, 23, 23, 0.1);
-  border-radius: 22px;
-  display: grid;
-  gap: clamp(1.5rem, 4vw, 4rem);
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-  padding: clamp(1.5rem, 3vw, 3rem);
+  border-radius: 14px;
+  color: inherit;
+  display: block;
+  height: 100%;
+  padding: 1rem 1rem 1.25rem;
+  text-decoration: none;
+  transition: border-color 180ms ease, box-shadow 180ms ease;
 }
 
-.collab-landing__product-wrap {
-  padding-block: 0;
+.collab-landing__product-card a:hover {
+  border-color: rgba(23, 23, 23, 0.32);
+  box-shadow: 0 12px 32px rgba(23, 23, 23, 0.09);
 }
 
-.collab-landing__product-media img {
+.collab-landing__product-card img {
+  aspect-ratio: 1 / 1;
   display: block;
   height: auto;
-  margin-inline: auto;
-  max-height: 26rem;
   object-fit: contain;
   width: 100%;
 }
 
-.collab-landing__product-text {
-  line-height: 1.55;
-  margin: 1rem 0 1.25rem;
-  max-width: 30rem;
-  opacity: 0.8;
+.collab-landing__product-card h3 {
+  font-size: 1rem;
+  font-weight: 500;
+  margin: 1rem 0 0.25rem;
+  text-transform: none;
+}
+
+.collab-landing__product-card p {
+  margin: 0;
+  opacity: 0.7;
 }
 
 .collab-landing__steps {
@@ -230,12 +245,12 @@
 }
 
 @media screen and (max-width: 899px) {
-  .collab-landing__hero-grid,
-  .collab-landing__product {
+  .collab-landing__hero-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .collab-landing__benefits,
+  .collab-landing__products,
   .collab-landing__steps {
     grid-template-columns: minmax(0, 1fr);
   }
