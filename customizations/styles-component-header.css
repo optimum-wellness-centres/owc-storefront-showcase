@@ -1,3 +1,72 @@
+/* "Always visible, shrinks on scroll" sticky behavior
+   ----------------------------------------------------------------
+   The whole header group sticks, offset upward by the announcement
+   bar's height (set by sticky-header.js) so the bar scrolls away and
+   the nav pins at the top. Unlike the hide-on-scroll mode it never
+   switches to position: fixed, so there's no jump and no padding hack
+   on #MainContent.
+
+   Shrinking: padding tightens and the bottom margin grows by exactly
+   the same amount, on the same easing, so the header's layout height
+   never changes and nothing below it moves. Only the logo is
+   transformed: transforms on ancestors of the fixed-position menu
+   drawer and search modal would break their positioning. */
+.group--header:has(sticky-header[data-sticky-behavior="shrink"]) {
+  position: sticky;
+  top: calc(var(--header-sticky-offset, 0px) * -1);
+  z-index: var(--z-index-site-header);
+}
+
+.section--site-header:has(sticky-header[data-sticky-behavior="shrink"]) {
+  /* Holds the compensating margin inside the section. */
+  display: flow-root;
+  /* The margin strip is see-through; let clicks fall through to the page. */
+  pointer-events: none;
+  --site-header-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Spring (damping 0.8): settles with a ~1.5% overshoot. Lively, not bouncy. */
+  --site-header-ease: linear(0, 0.0552, 0.1808, 0.3331, 0.4848, 0.6210, 0.7348, 0.8248, 0.8925, 0.9410, 0.9738, 0.9948, 1.0069, 1.0130, 1.0151, 1.0147, 1.0130, 1.0108, 1.0085, 1.0063, 1.0045, 1.0030, 1.0019, 1.0011, 1);
+  --site-header-duration: 650ms;
+}
+
+.site-header[data-sticky-behavior="shrink"] {
+  pointer-events: auto;
+  margin-bottom: 0;
+  transition:
+    padding-top var(--site-header-duration) var(--site-header-ease),
+    padding-bottom var(--site-header-duration) var(--site-header-ease),
+    margin-bottom var(--site-header-duration) var(--site-header-ease),
+    box-shadow 400ms ease;
+}
+
+.site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
+  transform-origin: var(--site-header-logo-origin, center);
+  transition: transform var(--site-header-duration) var(--site-header-ease);
+}
+
+.section--site-header.is-compact .site-header[data-sticky-behavior="shrink"] {
+  padding-top: var(--site-header-padding-compact);
+  padding-bottom: var(--site-header-padding-compact);
+  margin-bottom: var(--site-header-compact-delta);
+  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.18);
+}
+
+.section--site-header.is-compact .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
+  transform: scale(0.8);
+}
+
+@media screen and (max-width: 549px) {
+  .section--site-header.is-compact .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
+    transform: scale(0.86);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-header[data-sticky-behavior="shrink"],
+  .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
+    transition-duration: 0.01ms;
+  }
+}
+
 .site-header__inline-menu-item--separated {
   margin-left: 0.75rem;
   padding-left: 1.25rem;
