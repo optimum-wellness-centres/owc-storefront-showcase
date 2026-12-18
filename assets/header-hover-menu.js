@@ -1,110 +1,105 @@
-/* Header nav panel behavior:
-   1. Caps desktop dropdowns at 88% of the viewport height (leaving a strip
-      of page below to move the pointer onto to dismiss it); the link columns
-      and product rail scroll independently inside it (see header CSS).
-   2. Adds hover opening for fine-pointer devices. Click/tap behavior remains
-      owned by AnimatedDetails in global.js. */
+/* AnimatedDetails owns click/tap, keyboard and dismissal. Watch its open
+   state so the same sizing applies regardless of which input opened it. */
 (() => {
   const PANEL_MAX_VIEWPORT_RATIO = 0.88;
-  const header = document.getElementById('site-header');
-  const getOpenPanel = () =>
-    header?.querySelector('.site-header__inline-menu-item animated-details.is-open .dropdown-panel');
 
-  const measurePanel = () => {
-    if (!header) return;
-
-    const viewport = window.visualViewport;
-    const viewportHeight = viewport ? viewport.height : document.documentElement.clientHeight;
-    const viewportBottom = viewport ? viewport.offsetTop + viewport.height : viewportHeight;
-    const headerBottom = header.getBoundingClientRect().bottom;
-    const panelBottom = Math.min(viewportBottom, viewportHeight * PANEL_MAX_VIEWPORT_RATIO);
-    const height = Math.max(0, panelBottom - headerBottom);
-
-    document.documentElement.style.setProperty('--nav-panel-height', `${height}px`);
-    updateScrollHints();
-
-    // Align the panel's link column with the nav's first item, wherever
-    // flex layout puts it (logo width, viewport size, and zoom all move it).
-    const firstNavItem = header.querySelector('.site-header__inline-menu-item .site-header__link');
-    if (firstNavItem) {
-      const padLeft = firstNavItem.getBoundingClientRect().left;
-      if (padLeft > 0) {
-        document.documentElement.style.setProperty('--nav-panel-pad-left', `${padLeft}px`);
-      }
-    }
-  };
-
-  // Marks each scrollable column with which edges have more content beyond
-  // them, so CSS can fade that edge (replaces the hidden scrollbar as the
-  // "this scrolls" cue).
-  const scrollColumns = header
-    ? [...header.querySelectorAll('.dropdown-panel__navigation, .dropdown-panel__rail')]
-    : [];
-
-  const updateScrollHints = () => {
-    scrollColumns.forEach((column) => {
-      const canScrollUp = column.scrollTop > 2;
-      const canScrollDown = column.scrollTop + column.clientHeight < column.scrollHeight - 2;
-      column.toggleAttribute('data-fade-top', canScrollUp);
-      column.toggleAttribute('data-fade-bottom', canScrollDown);
-    });
-  };
-
-  scrollColumns.forEach((column) => {
-    column.addEventListener('scroll', updateScrollHints, { passive: true });
-    if (window.ResizeObserver) new ResizeObserver(updateScrollHints).observe(column);
-  });
-
-  let measureFrame;
-  const scheduleMeasurement = () => {
-    window.cancelAnimationFrame(measureFrame);
-    measureFrame = window.requestAnimationFrame(measurePanel);
-  };
-
-  const scheduleMeasurementWhenClosed = () => {
-    if (!getOpenPanel()) scheduleMeasurement();
-  };
-
-  measurePanel();
-  window.addEventListener('load', scheduleMeasurement);
-  window.addEventListener('resize', scheduleMeasurement);
-  window.addEventListener('scroll', scheduleMeasurementWhenClosed, { passive: true });
-  window.visualViewport?.addEventListener('resize', scheduleMeasurement);
-  window.visualViewport?.addEventListener('scroll', scheduleMeasurementWhenClosed);
-
-  if (header && window.ResizeObserver) {
-    new ResizeObserver(scheduleMeasurement).observe(header);
+  function updateScrollHints(column) {
+    const { scrollTop, clientHeight, scrollHeight } = column;
+    column.toggleAttribute('data-fade-top', scrollTop > 2);
+    column.toggleAttribute('data-fade-bottom', scrollTop + clientHeight < scrollHeight - 2);
   }
 
-  document.addEventListener('focusin', (event) => {
-    if (event.target.closest('#site-header')) scheduleMeasurement();
-  });
+  function watchPanel(header, panel) {
+    // Freeze the cap as the announcement bar scrolls away. Only a real
+    // resize or a new opening needs fresh measurements, never page scroll.
+    const measure = () => {
+      const viewportHeight = window.visualViewport?.height ?? document.documentElement.clientHeight;
+      const bottom = viewportHeight * PANEL_MAX_VIEWPORT_RATIO;
+      const height = Math.max(0, bottom - header.getBoundingClientRect().bottom) + 'px';
+      if (panel.style.getPropertyValue('--nav-panel-height') !== height) {
+        panel.style.setProperty('--nav-panel-height', height);
+      }
+    };
 
-  document.addEventListener('pointerdown', (event) => {
-    if (event.target.closest('#site-header')) scheduleMeasurement();
-  });
+    // ResizeObserver delivers initial sizes before paint, then just the
+    // changed boxes. Only the open panel's columns need edge fades.
+    const observer = new ResizeObserver((entries) => {
+      for (const { target } of entries) {
+        if (target !== header) updateScrollHints(target);
+      }
+      if (entries.some(entry => entry.target === header)) measure();
+    });
+    observer.observe(header);
+    const columns = panel.querySelectorAll('.dropdown-panel__navigation, .dropdown-panel__rail');
+    const onScroll = event => updateScrollHints(event.currentTarget);
+    columns.forEach(column => {
+      observer.observe(column);
+      column.addEventListener('scroll', onScroll, { passive: true });
+    });
+    const viewport = window.visualViewport || window;
+    viewport.addEventListener('resize', measure);
 
-  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    return () => {
+      observer.disconnect();
+      columns.forEach(column => column.removeEventListener('scroll', onScroll));
+      viewport.removeEventListener('resize', measure);
+    };
+  }
 
-  customElements.whenDefined('animated-details').then(() => {
-    document
-      .querySelectorAll('.site-header__inline-menu-item')
-      .forEach((item) => {
-        const details = item.querySelector('animated-details');
-        if (!details) return;
+  function enableHover(details) {
+    const item = details.parentElement;
+    let closeTimer;
+    const open = () => {
+      if (!details.classList.contains('is-open')) details.open();
+    };
 
-        let closeTimer;
+    // Moving links can cross a stationary pointer while the header floats.
+    // Wait for actual pointer motion before treating that as a hover.
+    item.addEventListener('pointerenter', event => {
+      if (event.pointerType !== 'mouse') return;
+      clearTimeout(closeTimer);
+      item.addEventListener('pointermove', open, { once: true });
+    });
+    item.addEventListener('pointerleave', event => {
+      if (event.pointerType !== 'mouse') return;
+      item.removeEventListener('pointermove', open);
+      if (details.classList.contains('is-open')) {
+        closeTimer = setTimeout(() => details.close(), 180);
+      }
+    });
+  }
 
-        item.addEventListener('mouseenter', () => {
-          clearTimeout(closeTimer);
-          measurePanel();
-          details.open();
-          scheduleMeasurement();
-        });
+  function init(header) {
+    if (!header) return;
+    const menus = [...header.querySelectorAll('.site-header__inline-menu-item > animated-details')];
+    if (!menus.length) return;
 
-        item.addEventListener('mouseleave', () => {
-          closeTimer = setTimeout(() => details.close(), 180);
-        });
-      });
-  });
+    let current;
+    let stopWatching;
+    const observer = new MutationObserver(() => {
+      const next = menus.find(menu => menu.classList.contains('is-open'));
+      if (next === current) return;
+      stopWatching?.();
+      current = next;
+      stopWatching = next && watchPanel(header, next.querySelector('.dropdown-panel'));
+    });
+
+    const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    menus.forEach(menu => {
+      observer.observe(menu, { attributeFilter: ['class'] });
+      if (canHover) enableHover(menu);
+    });
+
+    if (window.Shopify?.designMode) {
+      header.closest('.section--site-header')?.addEventListener('shopify:section:unload', () => {
+        observer.disconnect();
+        stopWatching?.();
+      }, { once: true });
+    }
+  }
+
+  init(document.getElementById('site-header'));
+  if (window.Shopify?.designMode) {
+    document.addEventListener('shopify:section:load', event => init(event.target.querySelector('#site-header')));
+  }
 })();

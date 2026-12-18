@@ -1,69 +1,183 @@
-/* "Always visible, shrinks on scroll" sticky behavior
-   ----------------------------------------------------------------
-   The whole header group sticks, offset upward by the announcement
-   bar's height (set by sticky-header.js) so the bar scrolls away and
-   the nav pins at the top. Unlike the hide-on-scroll mode it never
-   switches to position: fixed, so there's no jump and no padding hack
-   on #MainContent.
-
-   Shrinking: padding tightens and the bottom margin grows by exactly
-   the same amount, on the same easing, so the header's layout height
-   never changes and nothing below it moves. Only the logo is
-   transformed: transforms on ancestors of the fixed-position menu
-   drawer and search modal would break their positioning. */
-.group--header:has(sticky-header[data-sticky-behavior="shrink"]) {
+/* Floating mode keeps the full-size header in flow. The announcement
+   scrolls away above it, and only the visible controls and surfaces move.
+   Transforming their parent would also move the fixed search dialog. */
+.header-float-group {
   position: sticky;
   top: calc(var(--header-sticky-offset, 0px) * -1);
   z-index: var(--z-index-site-header);
-}
-
-.section--site-header:has(sticky-header[data-sticky-behavior="shrink"]) {
-  /* Holds the compensating margin inside the section. */
-  display: flow-root;
-  /* The margin strip is see-through; let clicks fall through to the page. */
+  /* Pass through the gutters, never the visible bar or its controls.
+     Keep this stable so toggling the bar does not restyle every drawer. */
   pointer-events: none;
-  --site-header-ease: cubic-bezier(0.22, 1, 0.36, 1);
-  /* Spring (damping 0.8): settles with a ~1.5% overshoot. Lively, not bouncy. */
-  --site-header-ease: linear(0, 0.0552, 0.1808, 0.3331, 0.4848, 0.6210, 0.7348, 0.8248, 0.8925, 0.9410, 0.9738, 0.9948, 1.0069, 1.0130, 1.0151, 1.0147, 1.0130, 1.0108, 1.0085, 1.0063, 1.0045, 1.0030, 1.0019, 1.0011, 1);
-  --site-header-duration: 650ms;
 }
 
-.site-header[data-sticky-behavior="shrink"] {
+.header-float-group > :not(.header--float, .header-drawer-overlay),
+.header--float:not(.is-compact)::before,
+.header--float.is-compact::after,
+.header--float .site-header__heading > a,
+.header--float .site-header__inline-menu-item > .site-header__link,
+.header--float .site-header__inline-menu-item > animated-details > .dropdown-link__toggle,
+.header--float .site-header__icon-button,
+.header--float .localization__button {
   pointer-events: auto;
-  margin-bottom: 0;
-  transition:
-    padding-top var(--site-header-duration) var(--site-header-ease),
-    padding-bottom var(--site-header-duration) var(--site-header-ease),
-    margin-bottom var(--site-header-duration) var(--site-header-ease),
-    box-shadow 400ms ease;
 }
 
-.site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
-  transform-origin: var(--site-header-logo-origin, center);
-  transition: transform var(--site-header-duration) var(--site-header-ease);
+.header--float {
+  --hdr-float-top: 10px;
+  --hdr-gap-x: clamp(12px, calc((100vw - 1000px) * 0.2), 88px);
+  --hdr-pad-x: 20px;
+  --hdr-radius: 16px;
+  --hdr-logo-scale: 0.92;
+  --hdr-dx: max(0px, calc(var(--hdr-gap-x) + var(--hdr-pad-x) - var(--space-viewport-sides)));
+  --hdr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --hdr-duration: 460ms;
+  --hdr-fade: 180ms;
 }
 
-.section--site-header.is-compact .site-header[data-sticky-behavior="shrink"] {
-  padding-top: var(--site-header-padding-compact);
-  padding-bottom: var(--site-header-padding-compact);
-  margin-bottom: var(--site-header-compact-delta);
-  box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.18);
+/* A small overshoot keeps the motion soft. Put the newer easing inside
+   @supports, since custom properties accept even unsupported functions. */
+@supports (transition-timing-function: linear(0, 1)) {
+  .header--float {
+    --hdr-ease: linear(0, 0.075, 0.225, 0.395, 0.55, 0.68, 0.784, 0.864, 0.922, 0.962, 0.988, 1.003, 1.011, 1.014, 1.013, 1.01, 1.007, 1.004, 1.002, 1);
+  }
 }
 
-.section--site-header.is-compact .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
-  transform: scale(0.8);
-}
-
-@media screen and (max-width: 549px) {
-  .section--site-header.is-compact .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
-    transform: scale(0.86);
+@media screen and (max-width: 749px) {
+  .header--float {
+    --hdr-float-top: 8px;
+    --hdr-gap-x: 8px;
+    --hdr-pad-x: 10px;
+    --hdr-radius: 14px;
+    --hdr-logo-scale: 0.94;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-header[data-sticky-behavior="shrink"],
-  .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
-    transition-duration: 0.01ms;
+  .header--float {
+    --hdr-duration: 0s;
+    --hdr-fade: 0s;
+  }
+}
+
+.header--float .site-header {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+.header--float::before,
+.header--float::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  background-color: var(--color-site-header-bg);
+}
+
+/* Flat bar. */
+.header--float::before {
+  inset: 0;
+  box-shadow: 0 6px 18px -14px rgba(0, 0, 0, 0.15);
+  transition: opacity var(--hdr-fade) ease-out;
+}
+
+.header--float.is-compact::before {
+  opacity: 0;
+  transition-timing-function: ease-in;
+}
+
+/* Scale a panel with fixed insets. Keep its blur constant through both
+   directions so the photo never snaps into focus mid-transition. */
+.header--float::after {
+  inset: var(--hdr-float-top) var(--hdr-gap-x);
+  border-radius: var(--hdr-radius);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 32px -12px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: scale(var(--hdr-pill-sx, 1), var(--hdr-pill-sy, 1));
+  transition: transform var(--hdr-duration) var(--hdr-ease), opacity var(--hdr-fade) ease-in;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .header--float::after {
+    background-color: color-mix(in srgb, var(--color-site-header-bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.5) blur(14px);
+    backdrop-filter: saturate(1.5) blur(14px);
+  }
+}
+
+.header--float.is-compact::after {
+  opacity: 1;
+  transform: none;
+  transition-timing-function: var(--hdr-ease), ease-out;
+}
+
+.header--float .site-header__heading-logo {
+  transform-origin: var(--site-header-logo-origin, center);
+  transition: transform var(--hdr-duration) var(--hdr-ease);
+}
+
+.header--float.is-compact .site-header__heading-logo {
+  transform: scale(var(--hdr-logo-scale));
+}
+
+/* Move the buttons, leaving their panels anchored to the header. */
+.header--float .site-header__inline-menu-item > .site-header__link,
+.header--float .site-header__inline-menu-item > animated-details > .dropdown-link__toggle,
+.header--float .site-header__menu-toggle .site-header__icon-button,
+.header--float .site-header__shop-links .localization__button,
+.header--float .site-header__shop-links .site-header__icon-button:not(.site-header__search-close-button),
+.header--float .localization__dropdown-link .site-header__dropdown-menu {
+  transition-property: translate, opacity, visibility;
+  transition-duration: var(--hdr-duration), var(--transition-duration), var(--transition-duration);
+  transition-timing-function: var(--hdr-ease), ease, ease;
+}
+
+.header--float.is-compact .site-header__inline-menu-item > .site-header__link,
+.header--float.is-compact .site-header__inline-menu-item > animated-details > .dropdown-link__toggle,
+.header--float.is-compact .site-header__menu-toggle .site-header__icon-button {
+  translate: var(--hdr-dx) 0;
+}
+
+.header--float.is-compact .site-header__shop-links .localization__button,
+.header--float.is-compact .site-header__shop-links .site-header__icon-button:not(.site-header__search-close-button),
+.header--float.is-compact .localization__dropdown-link .site-header__dropdown-menu {
+  translate: calc(var(--hdr-dx) * -1) 0;
+}
+
+@media screen and (min-width: 900px) {
+  .header--float.is-compact .site-header__inline-menu .site-header__dropdown-menu.dropdown-panel {
+    top: calc(100% - var(--hdr-float-top) + 8px);
+    left: var(--hdr-gap-x);
+    width: calc(100% - (var(--hdr-gap-x) * 2));
+    border-top: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
+    border-radius: var(--hdr-radius);
+  }
+
+  /* A slow pointer crossing the space below an open trigger should
+     reach the panel without racing the hover dismissal timer. */
+  .header--float .site-header__inline-menu .dropdown-link.is-open > .dropdown-link__toggle::before {
+    content: "";
+    position: absolute;
+    inset: 100% -6px auto;
+    height: calc((var(--site-header-height) - var(--pointer-element-min-height)) / 2);
+  }
+
+  /* Skip layout for all closed mega menus on each change of width.
+     Discrete display transitions preserve the existing fade on close. */
+  @supports (transition-behavior: allow-discrete) {
+    .header--float .site-header__inline-menu .dropdown-link > .dropdown-panel {
+      transition-property: opacity, visibility, display;
+      transition-behavior: allow-discrete;
+    }
+
+    .header--float .site-header__inline-menu .dropdown-link:not(.is-open) > .dropdown-panel {
+      display: none;
+    }
+
+    @starting-style {
+      .header--float .site-header__inline-menu .dropdown-link.is-open > .dropdown-panel {
+        opacity: 0;
+      }
+    }
   }
 }
 
@@ -436,5 +550,33 @@ html.search-open .body--template-index .section--site-header .site-header--trans
 
   .site-header__inline-menu .dropdown-link__caret {
     display: none;
+  }
+}
+
+/* Keep the centered logo clear of the search target on narrow phones. */
+@media screen and (max-width: 359px) {
+  .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
+    max-width: max(80px, 100vw - 224px);
+  }
+}
+
+/* Leave a direct path from each trigger to its panel. A wrapped second
+   row otherwise steals hover as the pointer travels down from row one. */
+@media screen and (min-width: 900px) and (max-width: 1259px) {
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__inline-menu-list {
+    column-gap: clamp(10px, calc(5.6vw - 45px), 1.6rem);
+  }
+
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__inline-menu .site-header__link {
+    margin-inline: 0;
+  }
+
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__heading-logo {
+    max-width: clamp(150px, calc(40vw - 210px), 220px);
+  }
+
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__inline-menu .site-header__link-copy {
+    font-size: clamp(0.7rem, 1.16vw, 0.76rem);
+    letter-spacing: clamp(0.05em, calc(0.25vw - 1.7px), 0.08em);
   }
 }
