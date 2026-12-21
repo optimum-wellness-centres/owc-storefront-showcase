@@ -1,3 +1,210 @@
+/* Floating mode keeps the full-size header in flow. The announcement
+   scrolls away above it, and only the visible controls and surfaces move.
+   Transforming their parent would also move the fixed search dialog. */
+.header-float-group {
+  position: sticky;
+  top: calc(var(--header-sticky-offset, 0px) * -1);
+  z-index: var(--z-index-site-header);
+  /* Pass through the gutters, never the visible bar or its controls.
+     Keep this stable so toggling the bar does not restyle every drawer. */
+  pointer-events: none;
+}
+
+.header-float-group > :not(.header--float, .header-drawer-overlay),
+.header--float::after,
+.header--float .site-header__heading > a,
+.header--float .site-header__inline-menu-item > .site-header__link,
+.header--float .site-header__inline-menu-item > animated-details > .dropdown-link__toggle,
+.header--float .site-header__icon-button,
+.header--float .localization__button {
+  pointer-events: auto;
+}
+
+.header--float {
+  --hdr-float-top: 10px;
+  --hdr-gap-x: clamp(12px, calc((100vw - 1000px) * 0.2), 88px);
+  --hdr-pad-x: 20px;
+  --hdr-radius: 16px;
+  --hdr-logo-scale: 0.92;
+  --hdr-dx: max(0px, calc(var(--hdr-gap-x) + var(--hdr-pad-x) - var(--space-viewport-sides)));
+  --hdr-travel: 144px;
+  --hdr-start: var(--header-sticky-offset, 0px);
+  --hdr-rest-scale: scale(var(--hdr-pill-sx, 1), var(--hdr-pill-sy, 1));
+}
+
+.header--timeline {
+  --hdr-timeline: scroll(root block);
+}
+
+/* Paused 1s keyframes let the fallback map progress directly to milliseconds. */
+.header--manual {
+  --hdr-duration: 1s;
+  --hdr-play: paused;
+  --hdr-timeline: auto;
+}
+
+@media screen and (max-width: 749px) {
+  .header--float {
+    --hdr-travel: 112px;
+    --hdr-float-top: 8px;
+    --hdr-gap-x: 8px;
+    --hdr-pad-x: 10px;
+    --hdr-radius: 14px;
+    --hdr-logo-scale: 0.94;
+  }
+}
+
+.header--float .site-header {
+  background-color: transparent;
+  box-shadow: none;
+}
+
+/* Both surfaces follow the same bounds so a half-scrolled header has
+   clear gutters. The solid layer backs the glass as it fades in. */
+.header--float::before,
+.header--float::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: var(--hdr-float-top) var(--hdr-gap-x);
+  border-radius: var(--hdr-radius);
+  transform: var(--hdr-rest-scale);
+  background-color: var(--color-site-header-bg);
+}
+
+.header--float::before {
+  animation-name: hdr-bar;
+  box-shadow: 0 6px 18px -14px rgba(0, 0, 0, 0.15);
+}
+
+.header--float::after {
+  animation-name: hdr-glass;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.04),
+    0 12px 32px -12px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  .header--float::after {
+    background-color: color-mix(in srgb, var(--color-site-header-bg) 88%, transparent);
+    -webkit-backdrop-filter: saturate(1.5) blur(14px);
+    backdrop-filter: saturate(1.5) blur(14px);
+  }
+}
+
+@keyframes hdr-bar {
+  from { transform: var(--hdr-rest-scale); opacity: 1; }
+  24% { opacity: 1; }
+  to { transform: scale(1); opacity: 0; }
+}
+
+@keyframes hdr-glass {
+  from { transform: var(--hdr-rest-scale); opacity: 0; }
+  46% { opacity: 1; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@keyframes hdr-logo {
+  to { transform: scale(var(--hdr-logo-scale)); }
+}
+
+@keyframes hdr-left {
+  to { translate: var(--hdr-dx) 0; }
+}
+
+@keyframes hdr-right {
+  to { translate: calc(var(--hdr-dx) * -1) 0; }
+}
+
+.header--float .site-header__heading-logo {
+  animation-name: hdr-logo;
+  transform-origin: var(--site-header-logo-origin, center);
+}
+
+.header--float .site-header__inline-menu-item > .site-header__link,
+.header--float .site-header__inline-menu-item > animated-details > .dropdown-link__toggle,
+.header--float .site-header__menu-toggle .site-header__icon-button {
+  animation-name: hdr-left;
+}
+
+.header--float .site-header__shop-links .localization__button,
+.header--float .site-header__shop-links .site-header__icon-button:not(.site-header__search-close-button),
+.header--float .localization__dropdown-link .site-header__dropdown-menu {
+  animation-name: hdr-right;
+}
+
+/* Lengths along the page scroll, independent of the length of the page.
+   Each control starts at its existing CSS position (including the desktop
+   icon offset). No moving ancestor of a dropdown or fixed dialog. */
+.header--float::before,
+.header--float::after,
+.header--float .site-header__heading-logo,
+.header--float .site-header__inline-menu-item > .site-header__link,
+.header--float .site-header__inline-menu-item > animated-details > .dropdown-link__toggle,
+.header--float .site-header__menu-toggle .site-header__icon-button,
+.header--float .site-header__shop-links .localization__button,
+.header--float .site-header__shop-links .site-header__icon-button:not(.site-header__search-close-button),
+.header--float .localization__dropdown-link .site-header__dropdown-menu {
+  animation-duration: var(--hdr-duration, auto);
+  animation-play-state: var(--hdr-play, running);
+  animation-fill-mode: both;
+  animation-timing-function: cubic-bezier(.33, 0, .5, 1);
+  animation-timeline: var(--hdr-timeline, none);
+  animation-range: var(--hdr-start) calc(var(--hdr-start) + var(--hdr-travel));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Keep the navigation pinned at full size with no scroll-linked motion. */
+  .header--float::before,
+  .header--float::after,
+  .header--float .site-header__heading-logo,
+  .header--float .site-header__link,
+  .header--float .site-header__icon-button,
+  .header--float .localization__button,
+  .header--float .localization__dropdown-link .site-header__dropdown-menu {
+    animation: none !important;
+  }
+}
+
+@media screen and (min-width: 900px) {
+  .header--float .site-header__inline-menu .site-header__dropdown-menu.dropdown-panel {
+    top: calc(100% - var(--panel-lift, 0px));
+    left: var(--panel-inset, 0px);
+    width: calc(100% - 2 * var(--panel-inset, 0px));
+    border-top: var(--border-size--thin) solid hsla(var(--color-foreground-raw), 0.08);
+    border-radius: min(var(--hdr-radius), var(--panel-inset, 0px));
+  }
+
+  /* A slow pointer crossing the space below an open trigger should
+     reach the panel without racing the hover dismissal timer. */
+  .header--float .site-header__inline-menu .dropdown-link.is-open > .dropdown-link__toggle::before {
+    content: "";
+    position: absolute;
+    inset: 100% -6px auto;
+    height: calc((var(--site-header-height) - var(--pointer-element-min-height)) / 2);
+  }
+
+  /* Skip layout for all closed mega menus on each change of width.
+     Discrete display transitions preserve the existing fade on close. */
+  @supports (transition-behavior: allow-discrete) {
+    .header--float .site-header__inline-menu .dropdown-link > .dropdown-panel {
+      transition-property: opacity, visibility, display;
+      transition-behavior: allow-discrete;
+    }
+
+    .header--float .site-header__inline-menu .dropdown-link:not(.is-open) > .dropdown-panel {
+      display: none;
+    }
+
+    @starting-style {
+      .header--float .site-header__inline-menu .dropdown-link.is-open > .dropdown-panel {
+        opacity: 0;
+      }
+    }
+  }
+}
+
 .site-header__inline-menu-item--separated {
   margin-left: 0.75rem;
   padding-left: 1.25rem;
@@ -367,5 +574,33 @@ html.search-open .body--template-index .section--site-header .site-header--trans
 
   .site-header__inline-menu .dropdown-link__caret {
     display: none;
+  }
+}
+
+/* Keep the centered logo clear of the search target on narrow phones. */
+@media screen and (max-width: 359px) {
+  .site-header[data-sticky-behavior="shrink"] .site-header__heading-logo {
+    max-width: max(80px, 100vw - 224px);
+  }
+}
+
+/* Leave a direct path from each trigger to its panel. A wrapped second
+   row otherwise steals hover as the pointer travels down from row one. */
+@media screen and (min-width: 900px) and (max-width: 1259px) {
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__inline-menu-list {
+    column-gap: clamp(10px, calc(5.6vw - 45px), 1.6rem);
+  }
+
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__inline-menu .site-header__link {
+    margin-inline: 0;
+  }
+
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__heading-logo {
+    max-width: clamp(150px, calc(40vw - 210px), 220px);
+  }
+
+  .site-header[data-sticky-behavior="shrink"] .site-header__container--middle-center .site-header__inline-menu .site-header__link-copy {
+    font-size: clamp(0.7rem, 1.16vw, 0.76rem);
+    letter-spacing: clamp(0.05em, calc(0.25vw - 1.7px), 0.08em);
   }
 }
