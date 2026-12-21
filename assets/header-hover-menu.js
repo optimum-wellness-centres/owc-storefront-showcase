@@ -15,7 +15,18 @@
     const measure = () => {
       const viewportHeight = window.visualViewport?.height ?? document.documentElement.clientHeight;
       const bottom = viewportHeight * PANEL_MAX_VIEWPORT_RATIO;
-      const height = Math.max(0, bottom - header.getBoundingClientRect().bottom) + 'px';
+      const rect = header.getBoundingClientRect();
+      const height = Math.max(0, bottom - rect.bottom) + 'px';
+      // Match the visible surface even if the user stopped mid-scroll.
+      // Keep the open menu stable under the pointer until a resize.
+      if (header.parentElement.classList.contains('header--float')) {
+        const surface = getComputedStyle(header.parentElement, '::after');
+        const scale = new DOMMatrixReadOnly(surface.transform);
+        const panelWidth = rect.width - 2 * parseFloat(surface.left);
+        const inset = Math.max(0, (rect.width - panelWidth * scale.a) / 2);
+        panel.style.setProperty('--panel-inset', Math.round(inset) + 'px');
+        panel.style.setProperty('--panel-lift', Math.min(2, inset) + 'px');
+      }
       if (panel.style.getPropertyValue('--nav-panel-height') !== height) {
         panel.style.setProperty('--nav-panel-height', height);
       }

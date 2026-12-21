@@ -1,10 +1,74 @@
-.drawer-menu__main-list-item--separated {
-  border-top: 1px solid hsla(var(--color-foreground-raw), 0.12);
-  margin-top: 0.5rem;
-  padding-top: 0.5rem;
+/* The drawer shares the floating header's inset and leaves a visible
+   edge of the page. The logo and close control stay put on long menus. */
+@media screen and (max-width: 899px) {
+  .section--menu-drawer:has(.drawer--menu:not([hidden])) ~ .header-drawer-overlay {
+    background-color: rgb(23 24 28 / 43%);
+  }
+
+  .drawer.drawer--menu {
+    --menu-edge: 8px;
+    --menu-rule: 1px solid color-mix(in srgb, currentColor 13%, transparent);
+    --space-drawer-sides: clamp(1.25rem, 6vw, 1.75rem);
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    inset: var(--menu-edge) auto var(--menu-edge) var(--menu-edge);
+    width: min(var(--drawer-width), 100% - 2 * var(--menu-edge));
+    height: auto;
+    max-height: none;
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 16px 55px -12px rgb(0 0 0 / 25%);
+    transition-duration: 360ms;
+    transition-timing-function: cubic-bezier(.22, .82, .28, 1);
+  }
+
+  .drawer--menu:not(.menu-opening, .open-in-editor) {
+    transform: translateX(calc(-100% - 2 * var(--menu-edge)));
+  }
+
+  .drawer--menu .drawer__header {
+    align-items: center;
+    padding-top: max(16px, env(safe-area-inset-top));
+    padding-bottom: 16px;
+  }
+
+  .drawer--menu .drawer__scrollable {
+    height: auto;
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
 }
 
-.drawer-menu__main-list-item--separated .drawer-menu__toggle--main,
-.drawer-menu__main-list-item--separated .drawer-menu__link--main {
-  opacity: 0.72;
+.drawer-menu__home {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+.drawer-menu__home img {
+  display: block;
+  width: min(37vw, 148px);
+  height: auto;
+}
+
+.drawer--menu .drawer-menu__close {
+  display: grid;
+  place-items: center;
+  background: color-mix(in srgb, currentColor 6%, transparent);
+  color: inherit;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+}
+
+.drawer--menu :is(a, summary, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .drawer-menu :is(summary, a, button):hover {
+    color: color-mix(in srgb, var(--color-link, currentColor) 66%, transparent);
+  }
 }
