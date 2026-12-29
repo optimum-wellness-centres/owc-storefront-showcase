@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.*
+node_modules/
+__pycache__/
+*.sql*
+*.log
+*.csv
+*.xlsx
+*.pem
+*.key
+*.zip
+.shopify/
+config/settings_data.json
+config.yml
+*.jsonl
