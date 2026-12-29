@@ -1,0 +1,117 @@
+{% comment %}
+  Renders structured supplement metafields on a product page.
+
+  Accepts:
+  - product: {Object} The product object
+  - section_id: {String} The parent section ID, used for unique disclosure IDs
+
+  Usage:
+  {%- render 'product-supplement-information', product: product, section_id: section.id -%}
+{% endcomment %}
+
+{%- liquid
+  assign npn = product.metafields.supplement.npn
+  assign recommended_use = product.metafields.supplement.recommended_use
+  assign medicinal_ingredients = product.metafields.supplement.medicinal_ingredients
+  assign non_medicinal_ingredients = product.metafields.supplement.non_medicinal_ingredients
+  assign recommended_dose = product.metafields.supplement.recommended_dose
+  assign cautions_warnings = product.metafields.supplement.cautions_warnings
+  assign allergen_information = product.metafields.supplement.allergen_information
+  assign serving_size = product.metafields.supplement.serving_size
+  assign servings_per_container = product.metafields.supplement.servings_per_container
+  assign testing_certifications = product.metafields.supplement.testing_certifications
+
+  assign has_supplement_information = false
+  if npn.value != blank or recommended_use.value != blank or medicinal_ingredients.value != blank or non_medicinal_ingredients.value != blank or recommended_dose.value != blank or cautions_warnings.value != blank or allergen_information.value != blank or serving_size.value != blank or servings_per_container.value != blank or testing_certifications.value != blank
+    assign has_supplement_information = true
+  endif
+-%}
+
+{%- if has_supplement_information -%}
+  {{- 'styles-component-supplement-information.css' | asset_url | stylesheet_tag -}}
+  <section
+    class="supplement-information"
+    aria-labelledby="SupplementInformationHeading-{{ section_id }}"
+  >
+    <details class="accordion supplement-information__disclosure" id="SupplementInformation-{{ section_id }}">
+      <summary class="accordion__summary">
+        <h2 id="SupplementInformationHeading-{{ section_id }}">Supplement Information</h2>
+        <span class="icon--to-open motion-reduce" aria-hidden="true">
+          &#43;
+        </span>
+      </summary>
+
+      <div class="accordion__content supplement-information__content">
+        {%- if npn.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Natural Product Number</h3>
+            <p class="supplement-information__value"><strong>NPN:</strong> {{ npn.value | escape }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if recommended_use.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Recommended Use</h3>
+            <div class="supplement-information__value rte">{{ recommended_use | metafield_tag }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if medicinal_ingredients.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Medicinal Ingredients</h3>
+            <div class="supplement-information__value rte">{{ medicinal_ingredients | metafield_tag }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if non_medicinal_ingredients.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Non-Medicinal Ingredients</h3>
+            <div class="supplement-information__value rte">{{ non_medicinal_ingredients | metafield_tag }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if recommended_dose.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Recommended Dose</h3>
+            <div class="supplement-information__value rte">{{ recommended_dose | metafield_tag }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if cautions_warnings.value != blank -%}
+          <div class="supplement-information__field supplement-information__field--caution">
+            <h3 class="supplement-information__label type--accent">Cautions and Warnings</h3>
+            <div class="supplement-information__value rte">{{ cautions_warnings | metafield_tag }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if allergen_information.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Allergen Information</h3>
+            <div class="supplement-information__value rte">{{ allergen_information | metafield_tag }}</div>
+          </div>
+        {%- endif -%}
+
+        {%- if serving_size.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Serving Size</h3>
+            <p class="supplement-information__value">{{ serving_size.value | escape }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if servings_per_container.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Servings per Container</h3>
+            <p class="supplement-information__value">{{ servings_per_container.value | escape }}</p>
+          </div>
+        {%- endif -%}
+
+        {%- if testing_certifications.value != blank -%}
+          <div class="supplement-information__field">
+            <h3 class="supplement-information__label type--accent">Testing and Certifications</h3>
+            <div class="supplement-information__value rte">{{ testing_certifications | metafield_tag }}</div>
+          </div>
+        {%- endif -%}
+      </div>
+    </details>
+  </section>
+{%- endif -%}

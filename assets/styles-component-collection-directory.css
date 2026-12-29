@@ -1,0 +1,63 @@
+.collection-directory__group-heading-item {
+  grid-column: 1 / -1;
+}
+
+.collection-directory__group-heading-item--spaced {
+  margin-top: var(--space-large);
+}
+
+.collection-directory__group-heading {
+  letter-spacing: 0.04em;
+  margin-bottom: 0;
+  text-transform: uppercase;
+}
+
+.collection-directory-card {
+  height: 100%;
+}
+
+.collection-directory-card__container {
+  display: block;
+  height: 100%;
+}
+
+.collection-directory-card__container--link:hover .collection-directory-card__title {
+  text-decoration: underline;
+}
+
+.collection-directory-card__image-container {
+  background-color: var(--color-background-secondary, #f2f1ed);
+  display: block;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+}
+
+.collection-directory-card__image-container img,
+.collection-directory-card__image-container svg {
+  height: 100%;
+  left: 0;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  width: 100%;
+}
+
+.collection-directory-card__content {
+  padding-top: var(--space-small);
+}
+
+.collection-directory-card__title {
+  margin: 0;
+}
+
+.collection-directory-card__description {
+  color: hsla(var(--color-foreground-raw), 0.7);
+  margin-top: 0.35rem;
+}
+
+@media screen and (min-width: 768px) {
+  .collection-directory-card--large {
+    grid-column: span 2;
+  }
+}
